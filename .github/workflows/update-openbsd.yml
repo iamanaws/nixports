@@ -1,0 +1,103 @@
+name: Update OpenBSD ports
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-openbsd
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      tree: ${{ steps.update.outputs.tree }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nix-openbsd.cachix.org
+            extra-trusted-public-keys = nix-openbsd.cachix.org-1:IbN25q8l3NyIq8L16AWaJ1MNTxZRiYdzO5eYFQv1J+4=
+
+      - name: Refresh and check the ports manifest
+        id: update
+        run: |
+          nix run --no-update-lock-file .#update-openbsd
+          git add -- openbsd/stable/updates.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          tree=$(git write-tree)
+          .github/check-openbsd.sh
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        if: steps.update.outputs.tree != ''
+        with:
+          name: openbsd-update
+          path: openbsd/stable/updates.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.tree != ''
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: openbsd-update
+          path: openbsd/stable
+
+      - name: Open or update the pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          branch: automation/openbsd-stable
+          title: 'openbsd: update ports'
+          tested_tree: ${{ needs.refresh.outputs.tree }}
+        run: |
+          gh auth setup-git
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- openbsd/stable/updates.json
+          test "$(git write-tree)" = "$tested_tree"
+
+          head=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          if [[ -n "$head" ]]; then
+            git fetch --depth=2 origin "$head"
+          fi
+          if [[ -z "$head" ]] || [[ $(git rev-parse "$head^") != "$GITHUB_SHA" ]] || ! git diff --cached --quiet "$head"; then
+            # The scheduled run already tested this tree.
+            git commit -m "$title [skip ci]"
+            git push --force-with-lease="refs/heads/$branch:$head" origin "HEAD:refs/heads/$branch"
+            head=$(git rev-parse HEAD)
+          fi
+
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$head" -f state=success -f 'context=Test ports' \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$branch&base=main&state=open" --jq '.[0].number // empty')
+          if [[ -z "$pr" ]]; then
+            pr=$(gh pr create --base main --head "$branch" --title "$title" --body '')
+          fi
+          gh pr merge "$pr" --auto --squash --match-head-commit "$head" --subject "$title" --body ''
