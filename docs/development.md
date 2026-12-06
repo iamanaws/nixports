@@ -29,12 +29,48 @@ The release tarball stays fixed. nixports ships changes from OpenBSD's
 stable CVS branch in its `openbsd-updates` input. Updating nixports picks
 up those fixes. [OpenBSD ports updates](https://www.openbsd.org/faq/ports/ports.html#PortsSecurity)
 
+To take newer fixes while keeping your nixports pin, generate the updates
+beside your flake:
+
+```sh
+nix run --inputs-from . nixports#update-openbsd -- ./openbsd-updates
+```
+
+Keep the generated directory in version control and point nixports at it:
+
+```nix
+{
+  inputs.openbsd-updates = {
+    url = "path:./openbsd-updates";
+    flake = false;
+  };
+  inputs.nixports.inputs.openbsd-updates.follows = "openbsd-updates";
+}
+```
+
+The updater pins the CVS branch, date and tree hash. It verifies the
+signed amd64 package index before reading the stable `sqlports` database.
+Builds fetch that CVS export and verify its hash. Each port's
+Makefile must agree with its catalog entry. If the published database lags
+CVS, pass a matching sqlports package to the updater with `--database`.
+
 ## Release catalog
 
 On amd64 Linux and OpenBSD, `nix build .#port-metadata` runs the Python
 exporter on the `sqlports` SQLite database. Nix reads the generated JSON
 when evaluating packages on either system. Compiling a port uses an OpenBSD
 builder.
+
+When updating the OpenBSD release, verify the ports archive against
+`SHA256.sig`, update the release inputs, then refresh the catalog and
+stable updates:
+
+```sh
+nix build .#port-metadata
+cp result openbsd/metadata.json
+nix run .#update-openbsd
+nix flake check
+```
 
 The catalog contains every package in the release index. [tested-ports](../openbsd/tested-ports)
 selects the ports checked against their Makefiles and built twice for
