@@ -1,0 +1,210 @@
+{
+  "nodes": {
+    "builderBase": {
+      "inputs": {
+        "nixbsd": "nixbsd"
+      },
+      "locked": {
+        "lastModified": 1793053879,
+        "narHash": "sha256-Va9xHcDporJZ5I6DlRyAA+lyGRMnr4jcHYIavyHQh3g=",
+        "owner": "iamanaws",
+        "repo": "nix-openbsd",
+        "rev": "90bfbca1929acfb3a51e3426346f49c062bcedf9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iamanaws",
+        "ref": "openbsd-8.0",
+        "repo": "nix-openbsd",
+        "type": "github"
+      }
+    },
+    "flake-compat": {
+      "locked": {
+        "lastModified": 1733328505,
+        "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
+        "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
+        "revCount": 69,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.1.0/01948eb7-9cba-704f-bbf3-3fa956735b52/source.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
+      }
+    },
+    "flake-compat_2": {
+      "locked": {
+        "lastModified": 1733328505,
+        "narHash": "sha256-NeCCThCEP3eCl2l/+27kNNK7QrwZB1IJCrXfrbv5oqU=",
+        "rev": "ff81ac966bb2cae68946d5ed5fc4994f96d0ffec",
+        "revCount": 69,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.1.0/01948eb7-9cba-704f-bbf3-3fa956735b52/source.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
+      }
+    },
+    "nix-openbsd": {
+      "inputs": {
+        "builderBase": "builderBase",
+        "nixbsd": "nixbsd_2"
+      },
+      "locked": {
+        "lastModified": 1796419925,
+        "narHash": "sha256-DT0l9un9lkfHN8bcXRGOfSl11aLVpy+K0QchiNctNnU=",
+        "owner": "iamanaws",
+        "repo": "nix-openbsd",
+        "rev": "83b8c8d9a4ef982c27d40ecb979359d7b361aeec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iamanaws",
+        "ref": "openbsd-8.0-r2",
+        "repo": "nix-openbsd",
+        "type": "github"
+      }
+    },
+    "nixbsd": {
+      "inputs": {
+        "flake-compat": "flake-compat",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1792447966,
+        "narHash": "sha256-95jzH9qptpPaulK6QMJkELOrLsJvP89Ko4exlulVheo=",
+        "owner": "iamanaws",
+        "repo": "nixbsd",
+        "rev": "3592e9068059ea3d2472a19a02c759a13994dfb5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iamanaws",
+        "ref": "openbsd",
+        "repo": "nixbsd",
+        "type": "github"
+      }
+    },
+    "nixbsd_2": {
+      "inputs": {
+        "flake-compat": "flake-compat_2",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1792447966,
+        "narHash": "sha256-95jzH9qptpPaulK6QMJkELOrLsJvP89Ko4exlulVheo=",
+        "owner": "iamanaws",
+        "repo": "nixbsd",
+        "rev": "3592e9068059ea3d2472a19a02c759a13994dfb5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iamanaws",
+        "ref": "openbsd",
+        "repo": "nixbsd",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1790881786,
+        "narHash": "sha256-VPo+T9PpjF+UBTjYxp9vkqsDn93MJrMdikxYA6O7f5k=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8e56e26b262bdca13c4bff7002c7c88b23b2a5ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "8e56e26b262bdca13c4bff7002c7c88b23b2a5ce",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "openbsd-ports": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791342572,
+        "narHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
+        "type": "tarball",
+        "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/ports.tar.gz"
+      },
+      "original": {
+        "narHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
+        "type": "tarball",
+        "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/ports.tar.gz"
+      }
+    },
+    "openbsd-sqlports": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791236084,
+        "narHash": "sha256-uDJAJjBDb/zX7FPZ9RRePPnHDZeWSLWJZanDMnWJ1+I=",
+        "type": "tarball",
+        "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages/amd64/sqlports-7.55.tgz"
+      },
+      "original": {
+        "narHash": "sha256-uDJAJjBDb/zX7FPZ9RRePPnHDZeWSLWJZanDMnWJ1+I=",
+        "type": "tarball",
+        "url": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages/amd64/sqlports-7.55.tgz"
+      }
+    },
+    "openbsd-updates": {
+      "flake": false,
+      "locked": {
+        "path": "./openbsd/stable",
+        "type": "path"
+      },
+      "original": {
+        "path": "./openbsd/stable",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "root": {
+      "inputs": {
+        "nix-openbsd": "nix-openbsd",
+        "nixpkgs": "nixpkgs_3",
+        "openbsd-ports": "openbsd-ports",
+        "openbsd-sqlports": "openbsd-sqlports",
+        "openbsd-updates": "openbsd-updates"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

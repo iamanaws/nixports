@@ -1,0 +1,49 @@
+# Development
+
+## Using ports
+
+Add a port to an OpenBSD host:
+
+```nix
+{ inputs, pkgs, ... }:
+let
+  nixports = inputs.nixports.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+{
+  environment.systemPackages = [ nixports.neofetch ];
+}
+```
+
+Use `override` to supply a dependency, for example
+`nixports.neofetch.override { bash = pkgs.bash; }`. If a name is ambiguous,
+select its port directory under `byOrigin`. For dependency overrides with
+the same name, use their full port paths.
+
+Nixpkgs derivations can use ports in `nativeBuildInputs` and `buildInputs`.
+The [installed-package check](../openbsd/tests/installed.nix) uses Samurai
+to compile a program against the uthash headers.
+
+## Updating ports
+
+The release tarball stays fixed. nixports ships changes from OpenBSD's
+stable CVS branch in its `openbsd-updates` input. Updating nixports picks
+up those fixes. [OpenBSD ports updates](https://www.openbsd.org/faq/ports/ports.html#PortsSecurity)
+
+## Release catalog
+
+On amd64 Linux and OpenBSD, `nix build .#port-metadata` runs the Python
+exporter on the `sqlports` SQLite database. Nix reads the generated JSON
+when evaluating packages on either system. Compiling a port uses an OpenBSD
+builder.
+
+The catalog contains every package in the release index. [tested-ports](../openbsd/tested-ports)
+selects the ports checked against their Makefiles and built twice for
+reproducibility. Flavors and subpackages still need build support.
+
+## Build framework
+
+Nix fetches sources using the port's `distinfo` checksums and applies
+its patches. [The phase driver](../openbsd/phases.mk) runs OpenBSD make
+and the port's hooks with the Nix store output as the install prefix.
+A [local patch](../openbsd/headless.patch) limits the framework's X11
+installation check to ports that use X11.

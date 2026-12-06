@@ -1,0 +1,23 @@
+--- bsd.port.mk
++++ bsd.port.mk
+@@ -132,9 +132,6 @@
+ FIX_EXTRACT_PERMISSIONS ?= No
+ FIX_CLEANUP_PERMISSIONS ?= No
+ 
+-.if !exists(${X11BASE}/man/mandoc.db)
+-ERRORS += "Fatal: building ports requires correctly installed X11"
+-.endif
+ 
+ # stuff common to bsd.port.mk and bsd.port.subdir.mk
+ # (determination of PKGPATH and various shell fragments:
+@@ -1754,6 +1751,10 @@
+ .  endif
+ .endfor
+ 
++.if ${USE_X11:L} == "yes" && !exists(${X11BASE}/man/mandoc.db)
++ERRORS += "Fatal: building ports requires correctly installed X11"
++.endif
++
+ .if ${NO_DEPENDS:L} == "no"
+ _BUILD_DEPLIST = ${BUILD_DEPENDS}
+ _RUN_DEPLIST = ${RUN_DEPENDS${SUBPACKAGE}}
