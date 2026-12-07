@@ -2,7 +2,7 @@
   pkgs,
   release,
   updates,
-  catalog,
+  catalog ? builtins.fromJSON (builtins.readFile ./metadata.json),
 }:
 let
   pin = builtins.fromJSON (builtins.readFile (updates + "/updates.json"));

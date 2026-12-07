@@ -76,6 +76,9 @@ The catalog contains every package in the release index. [tested-ports](../openb
 selects the ports checked against their Makefiles and built twice for
 reproducibility. Flavors and subpackages still need build support.
 
+CI compiles Samurai and runs it on OpenBSD. Run `.github/check-openbsd.sh --full`
+on a Linux builder with KVM for the full suite.
+
 ## Build framework
 
 Nix fetches sources using the port's `distinfo` checksums and applies

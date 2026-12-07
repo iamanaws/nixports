@@ -61,6 +61,7 @@
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
           ports = openbsd-ports;
           database = openbsd-sqlports;
+          updates = openbsd-updates;
         };
       };
       legacyPackages = builtins.mapAttrs (_: platform: platform.byName) platforms;

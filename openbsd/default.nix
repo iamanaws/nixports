@@ -26,7 +26,15 @@ let
     catalog = saved;
   };
   tested = lib.splitString "\n" (lib.removeSuffix "\n" (builtins.readFile ./tested-ports));
-  tools = import ./tools.nix { inherit pkgs ports database; };
+  tools = import ./tools.nix {
+    inherit
+      pkgs
+      ports
+      database
+      updates
+      stable
+      ;
+  };
   mkPort = pkgs.callPackage ./mk-port.nix {
     inherit framework;
     ports = stable.tree;
@@ -136,6 +144,16 @@ in
   inherit (catalogs) catalog byName;
   packages = packages // tools;
   checks = lib.mapAttrs' reproducible packages // {
+    samurai-smoke = packages.samurai.overrideAttrs {
+      doInstallCheck = true;
+      installCheckPhase = ''
+        runHook preInstallCheck
+        printf '%s\n' 'rule hello' '  command = echo OpenBSD > $out' 'build greeting: hello' > smoke.ninja
+        "$out/bin/samu" -f smoke.ninja greeting
+        grep -Fx OpenBSD greeting
+        runHook postInstallCheck
+      '';
+    };
     framework = import ./tests/framework.nix { inherit pkgs framework; };
     metadata = pkgs.runCommand "check-ports-metadata" { } ''
       cmp ${metadataFile} ${tools.port-metadata}

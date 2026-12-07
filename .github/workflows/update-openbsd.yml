@@ -16,7 +16,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 40
     outputs:
       tree: ${{ steps.update.outputs.tree }}
     steps:
