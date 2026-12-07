@@ -27,8 +27,8 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           extra_nix_config: |
-            extra-substituters = https://nix-openbsd.cachix.org
-            extra-trusted-public-keys = nix-openbsd.cachix.org-1:IbN25q8l3NyIq8L16AWaJ1MNTxZRiYdzO5eYFQv1J+4=
+            extra-substituters = https://nixports.cachix.org
+            extra-trusted-public-keys = nixports.cachix.org-1:/2aZhBpQi9ciwElLQ0qAeyDNV/Y09qY2rL6LrNIQKm4= nix-openbsd.cachix.org-1:IbN25q8l3NyIq8L16AWaJ1MNTxZRiYdzO5eYFQv1J+4=
 
       - name: Refresh and check the ports manifest
         id: update
