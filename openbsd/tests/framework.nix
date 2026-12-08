@@ -2,7 +2,9 @@
 pkgs.runCommand "check-openbsd-ports-framework" { nativeBuildInputs = [ framework ]; } ''
   # The upstream GNU module contributes its configure method during evaluation.
   port-make converters/libiconv 'show=CONFIGURE_STYLE' | grep -w gnu
-  if port-make converters/libiconv -f ${../phases.mk} nixports-configure >configure.log 2>&1; then
+  port-make editors/vim -f ${../phases.mk} -n nixports-configure >vim.log
+  grep -F autoconf vim.log
+  if port-make devel/samurai -f ${../phases.mk} CONFIGURE_STYLE=unsupported nixports-configure >configure.log 2>&1; then
     exit 1
   fi
   grep -F 'unsupported build settings' configure.log || { cat configure.log; exit 1; }

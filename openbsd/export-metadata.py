@@ -9,9 +9,9 @@ from pathlib import Path
 
 
 def add_build_fields(port, directory):
-    archive = Path(port.get("distSubdir", "")) / port["archives"][0]
     distinfo = directory / "distinfo"
-    if distinfo.is_file():
+    if "archives" in port and distinfo.is_file():
+        archive = Path(port.get("distSubdir", "")) / port["archives"][0]
         digest = re.search(rb"^SHA256 \(" + re.escape(bytes(archive)) + rb"\) = (\S+)$",
                            distinfo.read_bytes(), re.MULTILINE)
         if digest:
@@ -26,13 +26,44 @@ def add_build_fields(port, directory):
         port["patches"] = patches
 
 
+def distfile_sources(files, directory, subdir):
+    """Read the local filenames, download URLs and hashes for a distfile group."""
+    distinfo = directory / "distinfo"
+    if not distinfo.is_file():
+        return {}
+    hashes = dict(re.findall(r"^SHA256 \((.+)\) = (\S+)$",
+                             distinfo.read_text(encoding="ascii", errors="replace"), re.MULTILINE))
+    sources = {}
+    for spec, site in files:
+        # OpenBSD writes renamed downloads as local{remote}suffix.
+        match = re.fullmatch(r"([^{}]*)\{([^{}]*)\}([^{}]*)", spec)
+        if match:
+            prefix, path, suffix = match.groups()
+            name, remote = prefix + suffix, path + suffix
+        else:
+            name = remote = spec
+        digest = hashes.get(str(Path(subdir or "") / name))
+        if not digest:
+            return {}
+        sources[name] = {"url": site + remote, "hash": "sha256-" + digest}
+    return sources
+
+
 def export(database, ports_hash, database_hash, tree, output):
     db = sqlite3.connect(Path(database).as_uri() + "?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
     archives = defaultdict(list)
-    for row in db.execute("SELECT PathId, Value FROM Distfiles WHERE Type = 0 ORDER BY Value"):
+    github = defaultdict(list)
+    test_files = defaultdict(list)
+    test_sites = dict(db.execute("SELECT PathId, Value FROM Sites WHERE N = '.test' GROUP BY PathId HAVING COUNT(*) = 1"))
+    tuple_count = dict(db.execute("SELECT PathId, COUNT(*) FROM DistTuple GROUP BY PathId"))
+    for row in db.execute("SELECT PathId, Value, SUFX FROM Distfiles WHERE Type = 0 ORDER BY Value"):
         # DISTFILES can spell a download as local{remote}suffix.
         archives[row["PathId"]].append(re.sub(r"\{.*\}", "", row["Value"]))
+        if row["SUFX"] == ".github":
+            github[row["PathId"]].append((row["Value"], "https://github.com/"))
+        if row["SUFX"] == ".test" and row["PathId"] in test_sites:
+            test_files[row["PathId"]].append((row["Value"], test_sites[row["PathId"]]))
     debug = {row[0] for row in db.execute("SELECT DISTINCT PathId FROM DebugPackages")}
 
     print('{\n  "databaseHash": ' + json.dumps(database_hash) + ',', file=output)
@@ -71,8 +102,23 @@ def export(database, ports_hash, database_hash, tree, output):
             if deps:
                 port[key] = deps
         origin = row["FullPkgPath"]
-        if len(files) == 1 and "," not in origin and "subpackage" not in port:
-            add_build_fields(port, Path(tree) / origin)
+        if "," not in origin and "subpackage" not in port:
+            directory = Path(tree) / origin
+            groups = github[row["PathId"]]
+            primary = row["ROACH_URL"]
+            if len(files) > 1 and len(files) == len(groups) == tuple_count.get(row["PathId"]):
+                sources = distfile_sources(groups, directory, row["DIST_SUBDIR"])
+                if sources:
+                    port["distfiles"] = sources
+            elif (test_files[row["PathId"]] and len(test_files[row["PathId"]]) + 1 == len(files)
+                  and primary in files and row["ROACH_SITES"]):
+                sources = distfile_sources([(primary, row["ROACH_SITES"].split()[0]), *test_files[row["PathId"]]],
+                                           directory, row["DIST_SUBDIR"])
+                if set(sources) == set(files):
+                    port["distfiles"] = sources
+                    port["extract"] = primary
+            if len(files) == 1 or "distfiles" in port:
+                add_build_fields(port, directory)
         output.write(separator + "    " + json.dumps(origin) + ": " + json.dumps(port))
         separator = ",\n"
     print("\n  }\n}", file=output)

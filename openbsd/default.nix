@@ -41,7 +41,7 @@ let
   };
   byPortPath = attrs: lib.mapAttrs' (name: lib.nameValuePair (catalogs.originFor name)) attrs;
   overrides = byPortPath {
-    par = import ./par;
+    par = import ./pkgs/par;
     pigz = {
       buildInputs = [ pkgs.zlib ];
       nativeCheckInputs = with pkgs.buildPackages; [
@@ -55,22 +55,42 @@ let
   byOrigin = lib.genAttrs tested packageFor;
   interpreters = byPortPath { bash = pkgs.bash; };
   providers = byPortPath dependencyProviders;
+  systemProviders = {
+    "devel/gmake" = pkgs.buildPackages.gnumake;
+  };
+  minimumVersion = builtins.match "[^:]+->=([^:]+):([^:]+)";
+  dependencyPath =
+    dep:
+    let
+      minimum = minimumVersion dep;
+    in
+    if minimum == null then dep else builtins.elemAt minimum 1;
   resolve =
     origin: dep:
-    providers.${dep} or interpreters.${dep} or (lib.attrByPath (lib.splitString "/" dep)
-      (throw "nixports: port '${origin}' has an unsupported dependency '${dep}'")
-      catalogs.catalog
-    );
+    let
+      path = dependencyPath dep;
+    in
+    providers.${path} or overrides.${origin}.dependencies.${path} or systemProviders.${path}
+      or interpreters.${path} or (
+        if builtins.hasAttr path stable.ports then
+          packageFor path
+        else
+          throw "nixports: port '${origin}' has an unsupported dependency '${dep}'"
+      );
   packageFor =
     origin:
     let
       port = stable.ports.${origin} or (throw "nixports: no entry for port '${origin}' in the catalog");
       pname = (builtins.parseDrvName port.fullName).name;
       extra = overrides.${origin} or { };
-      runtime = port.run or [ ];
-      dependencies = lib.unique (
-        (port.libraries or [ ]) ++ (port.build or [ ]) ++ (port.test or [ ]) ++ runtime
-      );
+      runtime = lib.subtractLists (extra.registrationDependencies or [ ]) (port.run or [ ]);
+      isSelf = dep: dep == origin || dep == "${port.fullName}:${origin}";
+      testDeps = builtins.filter (dep: !isSelf dep) (port.test or [ ]);
+      runtimePorts = extra.runtimePorts or [ ];
+      unsupportedRuntime = lib.subtractLists (
+        builtins.attrNames interpreters ++ builtins.attrNames (extra.dependencies or { }) ++ runtimePorts
+      ) (map dependencyPath runtime);
+      dependencies = lib.unique ((port.libraries or [ ]) ++ (port.build or [ ]) ++ testDeps ++ runtime);
       grouped = lib.groupBy baseNameOf dependencies;
       argument = dep: if builtins.length grouped.${baseNameOf dep} == 1 then baseNameOf dep else dep;
       defaults = builtins.listToAttrs (
@@ -82,28 +102,48 @@ let
           unknown = lib.subtractLists (builtins.attrNames defaults ++ dependencies) (
             builtins.attrNames inputs
           );
-          lookup = dep: inputs.${dep} or inputs.${argument dep};
+          lookup =
+            dep:
+            let
+              package = inputs.${dep} or inputs.${argument dep};
+              minimum = minimumVersion dep;
+            in
+            assert lib.assertMsg (
+              minimum == null || lib.versionAtLeast package.version (builtins.head minimum)
+            ) "nixports: '${origin}' requires '${dep}', found version '${package.version}'";
+            package;
         in
         assert lib.assertMsg (
           unknown == [ ]
         ) "nixports: unknown dependency overrides for '${origin}': ${lib.concatStringsSep ", " unknown}";
         mkPort (
-          extra
+          (removeAttrs extra [
+            "dependencies"
+            "runtimePorts"
+            "registrationDependencies"
+          ])
           // {
             inherit pname origin port;
+            testAfterInstall = builtins.any isSelf (port.test or [ ]);
             checkedMetadata = mkMetadata [ origin ];
-            buildInputs = map lookup (port.libraries or [ ]) ++ extra.buildInputs or [ ];
-            runtimeInterpreters = map lookup runtime;
-            nativeBuildInputs = map lookup (port.build or [ ]);
-            nativeCheckInputs = map lookup (port.test or [ ]) ++ extra.nativeCheckInputs or [ ];
+            buildInputs = lib.unique (
+              map lookup (
+                (port.libraries or [ ])
+                ++ builtins.filter (dep: builtins.elem (dependencyPath dep) runtimePorts) runtime
+              )
+              ++ extra.buildInputs or [ ]
+            );
+            runtimeInputs = map lookup runtime;
+            nativeBuildInputs = map lookup (port.build or [ ]) ++ extra.nativeBuildInputs or [ ];
+            nativeCheckInputs = map lookup testDeps ++ extra.nativeCheckInputs or [ ];
           }
         );
     in
     assert lib.assertMsg (
       !(port ? subpackage)
     ) "nixports: port '${origin}' uses unsupported subpackage '${port.subpackage}'";
-    assert lib.assertMsg (builtins.all (dep: builtins.hasAttr dep interpreters) runtime)
-      "nixports: unsupported runtime dependencies of '${origin}': ${lib.concatStringsSep ", " (lib.subtractLists (builtins.attrNames interpreters) runtime)}";
+    assert lib.assertMsg (unsupportedRuntime == [ ])
+      "nixports: unsupported runtime dependencies of '${origin}': ${lib.concatStringsSep ", " unsupportedRuntime}";
     lib.makeOverridable build defaults;
   packages = lib.mapAttrs' (origin: lib.nameValuePair (baseNameOf origin)) byOrigin;
   catalogs = import ./catalog.nix {
@@ -156,6 +196,6 @@ in
       inherit pkgs packages;
       grapheme = resolve "lchat" (catalogs.originFor "libgrapheme");
     };
-    par-pledge = pkgs.callPackage ./par/test.nix { inherit (packages) par; };
+    par-pledge = pkgs.callPackage ./pkgs/par/test.nix { inherit (packages) par; };
   };
 }
