@@ -23,6 +23,11 @@ Nixpkgs derivations can use ports in `nativeBuildInputs` and `buildInputs`.
 The [installed-package check](../openbsd/tests/installed.nix) uses Samurai
 to compile a program against the uthash headers.
 
+Vim builds its translations with `gettext-tools` and links against
+`gettext-runtime`. Both come from the OpenBSD gettext port, which also
+provides `libtextstyle`. Each subpackage installs the files in its own
+packing list.
+
 Neovim uses the port's Lua 5.1 build to run with OpenBSD branch protection.
 Plugins that require LuaJIT's `ffi` module are unsupported.
 
@@ -78,8 +83,8 @@ nix flake check
 The catalog contains every package in the release index. [tested-ports](../openbsd/tested-ports)
 selects the ports checked against their Makefiles. Each reproducibility check
 builds the port in two fresh directories with the same install prefix and
-compares the resulting Nix archives. Flavors and subpackages still need build
-support.
+compares the resulting Nix archives. Flavor selection and other split ports
+are tracked in the [roadmap](roadmap.md).
 
 CI compiles Samurai and runs it on OpenBSD. Run `.github/check-openbsd.sh --full`
 on a Linux builder with KVM for the full suite.

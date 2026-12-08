@@ -2,8 +2,31 @@
   pkgs,
   framework,
   portsHash,
+  subpackages,
 }:
 origins:
+let
+  inherit (pkgs) lib;
+  readFields =
+    if subpackages == { } then
+      ''port-make "$origin"''
+    else
+      ''
+        case "$origin" in
+        ${lib.concatStringsSep "\n" (
+          lib.mapAttrsToList (path: selector: ''
+            ${lib.escapeShellArg path}) export SUBPACKAGE=${lib.escapeShellArg selector} ;;
+          '') subpackages
+        )}
+        esac
+        port-make "''${origin%%,*}"'';
+  suffix = lib.optionalString (subpackages != { }) "$SUBPACKAGE";
+  selectorCheck =
+    if subpackages == { } then
+      ''input != "-"''
+    else
+      "(input | words | sort) != ${builtins.toJSON (lib.sort builtins.lessThan (builtins.attrValues subpackages))}";
+in
 pkgs.runCommand "openbsd-ports-metadata.json"
   {
     nativeBuildInputs = [
@@ -12,11 +35,11 @@ pkgs.runCommand "openbsd-ports-metadata.json"
     ];
   }
   ''
-    for origin in ${pkgs.lib.escapeShellArgs origins}; do
-      port-make "$origin" IGNORE_IS_FATAL=Yes "show=MULTI_PACKAGES FULLPKGNAME LIB_DEPENDS BUILD_DEPENDS TEST_DEPENDS RUN_DEPENDS ROACH_SITES ROACH_URL DIST_SUBDIR ALL_DISTFILES" > fields
+    for origin in ${lib.escapeShellArgs origins}; do
+      ${readFields} IGNORE_IS_FATAL=Yes "show=MULTI_PACKAGES FULLPKGNAME${suffix} LIB_DEPENDS${suffix} BUILD_DEPENDS TEST_DEPENDS RUN_DEPENDS${suffix} ROACH_SITES ROACH_URL DIST_SUBDIR ALL_DISTFILES" > fields
       jq -Rn --arg origin "$origin" '
         def words: split(" ") | map(select(length > 0));
-        if input != "-" then error("nixports: unsupported subpackages in " + $origin) else
+        if ${selectorCheck} then error("nixports: unsupported subpackages in " + $origin) else
         {key: $origin, value: {
           fullName: input, libraries: (input | words), build: (input | words),
           test: (input | words), run: (input | words), sites: (input | words), remoteFile: input,

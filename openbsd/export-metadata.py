@@ -16,7 +16,7 @@ def add_build_fields(port, directory):
                            distinfo.read_bytes(), re.MULTILINE)
         if digest:
             port["hash"] = "sha256-" + digest[1].decode("ascii")
-    plist = directory / "pkg/PLIST"
+    plist = directory / "pkg" / ("PLIST" + port.get("subpackage", ""))
     if plist.is_file():
         programs = re.findall(rb"^(?:@bin )?bin/([a-zA-Z0-9_.+-]+)$", plist.read_bytes(), re.MULTILINE)
         if programs:
@@ -102,7 +102,7 @@ def export(database, ports_hash, database_hash, tree, output):
             if deps:
                 port[key] = deps
         origin = row["FullPkgPath"]
-        if "," not in origin and "subpackage" not in port:
+        if "," not in origin:
             directory = Path(tree) / origin
             groups = github[row["PathId"]]
             primary = row["ROACH_URL"]

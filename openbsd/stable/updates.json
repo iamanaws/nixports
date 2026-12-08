@@ -352,6 +352,34 @@
       "test": [
         "shells/bash",
         "sysutils/coreutils"
+      ],
+      "hash": "sha256-jYRSvD9Wqno5LGLdN3cz+D0TFO7WxS/kQChDmju03xg=",
+      "programs": [
+        "ldapadd",
+        "ldapcompare",
+        "ldapdelete",
+        "ldapexop",
+        "ldapmodify",
+        "ldapmodrdn",
+        "ldappasswd",
+        "ldapsearch",
+        "ldapurl",
+        "ldapvc",
+        "ldapwhoami"
+      ],
+      "patches": [
+        "patch-build_top_mk",
+        "patch-configure_ac",
+        "patch-contrib_slapd-modules_passwd_totp_Makefile",
+        "patch-doc_man_man5_slapd-config_5",
+        "patch-doc_man_man5_slapd_conf_5",
+        "patch-include_ldap_pvt_h",
+        "patch-libraries_libldap_os-ip_c",
+        "patch-libraries_libldap_os-local_c",
+        "patch-libraries_liblutil_uuid_c",
+        "patch-servers_slapd_back-mdb_init_c",
+        "patch-servers_slapd_slapd_conf",
+        "patch-servers_slapd_slapd_ldif"
       ]
     },
     "databases/openldap,-server": {
@@ -650,6 +678,33 @@
       ],
       "test": [
         "lang/python/3"
+      ],
+      "hash": "sha256-GcLcfYUg4QUy0IK0PDbE0tzGzZ5AUGxvWY5zOPhLvec=",
+      "programs": [
+        "clusterdb",
+        "createdb",
+        "createuser",
+        "dropdb",
+        "dropuser",
+        "ecpg",
+        "pg_config",
+        "pg_dump",
+        "pg_dumpall",
+        "pg_restore",
+        "psql",
+        "reindexdb",
+        "vacuumdb"
+      ],
+      "patches": [
+        "patch-src_Makefile_shlib",
+        "patch-src_backend_libpq_ip_c",
+        "patch-src_bin_initdb_initdb_c",
+        "patch-src_bin_scripts_vacuumdb_c",
+        "patch-src_include_storage_s_lock_h",
+        "patch-src_interfaces_ecpg_compatlib_Makefile",
+        "patch-src_interfaces_ecpg_ecpglib_Makefile",
+        "patch-src_interfaces_ecpg_pgtypeslib_Makefile",
+        "patch-src_interfaces_libpq_Makefile"
       ]
     },
     "databases/postgresql,-contrib": {
@@ -1108,6 +1163,13 @@
         "devel/git",
         "www/p5-HTTP-Daemon",
         "STEM-=0.130:devel/got"
+      ],
+      "hash": "sha256-VeBx2N+xbNWgSWaGsx5tYm5rfE5abfTCDEgExJVtQr4=",
+      "programs": [
+        "got",
+        "gotadmin",
+        "gotsys",
+        "tog"
       ]
     },
     "devel/got,-gitwrapper": {
@@ -1227,6 +1289,20 @@
       ],
       "test": [
         "lang/python/3"
+      ],
+      "hash": "sha256-fi+k6MfJjo2BQGcfV3JUKvqqaszPvXRlBohrbYX3+NY=",
+      "programs": [
+        "hb-gpu",
+        "hb-info",
+        "hb-raster",
+        "hb-shape",
+        "hb-subset",
+        "hb-vector",
+        "hb-view"
+      ],
+      "patches": [
+        "patch-src_check-symbols_py",
+        "patch-src_harfbuzz-config_cmake_in"
       ]
     },
     "devel/harfbuzz,-icu": {
@@ -1443,6 +1519,11 @@
       "run": [
         "devel/libgit2/py-git2",
         "lang/python/3"
+      ],
+      "hash": "sha256-klyuDdoal0Bu+ZnlPJKh0Y7zda3ULi01QVv0gRWjF5k=",
+      "programs": [
+        "chg",
+        "hg"
       ]
     },
     "devel/mercurial,-x11": {
@@ -2326,6 +2407,10 @@
       "build": [
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
+      ],
+      "hash": "sha256-/x3pX0AxwcV8Yz5kfcl8FSgtOqO8f7kHRfAPdN5KBU8=",
+      "patches": [
+        "patch-src_lib_OpenEXRCore_internal_thread_h"
       ]
     },
     "graphics/openexr,-doc": {
@@ -2685,6 +2770,36 @@
       ],
       "run": [
         "mail/femail,-chroot"
+      ],
+      "hash": "sha256-AjevhEeLenZJ05ZBU/G4ZT1iJVC4RvVtYwYt5oP7hrs=",
+      "programs": [
+        "phar",
+        "php",
+        "php-config",
+        "phpize"
+      ],
+      "patches": [
+        "patch-Zend_asm_jump_sparc64_sysv_elf_gas_S",
+        "patch-Zend_asm_make_mips64_n64_elf_gas_S",
+        "patch-Zend_asm_make_sparc64_sysv_elf_gas_S",
+        "patch-build_php_m4",
+        "patch-configure_ac",
+        "patch-ext_imap_config_m4",
+        "patch-ext_imap_php_imap_c",
+        "patch-ext_mysqlnd_config9_m4",
+        "patch-ext_openssl_openssl_c",
+        "patch-ext_openssl_xp_ssl_c",
+        "patch-ext_standard_crc32_c",
+        "patch-main_php_h",
+        "patch-main_php_ini_c",
+        "patch-php_ini-development",
+        "patch-php_ini-production",
+        "patch-sapi_cgi_cgi_main_c",
+        "patch-sapi_fpm_fpm_fpm_atomic_h",
+        "patch-sapi_fpm_www_conf_in",
+        "patch-scripts_Makefile_frag",
+        "patch-scripts_php-config_in",
+        "patch-scripts_phpize_in"
       ]
     },
     "lang/php/8.3,-apache": {
@@ -3507,6 +3622,27 @@
       ],
       "run": [
         "mail/femail,-chroot"
+      ],
+      "hash": "sha256-DI7DYOXdgVTycLL9UM1E7Mgk5u45yF+RExK4DU2uzXI=",
+      "patches": [
+        "patch-Zend_asm_make_mips64_n64_elf_gas_S",
+        "patch-build_php_m4",
+        "patch-configure_ac",
+        "patch-ext_hash_hash_xxhash_c",
+        "patch-ext_hash_php_hash_xxhash_h",
+        "patch-ext_mysqlnd_config9_m4",
+        "patch-ext_openssl_openssl_c",
+        "patch-ext_openssl_xp_ssl_c",
+        "patch-main_php_h",
+        "patch-main_php_ini_c",
+        "patch-php_ini-development",
+        "patch-php_ini-production",
+        "patch-sapi_cgi_cgi_main_c",
+        "patch-sapi_fpm_fpm_fpm_atomic_h",
+        "patch-sapi_fpm_www_conf_in",
+        "patch-scripts_Makefile_frag",
+        "patch-scripts_php-config_in",
+        "patch-scripts_phpize_in"
       ]
     },
     "lang/php/8.4,-apache": {
@@ -4277,6 +4413,27 @@
       ],
       "run": [
         "mail/femail,-chroot"
+      ],
+      "hash": "sha256-YHYCrK8MMGGBjpkW7ESgWOiz1DlZqDhiuc0+x79beF8=",
+      "patches": [
+        "patch-Zend_asm_make_mips64_n64_elf_gas_S",
+        "patch-build_php_m4",
+        "patch-configure_ac",
+        "patch-ext_hash_hash_xxhash_c",
+        "patch-ext_hash_php_hash_xxhash_h",
+        "patch-ext_mysqlnd_config9_m4",
+        "patch-ext_openssl_openssl_backend_common_c",
+        "patch-ext_openssl_xp_ssl_c",
+        "patch-main_php_h",
+        "patch-main_php_ini_c",
+        "patch-php_ini-development",
+        "patch-php_ini-production",
+        "patch-sapi_cgi_cgi_main_c",
+        "patch-sapi_fpm_fpm_fpm_atomic_h",
+        "patch-sapi_fpm_www_conf_in",
+        "patch-scripts_Makefile_frag",
+        "patch-scripts_php-config_in",
+        "patch-scripts_phpize_in"
       ]
     },
     "lang/php/8.5,-apache": {
@@ -5041,6 +5198,20 @@
       "build": [
         "devel/metaauto",
         "devel/autoconf/2.72"
+      ],
+      "hash": "sha256-i0foXuZ+k5Rek2IKBRqPRL/B6XNe1nB10Wb0p0t6Bgs=",
+      "programs": [
+        "pydoc3",
+        "python",
+        "python3",
+        "python3-config"
+      ],
+      "patches": [
+        "patch-Lib_ctypes_util_py",
+        "patch-Makefile_pre_in",
+        "patch-Modules__hashopenssl_c",
+        "patch-Modules_pyexpat_c",
+        "patch-configure_ac"
       ]
     },
     "lang/python/3,-gdbm": {
@@ -5145,6 +5316,44 @@
       ],
       "test": [
         "ruby-3.3.13:lang/ruby/3.3,"
+      ],
+      "hash": "sha256-TK5y6XG9HNsgyofSmRERgkF8UnbBYt6OrQqwUxQmzWE=",
+      "programs": [
+        "bundle33",
+        "bundler33",
+        "erb33",
+        "gem33",
+        "irb33",
+        "racc33",
+        "rake33",
+        "rbs33",
+        "rdbg33",
+        "rdoc33",
+        "ri33",
+        "ruby33",
+        "syntax_suggest33",
+        "typeprof33"
+      ],
+      "patches": [
+        "patch-common_mk",
+        "patch-compile_c",
+        "patch-configure",
+        "patch-coroutine_amd64_Context_S",
+        "patch-ext_etc_etc_c",
+        "patch-ext_extmk_rb",
+        "patch-ext_ripper_depend",
+        "patch-lib_drb_ssl_rb",
+        "patch-lib_fileutils_rb",
+        "patch-lib_mkmf_rb",
+        "patch-lib_rubygems_commands_install_command_rb",
+        "patch-lib_rubygems_dependency_installer_rb",
+        "patch-lib_rubygems_ext_builder_rb",
+        "patch-lib_rubygems_ext_ext_conf_builder_rb",
+        "patch-lib_rubygems_rb",
+        "patch-template_Makefile_in",
+        "patch-template_builtin_binary_inc_tmpl",
+        "patch-test_rubygems_test_gem_installer_rb",
+        "patch-tool_leaked-globals"
       ]
     },
     "lang/ruby/3.3,-ri_docs": {
@@ -5184,6 +5393,42 @@
       ],
       "test": [
         "ruby-3.4.12:lang/ruby/3.4,"
+      ],
+      "hash": "sha256-Xl2FrZOwrczLrUdzNoD0iSvQB44zQkN/e6vOAcGHJHk=",
+      "programs": [
+        "bundle34",
+        "bundler34",
+        "erb34",
+        "gem34",
+        "irb34",
+        "racc34",
+        "rake34",
+        "rbs34",
+        "rdbg34",
+        "rdoc34",
+        "ri34",
+        "ruby34",
+        "syntax_suggest34",
+        "typeprof34"
+      ],
+      "patches": [
+        "patch-common_mk",
+        "patch-compile_c",
+        "patch-configure",
+        "patch-ext_etc_etc_c",
+        "patch-ext_extmk_rb",
+        "patch-ext_ripper_depend",
+        "patch-lib_fileutils_rb",
+        "patch-lib_mkmf_rb",
+        "patch-lib_rubygems_commands_install_command_rb",
+        "patch-lib_rubygems_dependency_installer_rb",
+        "patch-lib_rubygems_ext_builder_rb",
+        "patch-lib_rubygems_ext_ext_conf_builder_rb",
+        "patch-lib_rubygems_rb",
+        "patch-template_Makefile_in",
+        "patch-template_builtin_binary_inc_tmpl",
+        "patch-test_reline_test_reline_rb",
+        "patch-test_rubygems_test_gem_installer_rb"
       ]
     },
     "lang/ruby/3.4,-ri_docs": {
@@ -5223,6 +5468,46 @@
       ],
       "test": [
         "ruby-4.0.9:lang/ruby/4.0,"
+      ],
+      "hash": "sha256-w1NQaC/wULeXAtV63kUW5zNgY/UQFV0Z+y+1s/OQlRE=",
+      "programs": [
+        "bundle40",
+        "bundler40",
+        "erb40",
+        "gem40",
+        "irb40",
+        "minitest40",
+        "racc40",
+        "rake40",
+        "rbs40",
+        "rdbg40",
+        "rdoc40",
+        "ri40",
+        "ruby40",
+        "syntax_suggest40",
+        "test-unit40",
+        "typeprof40"
+      ],
+      "patches": [
+        "patch-common_mk",
+        "patch-compile_c",
+        "patch-configure",
+        "patch-ext_etc_etc_c",
+        "patch-ext_extmk_rb",
+        "patch-ext_ripper_depend",
+        "patch-lib_fileutils_rb",
+        "patch-lib_mkmf_rb",
+        "patch-lib_rubygems_commands_install_command_rb",
+        "patch-lib_rubygems_dependency_installer_rb",
+        "patch-lib_rubygems_ext_builder_rb",
+        "patch-lib_rubygems_ext_ext_conf_builder_rb",
+        "patch-lib_rubygems_rb",
+        "patch-spec_ruby_library_socket_socket_connect_spec_rb",
+        "patch-spec_ruby_library_socket_tcpsocket_shared_new_rb",
+        "patch-template_Makefile_in",
+        "patch-test_ruby_test_box_rb",
+        "patch-test_rubygems_test_gem_commands_install_command_rb",
+        "patch-test_rubygems_test_gem_installer_rb"
       ]
     },
     "lang/ruby/4.0,-ri_docs": {
@@ -5279,6 +5564,21 @@
         "security/p5-IO-Socket-SSL",
         "sysutils/p5-Unix-Syslog",
         "security/clamav"
+      ],
+      "hash": "sha256-aXPuWCsZNHnMsOfTda0ggFEjbuAxihcHHSYzl6KCMYk=",
+      "programs": [
+        "amavisd-release",
+        "amavisd-signer",
+        "amavisd-submit",
+        "p0f-analyzer.pl"
+      ],
+      "patches": [
+        "patch-bin_amavis-mc",
+        "patch-bin_amavis-services",
+        "patch-conf_amavisd_conf",
+        "patch-conf_amavisd_conf-default",
+        "patch-lib_Amavis_Conf_pm",
+        "patch-lib_Amavis_SpamControl_SpamAssassin_pm"
       ]
     },
     "mail/amavisd-new,-utils": {
@@ -6276,6 +6576,13 @@
       ],
       "build": [
         "textproc/groff"
+      ],
+      "hash": "sha256-8/JFa+BTTewXCWpNlM9rVIfXnyGrkO8M5zTCxWumoxI=",
+      "patches": [
+        "patch-cf_cf_Makefile",
+        "patch-cf_feature_msp_m4",
+        "patch-cf_m4_proto_m4",
+        "patch-mail_local_Makefile_m4"
       ]
     },
     "mail/sendmail,-libmilter": {
@@ -6645,6 +6952,20 @@
       "run": [
         "devel/desktop-file-utils",
         "x11/gtk+4,-guic"
+      ],
+      "hash": "sha256-C+gBTX20woJAFngghVCVBB3Zgmo2CmF0tKC8SwQM56E=",
+      "programs": [
+        "alc",
+        "alcc",
+        "amule",
+        "amulegui",
+        "cas",
+        "ed2k",
+        "mldonkey_importer",
+        "wxcas"
+      ],
+      "patches": [
+        "patch-CMakeLists_txt"
       ]
     },
     "net/amule,-daemon": {
@@ -6815,6 +7136,45 @@
       "test": [
         "freeradius-3.2.11:net/freeradius,",
         "lang/python/3"
+      ],
+      "hash": "sha256-6OUkBXEpjP+5g80+KueY8/hnJCpL4r56XbWNV9gQfQI=",
+      "programs": [
+        "dhcpclient",
+        "map_unit",
+        "rad_counter",
+        "radattr",
+        "radclient",
+        "radconf2json",
+        "radcrypt",
+        "raddict2json",
+        "radeapclient",
+        "radlast",
+        "radmod2json",
+        "radsecret",
+        "radsqlrelay",
+        "radtest",
+        "radwho",
+        "radzap",
+        "rlm_ippool_tool",
+        "rlm_sqlippool_tool",
+        "smbencrypt"
+      ],
+      "patches": [
+        "patch-configure",
+        "patch-doc_README",
+        "patch-raddb_certs_Makefile",
+        "patch-raddb_radiusd_conf_in",
+        "patch-scripts_libtool_mk",
+        "patch-src_main_all_mk",
+        "patch-src_main_cb_c",
+        "patch-src_main_command_c",
+        "patch-src_main_detail_c",
+        "patch-src_main_listen_c",
+        "patch-src_main_radsniff_c",
+        "patch-src_main_tls_c",
+        "patch-src_modules_rlm_eap_types_rlm_eap_fast_rlm_eap_fast_c",
+        "patch-src_modules_rlm_pap_rlm_pap_c",
+        "patch-src_modules_rlm_unix_rlm_unix_c"
       ]
     },
     "net/freeradius,-freetds": {
@@ -7101,6 +7461,14 @@
       ],
       "run": [
         "net/monitoring-plugins"
+      ],
+      "hash": "sha256-DvQH6JGlo2vdCOjUe3DcCaqC8bFCJf8DHXMAvqry7Sw=",
+      "patches": [
+        "patch-etc_icinga2_conf_d_groups_conf",
+        "patch-etc_icinga2_conf_d_hosts_conf",
+        "patch-etc_icinga2_conf_d_services_conf",
+        "patch-etc_icinga2_constants_conf_cmake",
+        "patch-itl_plugins-contrib_d_web_conf"
       ]
     },
     "net/icinga/core2,-mysql": {
@@ -7305,6 +7673,22 @@
       ],
       "run": [
         "lang/python/3"
+      ],
+      "hash": "sha256-NHgiC+YrOqNhosf5fV0pibk094ZOgtS9FwVuHiCLlzU=",
+      "programs": [
+        "kea-msg-compiler"
+      ],
+      "patches": [
+        "patch-meson_build",
+        "patch-src_bin_d2_d2_lexer_cc",
+        "patch-src_bin_dhcp4_dhcp4_lexer_cc",
+        "patch-src_bin_dhcp6_dhcp6_lexer_cc",
+        "patch-src_bin_keactrl_meson_build",
+        "patch-src_bin_netconf_netconf_lexer_cc",
+        "patch-src_lib_dhcp_pkt_cc",
+        "patch-src_lib_dhcp_pkt_h",
+        "patch-src_lib_eval_lexer_cc",
+        "patch-src_lib_log_logger_level_impl_cc"
       ]
     },
     "net/kea,-mysql": {
@@ -7660,6 +8044,36 @@
       ],
       "run": [
         "lang/lua/5.3"
+      ],
+      "hash": "sha256-cMsknOv5gihdRMQXBK0VJNNznVneBTSDLFdvladZU6Y=",
+      "programs": [
+        "calidns",
+        "dnsbulktest",
+        "dnsgram",
+        "dnspcap2calidns",
+        "dnspcap2protobuf",
+        "dnsreplay",
+        "dnsscan",
+        "dnsscope",
+        "dnstcpbench",
+        "dnswasher",
+        "dumresp",
+        "ixfrdist",
+        "ixplore",
+        "nproxy",
+        "nsec3dig",
+        "pdns_control",
+        "pdns_notify",
+        "pdnsutil",
+        "saxfr",
+        "sdig",
+        "stubquery",
+        "zone2json",
+        "zone2sql"
+      ],
+      "patches": [
+        "patch-configure_ac",
+        "patch-ext_protozero_include_protozero_config_hpp"
       ]
     },
     "net/powerdns,-ldap": {
@@ -7916,6 +8330,77 @@
       "run": [
         "databases/tdb,-python",
         "net/py-dnspython"
+      ],
+      "hash": "sha256-2bAdrOXK28OfED7sTe9HHtzpr2yE9a3pXs9H3fBQnyY=",
+      "programs": [
+        "cifsdd",
+        "dbwrap_tool",
+        "dumpmscat",
+        "gentest",
+        "ldbadd",
+        "ldbdel",
+        "ldbedit",
+        "ldbmodify",
+        "ldbrename",
+        "ldbsearch",
+        "locktest",
+        "masktest",
+        "mdsearch",
+        "mvxattr",
+        "ndrdump",
+        "net",
+        "nmblookup",
+        "ntlm_auth",
+        "oLschema2ldif",
+        "pdbedit",
+        "profiles",
+        "regdiff",
+        "regpatch",
+        "regshell",
+        "regtree",
+        "rpcclient",
+        "samba-log-parser",
+        "samba-tool",
+        "sharesec",
+        "smbcacls",
+        "smbclient",
+        "smbcontrol",
+        "smbcquotas",
+        "smbget",
+        "smbpasswd",
+        "smbspool",
+        "smbstatus",
+        "smbtar",
+        "smbtorture",
+        "smbtree",
+        "testparm",
+        "wbinfo",
+        "wspsearch"
+      ],
+      "patches": [
+        "patch-Makefile",
+        "patch-auth_auth_log_c",
+        "patch-buildtools_wafsamba_samba_abi_py",
+        "patch-buildtools_wafsamba_samba_autoconf_py",
+        "patch-buildtools_wafsamba_samba_conftests_py",
+        "patch-buildtools_wafsamba_samba_install_py",
+        "patch-buildtools_wafsamba_symbols_py",
+        "patch-buildtools_wafsamba_wafsamba_py",
+        "patch-buildtools_wafsamba_wscript",
+        "patch-examples_fuse_wscript_build",
+        "patch-lib_tevent_tevent_internal_h",
+        "patch-lib_tevent_wscript",
+        "patch-lib_util_charset_wscript_configure",
+        "patch-python_samba_provision___init___py",
+        "patch-source3_lib_sysquotas_4B_c",
+        "patch-source3_lib_sysquotas_c",
+        "patch-source3_modules_vfs_default_c",
+        "patch-source3_modules_vfs_streams_xattr_c",
+        "patch-source3_torture_test_messaging_send_all_c",
+        "patch-source3_wscript",
+        "patch-source3_wscript_build",
+        "patch-source4_dsdb_samdb_ldb_modules_acl_c",
+        "patch-source4_scripting_bin_samba_upgradedns"
       ]
     },
     "net/samba,-docs": {
@@ -8044,6 +8529,16 @@
       ],
       "run": [
         "x11/qt6/qtsvg"
+      ],
+      "hash": "sha256-Jo9Bvfis7lYbZwIXz26nTPnneUd1Q+WfkvHNAClKA90=",
+      "programs": [
+        "wireshark"
+      ],
+      "patches": [
+        "patch-capture_capture-pcap-util_c",
+        "patch-cmake_modules_FindPCAP_cmake",
+        "patch-tools_radiotap-gen_CMakeLists_txt",
+        "patch-ui_qt_utils_qt_ui_utils_cpp"
       ]
     },
     "net/wireshark,-text": {
@@ -8124,6 +8619,39 @@
       "run": [
         "print/cups-browsed",
         "print/cups-filters"
+      ],
+      "hash": "sha256-ITCE6nv0+ftxipdD7tge8mALjJBEjq1/p3ztzw6twHY=",
+      "programs": [
+        "cancel",
+        "cupstestppd",
+        "ippeveprinter",
+        "ippfind",
+        "ipptool",
+        "lp",
+        "lpoptions",
+        "lpq",
+        "lpr",
+        "lprm",
+        "lpstat",
+        "ppdc",
+        "ppdhtml",
+        "ppdi",
+        "ppdmerge",
+        "ppdpo"
+      ],
+      "patches": [
+        "patch-Makedefs_in",
+        "patch-backend_ipp_c",
+        "patch-config-scripts_cups-common_m4",
+        "patch-config-scripts_cups-sharedlibs_m4",
+        "patch-cups_Makefile",
+        "patch-cups_getifaddrs-internal_h",
+        "patch-cups_http-addrlist_c",
+        "patch-notifier_Makefile",
+        "patch-scheduler_Makefile",
+        "patch-scheduler_auth_c",
+        "patch-scheduler_ipp_c",
+        "patch-test_run-stp-tests_sh"
       ]
     },
     "print/cups,-libs": {
@@ -9757,6 +10285,27 @@
       ],
       "run": [
         "x11/gnustep/make"
+      ],
+      "hash": "sha256-1f8ET9uTqv+neSbX/hVFNo4VlN4woneVVbt4uy7bGXA=",
+      "programs": [
+        "connect-EOAdaptor",
+        "load-EOAdaptor",
+        "wod"
+      ],
+      "patches": [
+        "patch-configure",
+        "patch-sope-appserver_NGObjWeb_DynamicElements_decommon_h",
+        "patch-sope-appserver_NGObjWeb_GNUmakefile_preamble",
+        "patch-sope-appserver_NGObjWeb_SoObjects_GNUmakefile_preamble",
+        "patch-sope-appserver_NGObjWeb_WebDAV_GNUmakefile_preamble",
+        "patch-sope-appserver_NGObjWeb_WebDAV_SoSubscriptionManager_m",
+        "patch-sope-appserver_NGObjWeb_subdirs_make",
+        "patch-sope-appserver_WEExtensions_WETableView_WETableView_m",
+        "patch-sope-core_NGStreams_NGStreamCoder_m",
+        "patch-sope-mime_NGImap4_NGImap4Folder_m",
+        "patch-sope-mime_NGImap4_NGImap4ResponseParser_m",
+        "patch-sope-xml_DOM_GNUmakefile_preamble",
+        "patch-sope-xml_SaxObjC_GNUmakefile_preamble"
       ]
     },
     "www/sope,-mysql": {
@@ -9825,6 +10374,13 @@
       ],
       "test": [
         "devel/cppunit"
+      ],
+      "hash": "sha256-Us1xb1aPrMvT4jfXf9NRjL/hVI36Lr2IcbWhEuirAGM=",
+      "patches": [
+        "patch-src_acl_external_eDirectory_userip_ext_edirectory_userip_acl_cc",
+        "patch-src_acl_external_kerberos_ldap_group_support_resolv_cc",
+        "patch-src_acl_external_wbinfo_group_ext_wbinfo_group_acl_pl_in",
+        "patch-src_squid_8_in"
       ]
     },
     "www/squid,-ldap": {

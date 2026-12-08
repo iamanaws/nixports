@@ -15,10 +15,12 @@ let
     inherit pkgs;
     ports = stable.tree;
   };
-  mkMetadata = import ./metadata.nix {
-    inherit pkgs framework;
-    portsHash = ports.narHash;
-  };
+  mkMetadata =
+    subpackages:
+    import ./metadata.nix {
+      inherit pkgs framework subpackages;
+      portsHash = ports.narHash;
+    };
   saved = builtins.fromJSON (builtins.readFile metadataFile);
   stable = import ./stable.nix {
     inherit pkgs updates;
@@ -125,12 +127,17 @@ let
       inherit (pkgs.buildPackages) autoconf pkg-config makeWrapper;
     };
   };
+  gettext = pkgs.callPackage ./pkgs/gettext.nix {
+    inherit mkPort mkMetadata;
+    inherit (stable) ports;
+    libiconv = providers."converters/libiconv" or pkgs.libiconv;
+    xz = providers."archivers/xz" or pkgs.xz;
+  };
+  inherit (gettext) subpackages;
   byOrigin = lib.genAttrs tested packageFor;
   interpreters = byPortPath { bash = pkgs.bash; };
   providers = byPortPath dependencyProviders;
   systemProviders = {
-    "devel/gettext,-runtime" = pkgs.gettext;
-    "devel/gettext,-tools" = pkgs.buildPackages.gettext;
     "devel/gmake" = pkgs.buildPackages.gnumake;
     "security/libsodium" = pkgs.libsodium;
   };
@@ -144,16 +151,25 @@ let
   resolve =
     origin: dep:
     let
-      path = dependencyPath dep;
+      specified = dependencyPath dep;
+      parts = builtins.match "([^,]+),(-[^,]+)" specified;
+      path =
+        if
+          parts != null && (stable.ports.${builtins.head parts}.subpackage or null) == builtins.elemAt parts 1
+        then
+          builtins.head parts
+        else
+          specified;
     in
-    providers.${path} or overrides.${origin}.dependencies.${path} or systemProviders.${path}
-      or interpreters.${path} or (
+    providers.${specified} or providers.${path} or overrides.${origin}.dependencies.${path}
+      or systemProviders.${path} or interpreters.${path} or (
         if builtins.hasAttr path stable.ports then
           packageFor path
         else
           throw "nixports: port '${origin}' has an unsupported dependency '${dep}'"
       );
-  packageFor =
+  packageFor = origin: subpackages.${origin} or (singlePackageFor origin);
+  singlePackageFor =
     origin:
     let
       port = stable.ports.${origin} or (throw "nixports: no entry for port '${origin}' in the catalog");
@@ -201,7 +217,7 @@ let
           // {
             inherit pname origin port;
             testAfterInstall = builtins.any isSelf (port.test or [ ]);
-            checkedMetadata = mkMetadata [ origin ];
+            checkedMetadata = mkMetadata { } [ origin ];
             buildInputs = lib.unique (
               map lookup (
                 (port.libraries or [ ])
@@ -221,10 +237,12 @@ let
     assert lib.assertMsg (unsupportedRuntime == [ ])
       "nixports: unsupported runtime dependencies of '${origin}': ${lib.concatStringsSep ", " unsupportedRuntime}";
     lib.makeOverridable build defaults;
-  packages = lib.mapAttrs' (origin: lib.nameValuePair (baseNameOf origin)) byOrigin;
+  regularPackages = lib.mapAttrs' (origin: lib.nameValuePair (baseNameOf origin)) byOrigin;
+  packages = regularPackages // lib.mapAttrs' (_: pkg: lib.nameValuePair pkg.pname pkg) subpackages;
   catalogs = import ./catalog.nix {
     inherit (stable) ports;
     inherit pkgs packageFor;
+    subpackageOrigins = builtins.attrNames subpackages;
   };
   reproducible =
     name: package:
@@ -249,7 +267,15 @@ in
 {
   inherit (catalogs) catalog byName;
   packages = packages // tools;
-  checks = lib.mapAttrs' reproducible packages // {
+  checks = lib.mapAttrs' reproducible (regularPackages // { gettext = packages.gettext-tools; }) // {
+    gettext = pkgs.callPackage ./tests/gettext.nix {
+      inherit (packages)
+        gettext-runtime
+        gettext-tools
+        libtextstyle
+        vim
+        ;
+    };
     samurai-smoke = packages.samurai.overrideAttrs {
       doInstallCheck = true;
       installCheckPhase = ''

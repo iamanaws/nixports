@@ -2,6 +2,7 @@
   pkgs,
   ports,
   packageFor,
+  subpackageOrigins,
 }:
 let
   inherit (pkgs) lib;
@@ -17,7 +18,9 @@ let
       if builtins.head group == path then packageFor path else subtree (path + "/") group
     ) (lib.groupBy (path: builtins.head (lib.splitString "/" (lib.removePrefix prefix path))) paths);
   catalog = subtree "" origins;
-  groups = lib.groupBy (path: (builtins.parseDrvName ports.${path}.fullName).name) origins;
+  groups = lib.groupBy (path: (builtins.parseDrvName ports.${path}.fullName).name) (
+    origins ++ builtins.filter (lib.hasInfix ",") subpackageOrigins
+  );
   originsByName = lib.mapAttrs (
     name: paths:
     if builtins.length paths == 1 then
