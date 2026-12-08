@@ -40,6 +40,7 @@ let
     ports = stable.tree;
   };
   byPortPath = attrs: lib.mapAttrs' (name: lib.nameValuePair (catalogs.originFor name)) attrs;
+  locale = pkgs.openbsd.mkDerivation { path = "usr.bin/locale"; };
   overrides = byPortPath {
     par = import ./pkgs/par;
     pigz = {
@@ -51,12 +52,25 @@ let
     };
     sl.buildInputs = [ pkgs.ncurses ];
     uthash.nativeCheckInputs = [ pkgs.buildPackages.perl ];
+    vim = import ./pkgs/vim.nix {
+      inherit (pkgs)
+        lib
+        libiconv
+        ncurses
+        gnutar
+        ;
+      inherit locale;
+      inherit (pkgs.buildPackages) autoconf pkg-config makeWrapper;
+    };
   };
   byOrigin = lib.genAttrs tested packageFor;
   interpreters = byPortPath { bash = pkgs.bash; };
   providers = byPortPath dependencyProviders;
   systemProviders = {
+    "devel/gettext,-runtime" = pkgs.gettext;
+    "devel/gettext,-tools" = pkgs.buildPackages.gettext;
     "devel/gmake" = pkgs.buildPackages.gnumake;
+    "security/libsodium" = pkgs.libsodium;
   };
   minimumVersion = builtins.match "[^:]+->=([^:]+):([^:]+)";
   dependencyPath =
