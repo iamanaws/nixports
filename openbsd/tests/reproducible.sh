@@ -12,12 +12,17 @@ for build in first second; do
         "$@"
     )
 
-    if [[ $build == first ]]; then
-        "$nixStore" --dump "$out" > "$work/first.nar"
-    else
-        "$nixStore" --dump "$out" | "$cmp" "$work/first.nar" -
-    fi
-    "$coreutils/bin/chmod" -R u+w "$out"
-    "$coreutils/bin/rm" -rf "$out"
+    for output in ${outputs:-out}; do
+        path=${!output}
+        if [[ $build == first ]]; then
+            "$nixStore" --dump "$path" > "$work/$output.nar"
+        else
+            "$nixStore" --dump "$path" | "$cmp" "$work/$output.nar" -
+        fi
+        "$coreutils/bin/chmod" -R u+w "$path"
+        "$coreutils/bin/rm" -rf "$path"
+    done
 done
-"$coreutils/bin/touch" "$out"
+for output in ${outputs:-out}; do
+    "$coreutils/bin/touch" "${!output}"
+done
