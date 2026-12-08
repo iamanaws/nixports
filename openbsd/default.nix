@@ -113,31 +113,21 @@ let
   reproducible =
     name: package:
     let
-      # A distinct derivation makes Nix build the same recipe twice.
-      second = package.overrideAttrs (old: {
-        env = old.env // {
-          NIXPORTS_REBUILD = "1";
-        };
-      });
       checkName = "${name}-reproducible";
     in
     lib.nameValuePair checkName (
-      pkgs.runCommand checkName
-        {
-          nativeBuildInputs = [
-            pkgs.nix
-            pkgs.perl
-          ];
-          first = package;
-          inherit second;
-        }
-        ''
-          nix-store --dump ${package} > first.nar
-          # Store paths embedded by the package (such as pkg-config prefixes) differ between derivations.
-          nix-store --dump "$second" | perl -pe 's/\Q$ENV{second}\E/$ENV{first}/g' > second.nar
-          cmp first.nar second.nar
-          touch "$out"
-        ''
+      package.overrideAttrs {
+        name = checkName;
+        args = [
+          "-e"
+          ./tests/reproducible.sh
+          package.builder
+        ]
+        ++ package.args;
+        inherit (pkgs.buildPackages) coreutils;
+        nixStore = lib.getExe' pkgs.buildPackages.nix "nix-store";
+        cmp = lib.getExe' pkgs.buildPackages.diffutils "cmp";
+      }
     );
 in
 {

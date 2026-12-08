@@ -73,8 +73,10 @@ nix flake check
 ```
 
 The catalog contains every package in the release index. [tested-ports](../openbsd/tested-ports)
-selects the ports checked against their Makefiles and built twice for
-reproducibility. Flavors and subpackages still need build support.
+selects the ports checked against their Makefiles. Each reproducibility check
+builds the port in two fresh directories with the same install prefix and
+compares the resulting Nix archives. Flavors and subpackages still need build
+support.
 
 CI compiles Samurai and runs it on OpenBSD. Run `.github/check-openbsd.sh --full`
 on a Linux builder with KVM for the full suite.
