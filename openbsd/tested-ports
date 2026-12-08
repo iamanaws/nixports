@@ -1,6 +1,7 @@
 archivers/pigz
 devel/samurai
 devel/uthash
+editors/neovim
 editors/vim
 games/sl
 misc/lchat

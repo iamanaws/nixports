@@ -23,6 +23,9 @@ Nixpkgs derivations can use ports in `nativeBuildInputs` and `buildInputs`.
 The [installed-package check](../openbsd/tests/installed.nix) uses Samurai
 to compile a program against the uthash headers.
 
+Neovim uses the port's Lua 5.1 build to run with OpenBSD branch protection.
+Plugins that require LuaJIT's `ffi` module are unsupported.
+
 ## Updating ports
 
 The release tarball stays fixed. nixports ships changes from OpenBSD's

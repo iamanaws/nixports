@@ -40,8 +40,29 @@ let
     ports = stable.tree;
   };
   byPortPath = attrs: lib.mapAttrs' (name: lib.nameValuePair (catalogs.originFor name)) attrs;
+  luaModule = {
+    makeArgs = [ "NIXPORTS_MODULES=lang/lua" ];
+    nativeBuildInputs = [ pkgs.buildPackages.pkg-config ];
+    runtimePorts = [ "lang/lua/5.1" ];
+  };
+  installedLuaModule = luaModule // {
+    preCheck = ''export LUA_CPATH="$out/lib/lua/5.1/?.so;''${LUA_CPATH:-;}"'';
+  };
   locale = pkgs.openbsd.mkDerivation { path = "usr.bin/locale"; };
+  portsCmake = pkgs.buildPackages.cmake.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      patch -p0 --fuzz=0 < ${stable.tree}/devel/cmake/patches/patch-Source_cmGeneratorTarget_cxx
+      substituteInPlace Source/cmGeneratorTarget.cxx \
+        --replace-fail 'cmStateEnums::SHARED_LIBRARY' 'cm::TargetType::SHARED_LIBRARY'
+    '';
+  });
   overrides = byPortPath {
+    lua-lpeg = luaModule;
+    lua-compat53 = luaModule;
+    lua-bitop = installedLuaModule;
+    lua-libmpack = installedLuaModule // {
+      runtimePorts = luaModule.runtimePorts ++ [ "devel/libmpack/main" ];
+    };
     par = import ./pkgs/par;
     pigz = {
       buildInputs = [ pkgs.zlib ];
@@ -52,6 +73,47 @@ let
     };
     sl.buildInputs = [ pkgs.ncurses ];
     uthash.nativeCheckInputs = [ pkgs.buildPackages.perl ];
+    unibilium.nativeBuildInputs = [ pkgs.buildPackages.perl ];
+    gperf = {
+      nativeBuildInputs = [ pkgs.buildPackages.texinfo ];
+      makeArgs = [ "CXXFLAGS+=-std=c++14" ];
+    };
+    "lang/lua/5.1" = {
+      setupHook = ./pkgs/lua51-setup-hook.sh;
+      buildInputs = [
+        pkgs.libedit
+        pkgs.ncurses
+      ];
+      postPatch = ''
+        substituteInPlace src/Makefile --replace-fail '-ledit -lcurses' '-ledit -lncurses'
+        substituteInPlace src/luaconf.h \
+          --replace-fail '<readline/readline.h>' '<editline/readline.h>' \
+          --replace-fail '#include <readline/history.h>' ""
+      '';
+    };
+    tree-sitter.makeArgs = [ "LOCALBASE=\${PREFIX}" ];
+    libutf8proc = {
+      dependencies = {
+        "devel/cmake/core" = portsCmake;
+        "devel/ninja" = pkgs.buildPackages.ninja;
+      };
+      localTools = [ portsCmake ];
+      makeArgs = [ "NIXPORTS_MODULES=devel/cmake" ];
+    };
+    neovim = import ./pkgs/neovim.nix {
+      inherit locale;
+      inherit (pkgs)
+        lib
+        cmake
+        ninja
+        pkg-config
+        makeWrapper
+        libiconv
+        libuv
+        intltool
+        python3Packages
+        ;
+    };
     vim = import ./pkgs/vim.nix {
       inherit (pkgs)
         lib
