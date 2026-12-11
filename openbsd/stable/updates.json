@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-05T23:59:59Z",
+  "date": "2026-12-11T22:04:26Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-GVs5oliWw5+n+M5cM2DGTEn7JOaqAVNlWTyWXEYvFQA=",
-  "treeHash": "sha256-JjlGun8pxzSbWkPE4xuKOhniiYFSiEds1/orNG3+6FY=",
+  "databaseHash": "sha256-/YxOZNdmSNMWI6O6z9d8ODVwSdK8GSkWDHmryeJ5/0M=",
+  "treeHash": "sha256-ux4otDU5Wcf516EVrOpnk9Q3FPpkKA6k8Nhdfh735sQ=",
   "removedPorts": [],
   "ports": {
     "archivers/brotli": {
@@ -45,11 +45,11 @@
       ]
     },
     "archivers/libarchive": {
-      "fullName": "libarchive-3.8.10",
+      "fullName": "libarchive-3.8.11",
       "archives": [
-        "libarchive-3.8.10.tar.xz"
+        "libarchive-3.8.11.tar.xz"
       ],
-      "remoteFile": "libarchive-3.8.10.tar.xz",
+      "remoteFile": "libarchive-3.8.11.tar.xz",
       "sites": [
         "https://www.libarchive.org/downloads/"
       ],
@@ -64,7 +64,7 @@
       "build": [
         "STEM->=5.4.0:archivers/xz"
       ],
-      "hash": "sha256-VsrXZUWdXuJaO3YfkMR9mTedKCl/v7ctkIiA1rh1+5Y=",
+      "hash": "sha256-o9wIcrGznaNNwY7xuUTw8R/9N0JdcK4EvmeSefHPQ9I=",
       "programs": [
         "bsdcat",
         "bsdcpio",
@@ -79,7 +79,7 @@
       ]
     },
     "archivers/libmspack": {
-      "fullName": "libmspack-0.12alphav2",
+      "fullName": "libmspack-0.12alphap0v2",
       "archives": [
         "libmspack-0.12alpha.tar.gz"
       ],
@@ -92,7 +92,8 @@
       ],
       "hash": "sha256-GDTRB5pujblUb6ldOh/Cz2dhJKimC73X8wsttOtK1oM=",
       "patches": [
-        "patch-Makefile_in"
+        "patch-Makefile_in",
+        "patch-mspack_chmd_c"
       ]
     },
     "archivers/py-brotli": {
@@ -143,6 +144,42 @@
       "run": [
         "devel/py-cffi",
         "lang/python/3"
+      ]
+    },
+    "archivers/xz": {
+      "fullName": "xz-5.8.5",
+      "archives": [
+        "xz-5.8.5.tar.gz"
+      ],
+      "remoteFile": "xz-5.8.5.tar.gz",
+      "sites": [
+        "https://github.com/tukaani-project/xz/releases/download/v5.8.5/"
+      ],
+      "hash": "sha256-c5O9QeusecmBdUfye1maVdtVdJePWQJFP1qeZmX+x4k=",
+      "programs": [
+        "lzcat",
+        "lzcmp",
+        "lzdiff",
+        "lzegrep",
+        "lzfgrep",
+        "lzgrep",
+        "lzless",
+        "lzma",
+        "lzmadec",
+        "lzmainfo",
+        "lzmore",
+        "unlzma",
+        "unxz",
+        "xz",
+        "xzcat",
+        "xzcmp",
+        "xzdec",
+        "xzdiff",
+        "xzegrep",
+        "xzfgrep",
+        "xzgrep",
+        "xzless",
+        "xzmore"
       ]
     },
     "archivers/zstd": {
@@ -1715,8 +1752,15 @@
         "virtualenv"
       ]
     },
+    "devel/quirks": {
+      "fullName": "quirks-7.228",
+      "distfileCount": 0,
+      "run": [
+        "databases/updatedb"
+      ]
+    },
     "devel/rebar3": {
-      "fullName": "erl28-rebar3-3.28.0",
+      "fullName": "erl28-rebar3-3.28.1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/28",
@@ -1727,7 +1771,7 @@
       ]
     },
     "devel/rebar3,erlang27": {
-      "fullName": "erl27-rebar3-3.28.0",
+      "fullName": "erl27-rebar3-3.28.1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/27",
@@ -1738,7 +1782,7 @@
       ]
     },
     "devel/rebar3,erlang29": {
-      "fullName": "erl29-rebar3-3.28.0",
+      "fullName": "erl29-rebar3-3.28.1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/29",
@@ -2193,6 +2237,33 @@
         "lang/python/3"
       ]
     },
+    "games/gargoyle": {
+      "fullName": "garglk-2026.1.1p0v0",
+      "archives": [
+        "garglk-2026.1.1.tar.gz"
+      ],
+      "remoteFile": "garglk-2026.1.1.tar.gz",
+      "sites": [
+        "https://github.com/garglk/garglk/archive/refs/tags/2026.1.1/"
+      ],
+      "libraries": [
+        "audio/speech-dispatcher",
+        "devel/fmt",
+        "devel/sdl2-mixer",
+        "graphics/jpeg",
+        "x11/qt6/qtbase"
+      ],
+      "build": [
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja",
+        "graphics/vulkan-headers",
+        "x11/qt6/qttools"
+      ],
+      "hash": "sha256-FOkE1w0paL4/a+KY/9FP0SSgYNUXb1sBWHSay7kBSfQ=",
+      "programs": [
+        "gargoyle"
+      ]
+    },
     "games/prismlauncher": {
       "fullName": "prismlauncher-11.1.1",
       "archives": [
@@ -2338,6 +2409,45 @@
         "patch-wand_Wand_pc_in"
       ]
     },
+    "graphics/gd": {
+      "fullName": "gd-2.3.3p0",
+      "archives": [
+        "libgd-2.3.3.tar.gz"
+      ],
+      "remoteFile": "libgd-2.3.3.tar.gz",
+      "sites": [
+        "https://github.com/libgd/libgd/releases/download/gd-2.3.3/"
+      ],
+      "libraries": [
+        "converters/libiconv",
+        "graphics/jpeg",
+        "graphics/libwebp",
+        "graphics/png",
+        "graphics/tiff"
+      ],
+      "build": [
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja"
+      ],
+      "hash": "sha256-3T8fC7AW7cwLLQguginIIq0dAiI1EZl8gEYUgXWbHtI=",
+      "programs": [
+        "annotate",
+        "bdftogd",
+        "gd2copypal",
+        "gd2togif",
+        "gd2topng",
+        "gdcmpgif",
+        "gdparttopng",
+        "gdtopng",
+        "giftogd2",
+        "pngtogd",
+        "pngtogd2",
+        "webpng"
+      ],
+      "patches": [
+        "patch-src_gd_gif_in_c"
+      ]
+    },
     "graphics/jpeg": {
       "fullName": "jpeg-3.2.1p0v0",
       "archives": [
@@ -2364,6 +2474,103 @@
       "patches": [
         "patch-CMakeLists_txt",
         "patch-src_wrjpgcom_c"
+      ]
+    },
+    "graphics/krita": {
+      "fullName": "krita-6.0.3p2",
+      "archives": [
+        "krita-6.0.3.tar.xz"
+      ],
+      "remoteFile": "krita-6.0.3.tar.xz",
+      "sites": [
+        "https://download.kde.org/stable/krita/6.0.3/",
+        "https://mirrors.mit.edu/kde/stable/krita/6.0.3/",
+        "https://mirror.csclub.uwaterloo.ca/kde/stable/krita/6.0.3/",
+        "https://ftp.acc.umu.se/mirror/kde.org/ftp/stable/krita/6.0.3/",
+        "https://ftp.fi.muni.cz/pub/kde/stable/krita/6.0.3/",
+        "https://mirror.easyname.at/kde/stable/krita/6.0.3/",
+        "https://mirrors.dotsrc.org/kde/stable/krita/6.0.3/",
+        "ftp://mirrors.dotsrc.org/kde/stable/krita/6.0.3/"
+      ],
+      "libraries": [
+        "archivers/bzip2",
+        "archivers/quazip,qt6",
+        "devel/fribidi",
+        "devel/gettext,-runtime",
+        "devel/glib2",
+        "devel/gsl",
+        "devel/harfbuzz",
+        "devel/json-c",
+        "devel/kf6/kcolorscheme",
+        "devel/kf6/kcompletion",
+        "devel/kf6/kconfig",
+        "devel/kf6/kcoreaddons",
+        "devel/kf6/kcrash",
+        "devel/kf6/kguiaddons",
+        "devel/kf6/ki18n",
+        "devel/kf6/kitemviews",
+        "devel/kf6/kwidgetsaddons",
+        "devel/sdl2",
+        "graphics/exiv2",
+        "graphics/giflib",
+        "graphics/jpeg",
+        "graphics/lcms2",
+        "graphics/libjxl",
+        "graphics/libmypaint",
+        "graphics/libwebp",
+        "graphics/opencolorio",
+        "graphics/openexr",
+        "graphics/openjp2",
+        "graphics/png",
+        "graphics/tiff",
+        "math/fftw3,-main,double",
+        "math/imath",
+        "multimedia/libheif",
+        "multimedia/mlt7",
+        "print/poppler,-qt6",
+        "textproc/libunibreak",
+        "wayland/wayland",
+        "x11/kde-applications/kf6-libkdcraw",
+        "x11/qt6/qt5compat",
+        "x11/qt6/qtdeclarative",
+        "x11/qt6/qtsvg",
+        "x11/xkbcommon",
+        "x11/qt6/qtbase"
+      ],
+      "build": [
+        "devel/gettext,-tools",
+        "devel/boost",
+        "devel/kf6/kdoctools",
+        "devel/kf6/kitemmodels",
+        "devel/immer",
+        "devel/lager",
+        "devel/zug",
+        "devel/xsimd",
+        "math/eigen3",
+        "net/curl",
+        "STEM->=6.30.0:devel/kf6/extra-cmake-modules",
+        "lang/python/3",
+        "graphics/vulkan-headers",
+        "x11/qt6/qttools",
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja",
+        "STEM->=5.4.0:archivers/xz"
+      ],
+      "test": [
+        "lang/python/3"
+      ],
+      "run": [
+        "devel/desktop-file-utils",
+        "net/curl",
+        "x11/gtk+4,-guic"
+      ],
+      "hash": "sha256-lxa4ubWNWnxMx1U4CuKguiKYCGrtk8Y8dPDWnttjsDI=",
+      "programs": [
+        "krita",
+        "krita_version"
+      ],
+      "patches": [
+        "patch-cmake_modules_Findxsimd_cmake"
       ]
     },
     "graphics/libjxl": {
@@ -2596,7 +2803,7 @@
       ]
     },
     "lang/erlang/27": {
-      "fullName": "erlang-27.3.4.20v0",
+      "fullName": "erlang-27.3.4.21v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "build": [
@@ -2608,7 +2815,7 @@
       ]
     },
     "lang/erlang/27,-wx": {
-      "fullName": "erlang-wx-27.3.4.20v0",
+      "fullName": "erlang-wx-27.3.4.21v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -2628,7 +2835,7 @@
       ]
     },
     "lang/erlang/28": {
-      "fullName": "erlang-28.5.0.9v0",
+      "fullName": "erlang-28.5.0.10v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "build": [
@@ -2640,7 +2847,7 @@
       ]
     },
     "lang/erlang/28,-wx": {
-      "fullName": "erlang-wx-28.5.0.9v0",
+      "fullName": "erlang-wx-28.5.0.10v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -2660,7 +2867,7 @@
       ]
     },
     "lang/erlang/29": {
-      "fullName": "erlang-29.1.3v0",
+      "fullName": "erlang-29.2v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "build": [
@@ -2672,7 +2879,7 @@
       ]
     },
     "lang/erlang/29,-wx": {
-      "fullName": "erlang-wx-29.1.3v0",
+      "fullName": "erlang-wx-29.2v0",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -2689,6 +2896,46 @@
       ],
       "run": [
         "STEM->=29:lang/erlang/29,-main"
+      ]
+    },
+    "lang/hashlink": {
+      "fullName": "hashlink-1.15pl0p3",
+      "archives": [
+        "HaxeFoundation-hashlink-109f831769ab26a6fa0cf08ef1b926776a77c372.tar.gz"
+      ],
+      "remoteFile": "HaxeFoundation/hashlink/archive/109f831769ab26a6fa0cf08ef1b926776a77c372.tar.gz",
+      "sites": [
+        "https://github.com/"
+      ],
+      "libraries": [
+        "audio/libvorbis",
+        "audio/openal",
+        "databases/sqlite3",
+        "devel/libuv",
+        "devel/sdl2",
+        "graphics/jpeg",
+        "graphics/png",
+        "security/mbedtls"
+      ],
+      "build": [
+        "devel/gmake"
+      ],
+      "hash": "sha256-0xpUu86GIHCULVxxdAoSeLxXAzxglA2KyGq7gSp7K7Y=",
+      "programs": [
+        "hl"
+      ],
+      "patches": [
+        "patch-Makefile",
+        "patch-include_renderdoc_renderdoc_app_h",
+        "patch-libs_mysql_socket_c",
+        "patch-libs_uv_uv_c",
+        "patch-src_hl_h",
+        "patch-src_jit_c",
+        "patch-src_module_c",
+        "patch-src_std_socket_c",
+        "patch-src_std_string_c",
+        "patch-src_std_sys_c",
+        "patch-src_std_thread_c"
       ]
     },
     "lang/lucee/v6": {
@@ -2713,7 +2960,7 @@
       ]
     },
     "lang/node": {
-      "fullName": "node-24.22.3v0",
+      "fullName": "node-24.24.0v0",
       "distfileCount": 3,
       "libraries": [
         "STEM->=1.51.0p0:devel/libuv",
@@ -5178,14 +5425,14 @@
       ]
     },
     "lang/python/3": {
-      "fullName": "python-3.14.9",
+      "fullName": "python-3.14.11",
       "subpackage": "-main",
       "archives": [
-        "Python-3.14.9.tgz"
+        "Python-3.14.11.tgz"
       ],
-      "remoteFile": "Python-3.14.9.tgz",
+      "remoteFile": "Python-3.14.11.tgz",
       "sites": [
-        "https://www.python.org/ftp/python/3.14.9/"
+        "https://www.python.org/ftp/python/3.14.11/"
       ],
       "libraries": [
         "archivers/bzip2",
@@ -5199,7 +5446,7 @@
         "devel/metaauto",
         "devel/autoconf/2.72"
       ],
-      "hash": "sha256-i0foXuZ+k5Rek2IKBRqPRL/B6XNe1nB10Wb0p0t6Bgs=",
+      "hash": "sha256-9e8PLu4yksH0vAgxj1Ml+h+7BQ0fEYLsRPJhSSKBocQ=",
       "programs": [
         "pydoc3",
         "python",
@@ -5215,14 +5462,14 @@
       ]
     },
     "lang/python/3,-gdbm": {
-      "fullName": "python-gdbm-3.14.9",
+      "fullName": "python-gdbm-3.14.11",
       "subpackage": "-main",
       "archives": [
-        "Python-3.14.9.tgz"
+        "Python-3.14.11.tgz"
       ],
-      "remoteFile": "Python-3.14.9.tgz",
+      "remoteFile": "Python-3.14.11.tgz",
       "sites": [
-        "https://www.python.org/ftp/python/3.14.9/"
+        "https://www.python.org/ftp/python/3.14.11/"
       ],
       "libraries": [
         "databases/gdbm",
@@ -5233,18 +5480,18 @@
         "devel/autoconf/2.72"
       ],
       "run": [
-        "python-3.14.9:lang/python/3,-main"
+        "python-3.14.11:lang/python/3,-main"
       ]
     },
     "lang/python/3,-idle": {
-      "fullName": "python-idle-3.14.9",
+      "fullName": "python-idle-3.14.11",
       "subpackage": "-main",
       "archives": [
-        "Python-3.14.9.tgz"
+        "Python-3.14.11.tgz"
       ],
-      "remoteFile": "Python-3.14.9.tgz",
+      "remoteFile": "Python-3.14.11.tgz",
       "sites": [
-        "https://www.python.org/ftp/python/3.14.9/"
+        "https://www.python.org/ftp/python/3.14.11/"
       ],
       "build": [
         "devel/metaauto",
@@ -5252,36 +5499,36 @@
       ],
       "run": [
         "lang/python/3,-tkinter",
-        "python-3.14.9:lang/python/3,-main"
+        "python-3.14.11:lang/python/3,-main"
       ]
     },
     "lang/python/3,-tests": {
-      "fullName": "python-tests-3.14.9",
+      "fullName": "python-tests-3.14.11",
       "subpackage": "-main",
       "archives": [
-        "Python-3.14.9.tgz"
+        "Python-3.14.11.tgz"
       ],
-      "remoteFile": "Python-3.14.9.tgz",
+      "remoteFile": "Python-3.14.11.tgz",
       "sites": [
-        "https://www.python.org/ftp/python/3.14.9/"
+        "https://www.python.org/ftp/python/3.14.11/"
       ],
       "build": [
         "devel/metaauto",
         "devel/autoconf/2.72"
       ],
       "run": [
-        "python-3.14.9:lang/python/3,-main"
+        "python-3.14.11:lang/python/3,-main"
       ]
     },
     "lang/python/3,-tkinter": {
-      "fullName": "python-tkinter-3.14.9",
+      "fullName": "python-tkinter-3.14.11",
       "subpackage": "-main",
       "archives": [
-        "Python-3.14.9.tgz"
+        "Python-3.14.11.tgz"
       ],
-      "remoteFile": "Python-3.14.9.tgz",
+      "remoteFile": "Python-3.14.11.tgz",
       "sites": [
-        "https://www.python.org/ftp/python/3.14.9/"
+        "https://www.python.org/ftp/python/3.14.11/"
       ],
       "libraries": [
         "lang/python/3,-main",
@@ -5293,7 +5540,7 @@
         "devel/autoconf/2.72"
       ],
       "run": [
-        "python-3.14.9:lang/python/3,-main"
+        "python-3.14.11:lang/python/3,-main"
       ]
     },
     "lang/ruby/3.3": {
@@ -5600,6 +5847,238 @@
         "mail/amavisd-new"
       ]
     },
+    "mail/claws-mail": {
+      "fullName": "claws-mail-4.4.1p0",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3",
+        "archivers/libarchive",
+        "archivers/xz",
+        "archivers/zstd",
+        "audio/libcanberra,-gtk3",
+        "devel/glib2",
+        "devel/libnotify",
+        "devel/startup-notification",
+        "mail/libetpan",
+        "security/cyrus-sasl2",
+        "STEM->=2.2:security/gnutls",
+        "security/gpgme",
+        "security/libb2",
+        "security/nettle",
+        "textproc/enchant2",
+        "textproc/libical",
+        "textproc/libxml",
+        "www/gumbo",
+        "x11/gnome/at-spi2-core",
+        "x11/gnome/librsvg"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "devel/desktop-file-utils",
+        "x11/gtk+4,-guic"
+      ],
+      "hash": "sha256-CX1WjN1ubLUq5vPvo8oXOzbEsBPBrwyf2J3heWicnXc=",
+      "programs": [
+        "claws-mail"
+      ],
+      "patches": [
+        "patch-configure_ac"
+      ]
+    },
+    "mail/claws-mail,-bogofilter": {
+      "fullName": "claws-mail-bogofilter-4.4.1",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "mail/claws-mail,",
+        "mail/bogofilter"
+      ]
+    },
+    "mail/claws-mail,-pdfviewer": {
+      "fullName": "claws-mail-pdfviewer-4.4.1",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3",
+        "print/poppler"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ]
+    },
+    "mail/claws-mail,-spamassassin": {
+      "fullName": "claws-mail-spamassassin-4.4.1",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "mail/claws-mail,",
+        "mail/p5-Mail-SpamAssassin"
+      ]
+    },
+    "mail/claws-mail,ldap": {
+      "fullName": "claws-mail-4.4.1p0-ldap",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3",
+        "archivers/libarchive",
+        "archivers/xz",
+        "archivers/zstd",
+        "audio/libcanberra,-gtk3",
+        "devel/glib2",
+        "devel/libnotify",
+        "devel/startup-notification",
+        "mail/libetpan",
+        "security/cyrus-sasl2",
+        "STEM->=2.2:security/gnutls",
+        "security/gpgme",
+        "security/libb2",
+        "security/nettle",
+        "textproc/enchant2",
+        "textproc/libical",
+        "textproc/libxml",
+        "www/gumbo",
+        "x11/gnome/at-spi2-core",
+        "x11/gnome/librsvg",
+        "databases/openldap"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "devel/desktop-file-utils",
+        "x11/gtk+4,-guic"
+      ]
+    },
+    "mail/claws-mail,ldap,-bogofilter": {
+      "fullName": "claws-mail-bogofilter-4.4.1-ldap",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "mail/claws-mail,ldap",
+        "mail/bogofilter"
+      ]
+    },
+    "mail/claws-mail,ldap,-pdfviewer": {
+      "fullName": "claws-mail-pdfviewer-4.4.1-ldap",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3",
+        "print/poppler"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ]
+    },
+    "mail/claws-mail,ldap,-spamassassin": {
+      "fullName": "claws-mail-spamassassin-4.4.1-ldap",
+      "subpackage": "-main",
+      "archives": [
+        "claws-mail-4.4.1.tar.gz"
+      ],
+      "remoteFile": "claws-mail-4.4.1.tar.gz",
+      "sites": [
+        "https://www.claws-mail.org/releases/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "x11/gtk+3"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/gmake"
+      ],
+      "run": [
+        "mail/claws-mail,ldap",
+        "mail/p5-Mail-SpamAssassin"
+      ]
+    },
     "mail/cyrus-imapd": {
       "fullName": "cyrus-imapd-3.14.0beta1",
       "archives": [
@@ -5879,15 +6358,15 @@
       ]
     },
     "mail/mozilla-thunderbird": {
-      "fullName": "thunderbird-153.8.0",
+      "fullName": "thunderbird-153.9.0",
       "distSubdir": "mozilla",
       "archives": [
-        "thunderbird-153.8.0esr.source.tar.xz"
+        "thunderbird-153.9.0esr.source.tar.xz"
       ],
-      "remoteFile": "thunderbird-153.8.0esr.source.tar.xz",
+      "remoteFile": "thunderbird-153.9.0esr.source.tar.xz",
       "sites": [
-        "https://releases.mozilla.org/pub/thunderbird/releases/153.8.0esr/source/",
-        "https://ftp.mozilla.org/pub/thunderbird/releases/153.8.0esr/source/"
+        "https://releases.mozilla.org/pub/thunderbird/releases/153.9.0esr/source/",
+        "https://ftp.mozilla.org/pub/thunderbird/releases/153.9.0esr/source/"
       ],
       "libraries": [
         "devel/libffi",
@@ -5925,7 +6404,7 @@
         "devel/desktop-file-utils",
         "x11/gtk+4,-guic"
       ],
-      "hash": "sha256-qE6r7XL0gTIRkyN341N2wt2ZnfXgkHCgW4pV9C0NSKw=",
+      "hash": "sha256-3tVt5kUdd/h7GGsAjDwA4rCiP29sB7dmzwSwhZblISc=",
       "patches": [
         "patch-config_makefiles_rust_mk",
         "patch-mozilla_js_src_ctypes_libffi_src_dlmalloc_c",
@@ -6473,13 +6952,13 @@
       ]
     },
     "mail/rspamd": {
-      "fullName": "rspamd-4.3.0v0",
+      "fullName": "rspamd-4.3.2v0",
       "archives": [
-        "rspamd-4.3.0.tar.gz"
+        "rspamd-4.3.2.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.0.tar.gz",
+      "remoteFile": "rspamd-4.3.2.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.0/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.2/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -6499,7 +6978,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.0v0:mail/rspamd",
+        "rspamd-4.3.2v0:mail/rspamd",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -6507,7 +6986,7 @@
       "run": [
         "databases/redis/bsd"
       ],
-      "hash": "sha256-KeDmTA4qnuukH0ehSc03OeBnGov2fsN8tGtJM9QAaKQ=",
+      "hash": "sha256-ZHjnG0ab5qRF6GFyqoR6sahfR4APe+EljdJjzg8USRA=",
       "programs": [
         "mapstats",
         "rspamadm",
@@ -6519,7 +6998,6 @@
         "patch-CMakeLists_txt",
         "patch-cmake_Toolset_cmake",
         "patch-contrib_backward-cpp_backward_hpp",
-        "patch-interface_README_md",
         "patch-src_libcryptobox_chacha20_avx2_S",
         "patch-src_libcryptobox_chacha20_avx_S",
         "patch-src_libcryptobox_chacha20_sse2_S",
@@ -6527,13 +7005,13 @@
       ]
     },
     "mail/rspamd,hyperscan": {
-      "fullName": "rspamd-4.3.0v0-hyperscan",
+      "fullName": "rspamd-4.3.2v0-hyperscan",
       "archives": [
-        "rspamd-4.3.0.tar.gz"
+        "rspamd-4.3.2.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.0.tar.gz",
+      "remoteFile": "rspamd-4.3.2.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.0/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.2/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -6554,7 +7032,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.0v0-hyperscan:mail/rspamd,hyperscan",
+        "rspamd-4.3.2v0-hyperscan:mail/rspamd,hyperscan",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -6729,10 +7207,10 @@
       ]
     },
     "meta/tor-browser": {
-      "fullName": "tor-browser-16.0.3",
+      "fullName": "tor-browser-16.0.4",
       "distfileCount": 0,
       "run": [
-        "STEM->=16.0.3:www/tor-browser/browser",
+        "STEM->=16.0.4:www/tor-browser/browser",
         "STEM->=13.6.19.1984:www/tor-browser/noscript",
         "STEM->=0.4.9.12:net/tor"
       ]
@@ -6796,6 +7274,69 @@
       ],
       "patches": [
         "patch-get_iplayer"
+      ]
+    },
+    "multimedia/handbrake": {
+      "fullName": "handbrake-1.10.2p3",
+      "archives": [
+        "HandBrake-1.10.2-source.tar.bz2"
+      ],
+      "remoteFile": "HandBrake-1.10.2-source.tar.bz2",
+      "sites": [
+        "https://github.com/HandBrake/HandBrake/releases/download/1.10.2/"
+      ],
+      "libraries": [
+        "audio/libogg",
+        "audio/libvorbis",
+        "converters/libiconv",
+        "devel/jansson",
+        "devel/libdvdread",
+        "graphics/ffmpeg",
+        "graphics/jpeg",
+        "multimedia/libass",
+        "multimedia/libbluray",
+        "multimedia/libdvdnav",
+        "multimedia/libtheora",
+        "STEM->=3.1.2:multimedia/svt-av1",
+        "multimedia/x264",
+        "multimedia/x265",
+        "textproc/libxml",
+        "x11/gtk+4"
+      ],
+      "build": [
+        "devel/libtool",
+        "devel/meson",
+        "devel/ninja",
+        "textproc/intltool",
+        "lang/python/3",
+        "devel/gmake",
+        "archivers/bzip2"
+      ],
+      "test": [
+        "lang/python/3"
+      ],
+      "run": [
+        "devel/desktop-file-utils",
+        "x11/gtk+4,-guic"
+      ],
+      "hash": "sha256-xl4cxPjPw2wkEHuSwo1g5x7xheyYPppYQfrP+v6l+Ns=",
+      "programs": [
+        "HandBrake",
+        "HandBrakeCLI",
+        "ghb"
+      ],
+      "patches": [
+        "patch-gtk_meson_build",
+        "patch-libhb_decavcodec_c",
+        "patch-libhb_encavcodec_c",
+        "patch-libhb_encavcodecaudio_c",
+        "patch-libhb_encsvtav1_c",
+        "patch-libhb_encx265_c",
+        "patch-libhb_handbrake_rpu_h",
+        "patch-libhb_rpu_c",
+        "patch-make_configure_py",
+        "patch-make_include_main_defs",
+        "patch-test_module_defs"
       ]
     },
     "multimedia/libmediainfo": {
@@ -7049,11 +7590,11 @@
       ]
     },
     "net/curl": {
-      "fullName": "curl-8.23.0",
+      "fullName": "curl-8.24.0",
       "archives": [
-        "curl-8.23.0.tar.xz"
+        "curl-8.24.0.tar.xz"
       ],
-      "remoteFile": "curl-8.23.0.tar.xz",
+      "remoteFile": "curl-8.24.0.tar.xz",
       "sites": [
         "https://curl.se/download/"
       ],
@@ -7067,7 +7608,7 @@
         "devel/autoconf/2.71",
         "STEM->=5.4.0:archivers/xz"
       ],
-      "hash": "sha256-ja3X0lNqMU+YKtBaZRtxP0Jr99Aswsds/7l5byIY5sU=",
+      "hash": "sha256-/CGGgXo5ZsyZVn2l1yhLzV7QU41lSmNPZm6+7uvksXQ=",
       "programs": [
         "curl",
         "curl-config",
@@ -7441,14 +7982,14 @@
       ]
     },
     "net/icinga/core2": {
-      "fullName": "icinga2-2.16.6v0",
+      "fullName": "icinga2-2.16.7v0",
       "subpackage": "-main",
       "archives": [
-        "icinga2-2.16.6.tar.gz"
+        "icinga2-2.16.7.tar.gz"
       ],
-      "remoteFile": "icinga2-2.16.6.tar.gz",
+      "remoteFile": "icinga2-2.16.7.tar.gz",
       "sites": [
-        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.6/"
+        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.7/"
       ],
       "libraries": [
         "devel/boost,-md",
@@ -7462,7 +8003,7 @@
       "run": [
         "net/monitoring-plugins"
       ],
-      "hash": "sha256-DvQH6JGlo2vdCOjUe3DcCaqC8bFCJf8DHXMAvqry7Sw=",
+      "hash": "sha256-s/b9iLvmzS5rKS7ST7j73maK5vsvf+634ZhY/E+DxWQ=",
       "patches": [
         "patch-etc_icinga2_conf_d_groups_conf",
         "patch-etc_icinga2_conf_d_hosts_conf",
@@ -7472,14 +8013,14 @@
       ]
     },
     "net/icinga/core2,-mysql": {
-      "fullName": "icinga2-ido-mysql-2.16.6v0",
+      "fullName": "icinga2-ido-mysql-2.16.7v0",
       "subpackage": "-main",
       "archives": [
-        "icinga2-2.16.6.tar.gz"
+        "icinga2-2.16.7.tar.gz"
       ],
-      "remoteFile": "icinga2-2.16.6.tar.gz",
+      "remoteFile": "icinga2-2.16.7.tar.gz",
       "sites": [
-        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.6/"
+        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.7/"
       ],
       "libraries": [
         "databases/mariadb"
@@ -7490,18 +8031,18 @@
         "devel/ninja"
       ],
       "run": [
-        "STEM-=2.16.6v0:net/icinga/core2,-main"
+        "STEM-=2.16.7v0:net/icinga/core2,-main"
       ]
     },
     "net/icinga/core2,-pgsql": {
-      "fullName": "icinga2-ido-pgsql-2.16.6v0",
+      "fullName": "icinga2-ido-pgsql-2.16.7v0",
       "subpackage": "-main",
       "archives": [
-        "icinga2-2.16.6.tar.gz"
+        "icinga2-2.16.7.tar.gz"
       ],
-      "remoteFile": "icinga2-2.16.6.tar.gz",
+      "remoteFile": "icinga2-2.16.7.tar.gz",
       "sites": [
-        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.6/"
+        "https://github.com/Icinga/icinga2/archive/refs/tags/v2.16.7/"
       ],
       "libraries": [
         "databases/postgresql"
@@ -7512,7 +8053,7 @@
         "devel/ninja"
       ],
       "run": [
-        "STEM-=2.16.6v0:net/icinga/core2,-main"
+        "STEM-=2.16.7v0:net/icinga/core2,-main"
       ]
     },
     "net/icinga/web2": {
@@ -7816,7 +8357,6 @@
       "sites": [
         "https://www.unbound.net/downloads/"
       ],
-      "hash": "sha256-2O56pruz/xvn2eV2N9DQ7C8YJzqO//Ggr+LGZYWLlvc=",
       "patches": [
         "patch-Makefile_in"
       ]
@@ -7868,6 +8408,31 @@
         "patch-src_conf_c",
         "patch-src_mosquitto_c",
         "patch-src_sys_tree_c"
+      ]
+    },
+    "net/neatvnc": {
+      "fullName": "neatvnc-1.0.1p0",
+      "archives": [
+        "any1-neatvnc-v1.0.1.tar.gz"
+      ],
+      "remoteFile": "any1/neatvnc/archive/refs/tags/v1.0.1.tar.gz",
+      "sites": [
+        "https://github.com/"
+      ],
+      "libraries": [
+        "devel/aml",
+        "devel/gmp",
+        "graphics/ffmpeg",
+        "security/nettle",
+        "security/gnutls"
+      ],
+      "build": [
+        "STEM->=1.12.1v0:devel/meson"
+      ],
+      "hash": "sha256-w3Z4+x+bu4vQky6229aL8Q6Td3fDdsbCeO03UQssvUs=",
+      "patches": [
+        "patch-src_crypto_nettle_cipher_c",
+        "patch-src_crypto_nettle_hash_c"
       ]
     },
     "net/netatalk3": {
@@ -8293,12 +8858,12 @@
       ]
     },
     "net/samba": {
-      "fullName": "samba-4.25.2v0",
+      "fullName": "samba-4.25.3v0",
       "subpackage": "-main",
       "archives": [
-        "samba-4.25.2.tar.gz"
+        "samba-4.25.3.tar.gz"
       ],
-      "remoteFile": "samba-4.25.2.tar.gz",
+      "remoteFile": "samba-4.25.3.tar.gz",
       "sites": [
         "https://download.samba.org/pub/samba/stable/",
         "https://download.samba.org/pub/samba/old-versions/"
@@ -8331,7 +8896,7 @@
         "databases/tdb,-python",
         "net/py-dnspython"
       ],
-      "hash": "sha256-2bAdrOXK28OfED7sTe9HHtzpr2yE9a3pXs9H3fBQnyY=",
+      "hash": "sha256-wWCT8Bm4LDaxjiYddxnmzLOpy+TIbaPJTyR092KfDzQ=",
       "programs": [
         "cifsdd",
         "dbwrap_tool",
@@ -8404,12 +8969,12 @@
       ]
     },
     "net/samba,-docs": {
-      "fullName": "samba-docs-4.25.2v0",
+      "fullName": "samba-docs-4.25.3v0",
       "subpackage": "-main",
       "archives": [
-        "samba-4.25.2.tar.gz"
+        "samba-4.25.3.tar.gz"
       ],
-      "remoteFile": "samba-4.25.2.tar.gz",
+      "remoteFile": "samba-4.25.3.tar.gz",
       "sites": [
         "https://download.samba.org/pub/samba/stable/",
         "https://download.samba.org/pub/samba/old-versions/"
@@ -8425,11 +8990,11 @@
       ]
     },
     "net/tor": {
-      "fullName": "tor-0.4.9.17",
+      "fullName": "tor-0.4.9.18",
       "archives": [
-        "tor-0.4.9.17.tar.gz"
+        "tor-0.4.9.18.tar.gz"
       ],
-      "remoteFile": "tor-0.4.9.17.tar.gz",
+      "remoteFile": "tor-0.4.9.18.tar.gz",
       "sites": [
         "https://www.torproject.org/dist/"
       ],
@@ -8438,12 +9003,12 @@
       ],
       "build": [
         "devel/metaauto",
-        "devel/autoconf/2.69"
+        "devel/autoconf/2.71"
       ],
       "test": [
         "shells/bash"
       ],
-      "hash": "sha256-/zcsQe5wE1V/5bes2WyQmVCyenlZxZ/Lh8AlkWgvq+I=",
+      "hash": "sha256-1AMh47n63YeD4snRYGWGWS8sZRhLHG6B0fvj/Vhs3Fk=",
       "programs": [
         "tor",
         "tor-gencert",
@@ -8453,8 +9018,7 @@
       "patches": [
         "patch-configure_ac",
         "patch-src_config_torrc_sample_in",
-        "patch-src_ext_ed25519_donna_ed25519-donna-portable_h",
-        "patch-src_test_test_tortls_openssl_c"
+        "patch-src_ext_ed25519_donna_ed25519-donna-portable_h"
       ]
     },
     "net/unifi/main": {
@@ -8596,17 +9160,17 @@
       ]
     },
     "print/cups": {
-      "fullName": "cups-2.4.20",
+      "fullName": "cups-2.4.21",
       "subpackage": "-main",
       "archives": [
-        "cups-2.4.20.tar.gz"
+        "cups-2.4.21.tar.gz"
       ],
-      "remoteFile": "cups-2.4.20.tar.gz",
+      "remoteFile": "cups-2.4.21.tar.gz",
       "sites": [
-        "https://github.com/OpenPrinting/cups/archive/refs/tags/v2.4.20/"
+        "https://github.com/OpenPrinting/cups/archive/refs/tags/v2.4.21/"
       ],
       "libraries": [
-        "STEM-=2.4.20:print/cups,-libs",
+        "STEM-=2.4.21:print/cups,-libs",
         "devel/libusb1"
       ],
       "build": [
@@ -8620,7 +9184,7 @@
         "print/cups-browsed",
         "print/cups-filters"
       ],
-      "hash": "sha256-ITCE6nv0+ftxipdD7tge8mALjJBEjq1/p3ztzw6twHY=",
+      "hash": "sha256-+z0i0Um+Zwc/1p0tR9vX/e5u+aEMu7BbrT1ot5JMU7I=",
       "programs": [
         "cancel",
         "cupstestppd",
@@ -8655,14 +9219,14 @@
       ]
     },
     "print/cups,-libs": {
-      "fullName": "cups-libs-2.4.20",
+      "fullName": "cups-libs-2.4.21",
       "subpackage": "-main",
       "archives": [
-        "cups-2.4.20.tar.gz"
+        "cups-2.4.21.tar.gz"
       ],
-      "remoteFile": "cups-2.4.20.tar.gz",
+      "remoteFile": "cups-2.4.21.tar.gz",
       "sites": [
-        "https://github.com/OpenPrinting/cups/archive/refs/tags/v2.4.20/"
+        "https://github.com/OpenPrinting/cups/archive/refs/tags/v2.4.21/"
       ],
       "libraries": [
         "net/avahi,no_gui,bootstrap,-libs"
@@ -8673,6 +9237,100 @@
         "devel/metaauto",
         "devel/autoconf/2.71",
         "devel/gmake"
+      ]
+    },
+    "print/ghostscript/gnu": {
+      "fullName": "ghostscript-10.08.1",
+      "archives": [
+        "ghostpdl-10.08.1.tar.xz"
+      ],
+      "remoteFile": "ghostpdl-10.08.1.tar.xz",
+      "sites": [
+        "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/"
+      ],
+      "libraries": [
+        "converters/libiconv",
+        "devel/libidn",
+        "graphics/jpeg",
+        "graphics/jbig2dec",
+        "graphics/openjp2",
+        "graphics/png",
+        "graphics/tiff",
+        "print/cups,-libs",
+        "print/ijs",
+        "print/libpaper"
+      ],
+      "build": [
+        "devel/gmake",
+        "STEM->=5.4.0:archivers/xz"
+      ],
+      "run": [
+        "STEM->=8.11p3:print/ghostscript/gnu-fonts"
+      ],
+      "hash": "sha256-kHwW0Wsp/8xJMtySzhG055Lh/2muSS16G0+GxG99brc=",
+      "programs": [
+        "dvipdf",
+        "eps2eps",
+        "gpcl6",
+        "gs",
+        "gsbj",
+        "gsdj",
+        "gsdj500",
+        "gslj",
+        "gslp",
+        "gsnd",
+        "lprsetup.sh",
+        "pdf2dsc",
+        "pdf2ps",
+        "pf2afm",
+        "pfbtopfa",
+        "pphs",
+        "printafm",
+        "ps2ascii",
+        "ps2epsi",
+        "ps2pdf",
+        "ps2pdf12",
+        "ps2pdf13",
+        "ps2pdf14",
+        "ps2pdfwr",
+        "ps2ps",
+        "ps2ps2",
+        "unix-lpr.sh"
+      ],
+      "patches": [
+        "patch-base_unix-dll_mak",
+        "patch-brotli_c_dec_decode_c",
+        "patch-configure"
+      ]
+    },
+    "print/ghostscript/gnu,gtk": {
+      "fullName": "ghostscript-10.08.1-gtk",
+      "archives": [
+        "ghostpdl-10.08.1.tar.xz"
+      ],
+      "remoteFile": "ghostpdl-10.08.1.tar.xz",
+      "sites": [
+        "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/"
+      ],
+      "libraries": [
+        "converters/libiconv",
+        "devel/libidn",
+        "graphics/jpeg",
+        "graphics/jbig2dec",
+        "graphics/openjp2",
+        "graphics/png",
+        "graphics/tiff",
+        "print/cups,-libs",
+        "print/ijs",
+        "print/libpaper",
+        "x11/gtk+3"
+      ],
+      "build": [
+        "devel/gmake",
+        "STEM->=5.4.0:archivers/xz"
+      ],
+      "run": [
+        "STEM->=8.11p3:print/ghostscript/gnu-fonts"
       ]
     },
     "print/pdfio": {
@@ -8854,6 +9512,108 @@
         "https://github.com/botovq/jdk-ca-certs/archive/refs/tags/v0.0.3/"
       ],
       "hash": "sha256-+ojKetrbLs0MhyYNvcFzimjoFBiv0pH2ELDSUE/ASsQ="
+    },
+    "security/letsencrypt/client": {
+      "fullName": "certbot-5.11.0",
+      "archives": [
+        "certbot-5.11.0.tar.gz"
+      ],
+      "remoteFile": "certbot-5.11.0.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/c/certbot/"
+      ],
+      "build": [
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "py3-setuptools->=79v0:devel/py-setuptools",
+        "devel/py-wheel"
+      ],
+      "test": [
+        "STEM-=5.11.0:security/letsencrypt/py-acme",
+        "devel/py-configargparse",
+        "devel/py-configobj",
+        "security/py-cryptography",
+        "sysutils/py-distro",
+        "security/py-josepy",
+        "devel/py-parsedatetime",
+        "textproc/py-pyRFC3339",
+        "devel/py-zopecomponent",
+        "devel/py-zopeinterface",
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "STEM-=5.11.0:security/letsencrypt/py-acme",
+        "devel/py-configargparse",
+        "devel/py-configobj",
+        "security/py-cryptography",
+        "sysutils/py-distro",
+        "security/py-josepy",
+        "devel/py-parsedatetime",
+        "textproc/py-pyRFC3339",
+        "devel/py-zopecomponent",
+        "devel/py-zopeinterface",
+        "lang/python/3"
+      ],
+      "hash": "sha256-wY5mFxqKDCx9i0pI0lZXwMbj331ZJKPs8iFuvmFAi9I=",
+      "programs": [
+        "certbot",
+        "letsencrypt"
+      ],
+      "patches": [
+        "patch-examples_cli_ini",
+        "patch-examples_generate-csr_sh"
+      ]
+    },
+    "security/letsencrypt/py-acme": {
+      "fullName": "py3-acme-5.11.0",
+      "archives": [
+        "acme-5.11.0.tar.gz"
+      ],
+      "remoteFile": "acme-5.11.0.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/a/acme/"
+      ],
+      "build": [
+        "STEM->=43.0.0:security/py-cryptography",
+        "STEM->=2.0.0:security/py-josepy",
+        "STEM->=25.0.0:security/py-openssl",
+        "textproc/py-pyRFC3339",
+        "devel/py-tz",
+        "www/py-requests",
+        "www/py-requests-toolbelt",
+        "lang/python/3",
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "py3-setuptools->=79v0:devel/py-setuptools",
+        "devel/py-wheel"
+      ],
+      "test": [
+        "devel/py-test-xdist",
+        "devel/py-typing-extensions",
+        "STEM->=43.0.0:security/py-cryptography",
+        "STEM->=2.0.0:security/py-josepy",
+        "STEM->=25.0.0:security/py-openssl",
+        "textproc/py-pyRFC3339",
+        "devel/py-tz",
+        "www/py-requests",
+        "www/py-requests-toolbelt",
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "STEM->=43.0.0:security/py-cryptography",
+        "STEM->=2.0.0:security/py-josepy",
+        "STEM->=25.0.0:security/py-openssl",
+        "textproc/py-pyRFC3339",
+        "devel/py-tz",
+        "www/py-requests",
+        "www/py-requests-toolbelt",
+        "lang/python/3"
+      ],
+      "hash": "sha256-iSFXJZPhl7dpJjpvxmVpPrDzKHxWzkgLt0svcTDQXEQ="
     },
     "security/mbedtls": {
       "fullName": "mbedtls-3.6.8",
@@ -9077,6 +9837,15 @@
         "www/vaultwarden-web"
       ]
     },
+    "sysutils/blackbox_exporter": {
+      "fullName": "blackbox_exporter-0.30.0",
+      "distfileCount": 230,
+      "build": [
+        "lang/go",
+        "devel/gmake",
+        "archivers/unzip"
+      ]
+    },
     "sysutils/borgbackup/2.0": {
       "fullName": "borgbackup-2.0.0beta24p1v0",
       "archives": [
@@ -9271,7 +10040,7 @@
       ]
     },
     "sysutils/rclone": {
-      "fullName": "rclone-1.76.0",
+      "fullName": "rclone-1.76.1",
       "distfileCount": 2,
       "build": [
         "lang/go"
@@ -9302,6 +10071,42 @@
         "patch-sysclean_pl"
       ]
     },
+    "telephony/linphone": {
+      "fullName": "linphone-6.1.2p0",
+      "distfileCount": 13,
+      "libraries": [
+        "audio/gsm",
+        "audio/opus",
+        "audio/speex",
+        "audio/speexdsp",
+        "databases/openldap",
+        "devel/jsoncpp",
+        "graphics/glew",
+        "graphics/zxing-cpp",
+        "multimedia/aom",
+        "multimedia/dav1d",
+        "multimedia/libv4l",
+        "multimedia/libvpx",
+        "multimedia/openh264",
+        "STEM->=2.3.0p2:security/libsrtp",
+        "security/mbedtls",
+        "telephony/bcg729",
+        "textproc/xerces-c",
+        "x11/qt6/qtsvg",
+        "x11/qt6/qtnetworkauth",
+        "x11/qt6/qtdeclarative",
+        "x11/qt6/qtbase"
+      ],
+      "build": [
+        "textproc/py-stache",
+        "devel/py-six",
+        "devel/doxygen",
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja",
+        "graphics/vulkan-headers",
+        "x11/qt6/qttools"
+      ]
+    },
     "telephony/sngrep": {
       "fullName": "sngrep-1.10.0",
       "archives": [
@@ -9328,7 +10133,7 @@
       ]
     },
     "textproc/hyperscan": {
-      "fullName": "hyperscan-5.4.2.1-ssse3",
+      "fullName": "hyperscan-5.4.2.1p0-ssse3",
       "archives": [
         "hyperscan-5.4.2.1.tar.gz"
       ],
@@ -9366,7 +10171,7 @@
       ]
     },
     "textproc/hyperscan,avx2": {
-      "fullName": "hyperscan-5.4.2.1-avx2",
+      "fullName": "hyperscan-5.4.2.1p0-avx2",
       "archives": [
         "hyperscan-5.4.2.1.tar.gz"
       ],
@@ -9389,7 +10194,7 @@
       ]
     },
     "textproc/hyperscan,sse4_2": {
-      "fullName": "hyperscan-5.4.2.1-sse4_2",
+      "fullName": "hyperscan-5.4.2.1p0-sse4_2",
       "archives": [
         "hyperscan-5.4.2.1.tar.gz"
       ],
@@ -9672,7 +10477,7 @@
       ]
     },
     "www/firefox-esr": {
-      "fullName": "firefox-esr-153.8.0",
+      "fullName": "firefox-esr-153.9.0",
       "distSubdir": "mozilla",
       "distfileCount": 2,
       "libraries": [
@@ -9731,7 +10536,7 @@
       "hash": "sha256-ul0TubUI7Gk2E7O2FRgWOs7Tj46IX34o3ARzSKTmE2U="
     },
     "www/librewolf": {
-      "fullName": "librewolf-161.0.1pl1",
+      "fullName": "librewolf-162.0pl1",
       "distSubdir": "mozilla",
       "distfileCount": 2,
       "libraries": [
@@ -9773,7 +10578,7 @@
       ]
     },
     "www/mozilla-firefox": {
-      "fullName": "firefox-161.0.1",
+      "fullName": "firefox-162.0",
       "distSubdir": "mozilla",
       "distfileCount": 2,
       "libraries": [
@@ -9916,7 +10721,7 @@
       "hash": "sha256-WEAUQM6Bt/jURajCqAJ1crYW74NZL5axIf0V7Ioa7TU="
     },
     "www/nginx": {
-      "fullName": "nginx-1.30.8",
+      "fullName": "nginx-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -9927,18 +10732,18 @@
       ]
     },
     "www/nginx,-cache_purge": {
-      "fullName": "nginx-cache_purge-1.30.8",
+      "fullName": "nginx-cache_purge-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-geoip2": {
-      "fullName": "nginx-geoip2-1.30.8",
+      "fullName": "nginx-geoip2-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -9948,22 +10753,22 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-headers_more": {
-      "fullName": "nginx-headers-more-1.30.8",
+      "fullName": "nginx-headers_more-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-image_filter": {
-      "fullName": "nginx-image_filter-1.30.8",
+      "fullName": "nginx-image_filter-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -9973,11 +10778,11 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-ldap_auth": {
-      "fullName": "nginx-ldap_auth-1.30.8",
+      "fullName": "nginx-ldap_auth-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -9987,11 +10792,11 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-lua": {
-      "fullName": "nginx-lua-1.30.8",
+      "fullName": "nginx-lua-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -10002,24 +10807,24 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main",
+        "STEM-=1.30.9:www/nginx,-main",
         "lang/lua/5.1",
         "devel/pcre"
       ]
     },
     "www/nginx,-mailproxy": {
-      "fullName": "nginx-mailproxy-1.30.8",
+      "fullName": "nginx-mailproxy-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-modsecurity": {
-      "fullName": "nginx-modsecurity-1.30.8",
+      "fullName": "nginx-modsecurity-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -10029,22 +10834,22 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-naxsi": {
-      "fullName": "nginx-naxsi-1.30.8",
+      "fullName": "nginx-naxsi-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-njs": {
-      "fullName": "nginx-njs-1.30.8",
+      "fullName": "nginx-njs-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -10056,55 +10861,55 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-perl": {
-      "fullName": "nginx-perl-1.30.8",
+      "fullName": "nginx-perl-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-rtmp": {
-      "fullName": "nginx-rtmp-1.30.8",
+      "fullName": "nginx-rtmp-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-securelink": {
-      "fullName": "nginx-securelink-1.30.8",
+      "fullName": "nginx-securelink-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/nginx,-stream": {
-      "fullName": "nginx-stream-1.30.8",
+      "fullName": "nginx-stream-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "build": [
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "nginx-1.30.9-!openssl-!debug:www/nginx,-main"
       ]
     },
     "www/nginx,-xslt": {
-      "fullName": "nginx-xslt-1.30.8",
+      "fullName": "nginx-xslt-1.30.9",
       "subpackage": "-main",
       "distfileCount": 13,
       "libraries": [
@@ -10115,7 +10920,7 @@
         "lang/lua/5.1"
       ],
       "run": [
-        "STEM-=1.30.8:www/nginx,-main"
+        "STEM-=1.30.9:www/nginx,-main"
       ]
     },
     "www/py-aioquic": {
@@ -10189,11 +10994,11 @@
       "hash": "sha256-QgJIJzPYXO3QTln8svifTkx8OFp408PCPDBEaEOjdFI="
     },
     "www/sogo": {
-      "fullName": "sogo-5.12.13",
+      "fullName": "sogo-5.12.14",
       "archives": [
-        "SOGo-5.12.13.tar.gz"
+        "SOGo-5.12.14.tar.gz"
       ],
-      "remoteFile": "SOGo-5.12.13.tar.gz",
+      "remoteFile": "SOGo-5.12.14.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
@@ -10204,7 +11009,7 @@
         "net/curl",
         "security/libsodium",
         "security/oath-toolkit",
-        "STEM->=5.12.13:www/sope",
+        "STEM->=5.12.14:www/sope",
         "x11/gnustep/base"
       ],
       "build": [
@@ -10217,7 +11022,7 @@
         "shells/bash",
         "x11/gnustep/make"
       ],
-      "hash": "sha256-+oL7aRQSgQvJGhewgsTTYDArl5UUIvgdJc6q76S9AOY=",
+      "hash": "sha256-HfKlJAERqyMGU1e5TAd/IJiAR5a46VLpMxrx6iIbI7Q=",
       "patches": [
         "patch-API_SOGoAPIDispatcher_m",
         "patch-SOPE_GDLContentStore_GCSFolderManager_m",
@@ -10263,12 +11068,12 @@
       ]
     },
     "www/sope": {
-      "fullName": "sope-5.12.13",
+      "fullName": "sope-5.12.14",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.13.tar.gz"
+        "SOPE-5.12.14.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.13.tar.gz",
+      "remoteFile": "SOPE-5.12.14.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
@@ -10286,7 +11091,7 @@
       "run": [
         "x11/gnustep/make"
       ],
-      "hash": "sha256-1f8ET9uTqv+neSbX/hVFNo4VlN4woneVVbt4uy7bGXA=",
+      "hash": "sha256-uyCrpIpp9FZXK4OdopFdsSKiaTV0dmB61okZFtWPPQI=",
       "programs": [
         "connect-EOAdaptor",
         "load-EOAdaptor",
@@ -10309,17 +11114,17 @@
       ]
     },
     "www/sope,-mysql": {
-      "fullName": "sope-mysql-5.12.13",
+      "fullName": "sope-mysql-5.12.14",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.13.tar.gz"
+        "SOPE-5.12.14.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.13.tar.gz",
+      "remoteFile": "SOPE-5.12.14.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
       "libraries": [
-        "STEM-=5.12.13:www/sope",
+        "STEM-=5.12.14:www/sope",
         "databases/mariadb,-main"
       ],
       "build": [
@@ -10332,17 +11137,17 @@
       ]
     },
     "www/sope,-postgres": {
-      "fullName": "sope-postgres-5.12.13",
+      "fullName": "sope-postgres-5.12.14",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.13.tar.gz"
+        "SOPE-5.12.14.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.13.tar.gz",
+      "remoteFile": "SOPE-5.12.14.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
       "libraries": [
-        "STEM-=5.12.13:www/sope",
+        "STEM-=5.12.14:www/sope",
         "databases/postgresql,-main"
       ],
       "build": [
@@ -10477,7 +11282,7 @@
       ]
     },
     "www/tomcat/v10": {
-      "fullName": "tomcat-10.1.62",
+      "fullName": "tomcat-10.1.63",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -10486,7 +11291,7 @@
       ]
     },
     "www/tomcat/v10,-examples": {
-      "fullName": "tomcat-examples-10.1.62",
+      "fullName": "tomcat-examples-10.1.63",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -10528,7 +11333,7 @@
       ]
     },
     "www/tor-browser/browser": {
-      "fullName": "tb-browser-16.0.3",
+      "fullName": "tb-browser-16.0.4",
       "distSubdir": "mozilla",
       "distfileCount": 3,
       "libraries": [
@@ -10569,11 +11374,11 @@
       ]
     },
     "www/tor-browser/noscript": {
-      "fullName": "tb-noscript-13.6.39.1984",
+      "fullName": "tb-noscript-13.6.40.1984",
       "archives": [
-        "noscript-13.6.39.1984.xpi"
+        "noscript-13.6.40.1984.xpi"
       ],
-      "remoteFile": "noscript-13.6.39.1984.xpi",
+      "remoteFile": "noscript-13.6.40.1984.xpi",
       "sites": [
         "https://dist.torproject.org/torbrowser/noscript/"
       ],
@@ -10584,7 +11389,7 @@
       "run": [
         "www/tor-browser/browser"
       ],
-      "hash": "sha256-ZhMWSW3SlyLarMon46DysnagTG3E9TSnc/NzgxAu9pI="
+      "hash": "sha256-mLSI8RnOp59HOsRja+mQDzHtIh5XhUlNQY6huM+PQTY="
     },
     "www/vaultwarden-web": {
       "fullName": "vaultwarden-web-2026.10.1",
@@ -10750,11 +11555,11 @@
       ]
     },
     "x11/freerdp": {
-      "fullName": "freerdp-3.34.1",
+      "fullName": "freerdp-3.34.2",
       "archives": [
-        "freerdp-3.34.1.tar.gz"
+        "freerdp-3.34.2.tar.gz"
       ],
-      "remoteFile": "freerdp-3.34.1.tar.gz",
+      "remoteFile": "freerdp-3.34.2.tar.gz",
       "sites": [
         "https://pub.freerdp.com/releases/"
       ],
@@ -10773,7 +11578,7 @@
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
       ],
-      "hash": "sha256-LyCkk27guZbpn5xNvtwaq8XHgFUrEqOTKHGh40MhHFk=",
+      "hash": "sha256-GQAHtFoIzMyaRs0feS5+Z2gKLFRTmKOpo+mbFC5kupQ=",
       "programs": [
         "sfreerdp",
         "winpr-hash",
