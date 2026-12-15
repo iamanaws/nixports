@@ -100,4 +100,4 @@ jobs:
           if [[ -z "$pr" ]]; then
             pr=$(gh pr create --base main --head "$branch" --title "$title" --body '')
           fi
-          gh pr merge "$pr" --auto --squash --match-head-commit "$head" --subject "$title" --body ''
+          gh pr merge "$pr" --squash --match-head-commit "$head" --subject "$title" --body ''
