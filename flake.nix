@@ -10,7 +10,7 @@
   };
 
   inputs = {
-    nix-openbsd.url = "github:iamanaws/nix-openbsd/openbsd-8.0-r2";
+    nix-openbsd.url = "github:iamanaws/nix-openbsd/openbsd-8.0-r3";
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     openbsd-updates = {
       url = "path:./openbsd/stable";
