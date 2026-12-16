@@ -1,6 +1,6 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-16T16:03:45Z",
+  "date": "2026-12-16T15:05:47Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
   "databaseHash": "sha256-yPAlCHueKhUW1SGmHBnCPgWQFokoTD+CfaJXR6B1y9w=",
