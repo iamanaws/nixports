@@ -12,6 +12,13 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent
+DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def revision_date(tree):
+    # CVS preserves file revision times even when the mirror is behind.
+    latest = max((root / name).stat().st_mtime for root, _, files in tree.walk() for name in files)
+    return datetime.datetime.fromtimestamp(latest, datetime.timezone.utc).strftime(DATE_FORMAT)
 
 
 def catalog(database, ports_hash, tree):
@@ -33,10 +40,8 @@ def save(tree, saved, database, url, branch, date, output):
     }
     output.mkdir(parents=True, exist_ok=True)
     target = output / "updates.json"
-    if target.exists():
-        previous = json.loads(target.read_text())
-        if {**previous, "date": date} == manifest:
-            return
+    if target.exists() and json.loads(target.read_text()) == manifest:
+        return
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         new = Path(tmp) / "updates.json"
         new.write_text(json.dumps(manifest, indent=2) + "\n")
@@ -59,8 +64,8 @@ def main():
     parser.add_argument("--database", help="URL of a matching amd64 sqlports package")
     parser.add_argument("--database-hash", help="expected unpacked sqlports hash")
     args = parser.parse_args()
-    date = args.date or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    datetime.datetime.strptime(date, "%Y-%m-%dT%H:%M:%SZ")
+    date = args.date or datetime.datetime.now(datetime.timezone.utc).strftime(DATE_FORMAT)
+    datetime.datetime.strptime(date, DATE_FORMAT)
     saved = json.loads((ROOT / "metadata.json").read_text())
     pins = json.loads((ROOT.parent / "flake.lock").read_text())["nodes"]
     release = pins["openbsd-ports"]["locked"]
@@ -95,7 +100,8 @@ def main():
         work = Path(tmp)
         print(f"Exporting {branch} at {date}", file=sys.stderr)
         subprocess.run(["export-ports", branch, date], cwd=work, check=True)
-        save(work / "ports", saved, database, url, branch, date, args.output)
+        tree = work / "ports"
+        save(tree, saved, database, url, branch, args.date or revision_date(tree), args.output)
 
 
 if __name__ == "__main__":
