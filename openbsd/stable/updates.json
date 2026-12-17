@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-16T15:05:47Z",
+  "date": "2026-12-17T07:21:51Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-yPAlCHueKhUW1SGmHBnCPgWQFokoTD+CfaJXR6B1y9w=",
-  "treeHash": "sha256-PV3aNO367lyn3pNYi9KIk/RrKPNoz9fMS3OAUAIVF58=",
+  "databaseHash": "sha256-AXzTMfDqE2BUDfcmIdn5ei6Px22w6MTeN9g9wmFZbC0=",
+  "treeHash": "sha256-FNXlhNxQ/msY+aSuB+x8UqHRWLOoCWSeosJYL7zH/EY=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -309,7 +309,7 @@
       ]
     },
     "databases/mariadb": {
-      "fullName": "mariadb-client-12.3.4p0v1",
+      "fullName": "mariadb-client-12.3.4p1v1",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -323,7 +323,7 @@
       ]
     },
     "databases/mariadb,-server": {
-      "fullName": "mariadb-server-12.3.4p0v1",
+      "fullName": "mariadb-server-12.3.4p1v1",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -351,7 +351,7 @@
       ]
     },
     "databases/mariadb,-tests": {
-      "fullName": "mariadb-tests-12.3.4p0v1",
+      "fullName": "mariadb-tests-12.3.4p1v1",
       "subpackage": "-main",
       "distfileCount": 2,
       "libraries": [
@@ -620,13 +620,13 @@
       ]
     },
     "databases/pgbouncer": {
-      "fullName": "pgbouncer-1.26.1p0",
+      "fullName": "pgbouncer-1.26.2",
       "archives": [
-        "pgbouncer-1.26.1.tar.gz"
+        "pgbouncer-1.26.2.tar.gz"
       ],
-      "remoteFile": "pgbouncer-1.26.1.tar.gz",
+      "remoteFile": "pgbouncer-1.26.2.tar.gz",
       "sites": [
-        "https://pgbouncer.github.io/downloads/files/1.26.1/"
+        "https://pgbouncer.github.io/downloads/files/1.26.2/"
       ],
       "libraries": [
         "devel/libevent2"
@@ -636,6 +636,7 @@
         "lang/python/3",
         "devel/gmake"
       ],
+      "hash": "sha256-vDxyQRYM2hZI00qJvqMXsqC+XbCidrQjK0qIDWA5Vtc=",
       "programs": [
         "pgbouncer"
       ],
@@ -7394,28 +7395,20 @@
       ]
     },
     "math/visidata": {
-      "fullName": "visidata-3.4pl1",
+      "fullName": "visidata-3.5.1",
       "archives": [
-        "visidata-3.4pl1.tar.gz"
+        "visidata-3.5.1.tar.gz"
       ],
-      "remoteFile": "visidata-3.4.tar.gz",
+      "remoteFile": "visidata-3.5.1.tar.gz",
       "sites": [
-        "https://github.com/saulpw/visidata/archive/refs/tags/v3.4/"
+        "https://files.pythonhosted.org/packages/source/v/visidata/"
       ],
       "build": [
-        "textproc/groff",
         "lang/python/3",
         "devel/py-build",
         "devel/py-installer",
         "py3-setuptools->=79v0:devel/py-setuptools",
         "devel/py-wheel"
-      ],
-      "test": [
-        "devel/desktop-file-utils",
-        "devel/py-dateutil",
-        "x11/gtk+4,-guic",
-        "lang/python/3",
-        "devel/py-test"
       ],
       "run": [
         "devel/desktop-file-utils",
@@ -7423,6 +7416,7 @@
         "x11/gtk+4,-guic",
         "lang/python/3"
       ],
+      "hash": "sha256-KLvyoK+Cc6ewc4E93I1YptFqb7eto8piq6QBd+dP8+g=",
       "programs": [
         "vd",
         "vd2to3.vdx",
@@ -8314,16 +8308,16 @@
       ]
     },
     "net/isc-bind": {
-      "fullName": "isc-bind-9.20.31v3",
+      "fullName": "isc-bind-9.20.32v3",
       "archives": [
-        "bind-9.20.31.tar.xz"
+        "bind-9.20.32.tar.xz"
       ],
-      "remoteFile": "bind-9.20.31.tar.xz",
+      "remoteFile": "bind-9.20.32.tar.xz",
       "sites": [
-        "https://downloads.isc.org/isc/bind9/9.20.31/",
-        "https://www.mirrorservice.org/sites/ftp.isc.org/isc/bind9/9.20.31/",
-        "http://ftp.iij.ad.jp/pub/network/isc/bind9/9.20.31/",
-        "ftp://ftp.nominum.com/pub/isc/bind9/9.20.31/"
+        "https://downloads.isc.org/isc/bind9/9.20.32/",
+        "https://www.mirrorservice.org/sites/ftp.isc.org/isc/bind9/9.20.32/",
+        "http://ftp.iij.ad.jp/pub/network/isc/bind9/9.20.32/",
+        "ftp://ftp.nominum.com/pub/isc/bind9/9.20.32/"
       ],
       "libraries": [
         "converters/libiconv",
@@ -8343,6 +8337,7 @@
       "test": [
         "lang/python/3"
       ],
+      "hash": "sha256-MJsazdgs99oNQ8LUttmVpB+HZN7J338hSs3XQRmbvzw=",
       "programs": [
         "arpaname",
         "delv",
@@ -8381,16 +8376,16 @@
       ]
     },
     "net/isc-bind,geoip": {
-      "fullName": "isc-bind-9.20.31v3-geoip",
+      "fullName": "isc-bind-9.20.32v3-geoip",
       "archives": [
-        "bind-9.20.31.tar.xz"
+        "bind-9.20.32.tar.xz"
       ],
-      "remoteFile": "bind-9.20.31.tar.xz",
+      "remoteFile": "bind-9.20.32.tar.xz",
       "sites": [
-        "https://downloads.isc.org/isc/bind9/9.20.31/",
-        "https://www.mirrorservice.org/sites/ftp.isc.org/isc/bind9/9.20.31/",
-        "http://ftp.iij.ad.jp/pub/network/isc/bind9/9.20.31/",
-        "ftp://ftp.nominum.com/pub/isc/bind9/9.20.31/"
+        "https://downloads.isc.org/isc/bind9/9.20.32/",
+        "https://www.mirrorservice.org/sites/ftp.isc.org/isc/bind9/9.20.32/",
+        "http://ftp.iij.ad.jp/pub/network/isc/bind9/9.20.32/",
+        "ftp://ftp.nominum.com/pub/isc/bind9/9.20.32/"
       ],
       "libraries": [
         "converters/libiconv",
@@ -9858,7 +9853,6 @@
         "devel/py-zopeinterface",
         "lang/python/3"
       ],
-      "hash": "sha256-wY5mFxqKDCx9i0pI0lZXwMbj331ZJKPs8iFuvmFAi9I=",
       "programs": [
         "certbot",
         "letsencrypt"
@@ -9914,8 +9908,7 @@
         "www/py-requests",
         "www/py-requests-toolbelt",
         "lang/python/3"
-      ],
-      "hash": "sha256-iSFXJZPhl7dpJjpvxmVpPrDzKHxWzkgLt0svcTDQXEQ="
+      ]
     },
     "security/mbedtls": {
       "fullName": "mbedtls-3.6.8",
@@ -10055,6 +10048,35 @@
         "patch-asyncssh_crypto_umac_py"
       ]
     },
+    "security/py-josepy": {
+      "fullName": "py3-josepy-2.2.0p0",
+      "archives": [
+        "josepy-2.2.0.tar.gz"
+      ],
+      "remoteFile": "josepy-2.2.0.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/j/josepy/"
+      ],
+      "build": [
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "py3-poetry-core->=2.2.0:devel/py-poetry-core"
+      ],
+      "test": [
+        "devel/py-test-flake8",
+        "security/py-cryptography",
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "security/py-cryptography",
+        "lang/python/3"
+      ],
+      "programs": [
+        "jws"
+      ]
+    },
     "security/sequoia-sq": {
       "fullName": "sequoia-sq-1.5.1",
       "distfileCount": 592,
@@ -10146,6 +10168,49 @@
         "lang/go",
         "devel/gmake",
         "archivers/unzip"
+      ]
+    },
+    "sysutils/borgbackup/1.4": {
+      "fullName": "borgbackup-1.4.5p0",
+      "archives": [
+        "borgbackup-1.4.5.tar.gz"
+      ],
+      "remoteFile": "borgbackup-1.4.5.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/b/borgbackup/"
+      ],
+      "libraries": [
+        "archivers/zstd",
+        "sysutils/xxhash",
+        "archivers/lz4"
+      ],
+      "build": [
+        "devel/py-pkgconfig",
+        "lang/cython",
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "py3-setuptools->=79v0:devel/py-setuptools",
+        "devel/py-wheel",
+        "devel/py-setuptools_scm"
+      ],
+      "test": [
+        "borgbackup-1.4.5p0:sysutils/borgbackup/1.4",
+        "devel/py-test-benchmark",
+        "net/py-msgpack",
+        "sysutils/py-packaging",
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "net/py-msgpack",
+        "sysutils/py-packaging",
+        "lang/python/3"
+      ],
+      "hash": "sha256-T5pf5YTFBLFUhYQSNnUN6haqfNLdvEpZTp0s5cScRQg=",
+      "programs": [
+        "borg",
+        "borgfs"
       ]
     },
     "sysutils/borgbackup/2.0": {
@@ -10762,17 +10827,18 @@
       ]
     },
     "www/composer": {
-      "fullName": "composer-2.10.3v0",
+      "fullName": "composer-2.11.4v0",
       "archives": [
-        "composer-2.10.3.phar"
+        "composer-2.11.4.phar"
       ],
       "remoteFile": "composer.phar",
       "sites": [
-        "https://getcomposer.org/download/2.10.3/"
+        "https://getcomposer.org/download/2.11.4/"
       ],
       "run": [
         "php->=8.3,<8.4:lang/php/8.3"
       ],
+      "hash": "sha256-Vk6O8cCfCNPjJEtlLmE3nuUVOo6gFN684EkKyfgeyN4=",
       "programs": [
         "composer"
       ]
@@ -10993,8 +11059,7 @@
         "databases/pecl-redis,php83",
         "graphics/pecl-imagick,php83",
         "php->=8.3,<8.4:lang/php/8.3"
-      ],
-      "hash": "sha256-Hs7eBue+iTiMjBF+srf+J6i1Fx0vWlfGvDJHKBpWY4k="
+      ]
     },
     "www/nextcloud/35": {
       "fullName": "nextcloud-35.0.3p0",
@@ -11018,8 +11083,7 @@
         "databases/pecl-redis,php83",
         "graphics/pecl-imagick,php83",
         "php->=8.3,<8.4:lang/php/8.3"
-      ],
-      "hash": "sha256-WEAUQM6Bt/jURajCqAJ1crYW74NZL5axIf0V7Ioa7TU="
+      ]
     },
     "www/nginx": {
       "fullName": "nginx-1.30.9",
@@ -11293,6 +11357,29 @@
         "lang/python/3"
       ],
       "hash": "sha256-QgJIJzPYXO3QTln8svifTkx8OFp408PCPDBEaEOjdFI="
+    },
+    "www/py-multipart": {
+      "fullName": "py3-multipart-2.0.0",
+      "archives": [
+        "multipart-2.0.0.tar.gz"
+      ],
+      "remoteFile": "multipart-2.0.0.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/m/multipart/"
+      ],
+      "build": [
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "STEM->=3.11.0:devel/py-flit_core"
+      ],
+      "test": [
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "lang/python/3"
+      ]
     },
     "www/py-yt-dlp-ejs": {
       "fullName": "py3-yt_dlp_ejs-0.9.0",
@@ -11625,7 +11712,7 @@
       ]
     },
     "www/tomcat/v11": {
-      "fullName": "tomcat-11.0.29",
+      "fullName": "tomcat-11.0.30",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -11634,7 +11721,7 @@
       ]
     },
     "www/tomcat/v11,-examples": {
-      "fullName": "tomcat-examples-11.0.29",
+      "fullName": "tomcat-examples-11.0.30",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -11642,7 +11729,7 @@
       ]
     },
     "www/tomcat/v9": {
-      "fullName": "tomcat-9.0.124",
+      "fullName": "tomcat-9.0.125",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -11651,7 +11738,7 @@
       ]
     },
     "www/tomcat/v9,-examples": {
-      "fullName": "tomcat-examples-9.0.124",
+      "fullName": "tomcat-examples-9.0.125",
       "subpackage": "-main",
       "distfileCount": 2,
       "run": [
@@ -11729,11 +11816,11 @@
       "hash": "sha256-NU3pBWyHHkjbhJdZhefVfBEaxlN71ORyBIgBnoY4Bg8="
     },
     "www/webkitgtk4": {
-      "fullName": "webkitgtk41-2.54.4",
+      "fullName": "webkitgtk41-2.54.5",
       "archives": [
-        "webkitgtk-2.54.4.tar.xz"
+        "webkitgtk-2.54.5.tar.xz"
       ],
-      "remoteFile": "webkitgtk-2.54.4.tar.xz",
+      "remoteFile": "webkitgtk-2.54.5.tar.xz",
       "sites": [
         "https://webkitgtk.org/releases/"
       ],
@@ -11771,6 +11858,7 @@
         "geo/geoclue2",
         "multimedia/gstreamer1/plugins-good"
       ],
+      "hash": "sha256-AGqEySxxp/Fo1Nzn24s8vnvZL+bLXIdWXNv9Vq7b17E=",
       "patches": [
         "patch-Source_JavaScriptCore_API_glib_JSCOptions_cpp",
         "patch-Source_JavaScriptCore_assembler_ARM64Assembler_h",
@@ -11836,11 +11924,11 @@
       ]
     },
     "www/webkitgtk4,webkitgtk60": {
-      "fullName": "webkitgtk60-2.54.4",
+      "fullName": "webkitgtk60-2.54.5",
       "archives": [
-        "webkitgtk-2.54.4.tar.xz"
+        "webkitgtk-2.54.5.tar.xz"
       ],
-      "remoteFile": "webkitgtk-2.54.4.tar.xz",
+      "remoteFile": "webkitgtk-2.54.5.tar.xz",
       "sites": [
         "https://webkitgtk.org/releases/"
       ],
