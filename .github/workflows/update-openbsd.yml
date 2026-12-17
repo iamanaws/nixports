@@ -100,4 +100,19 @@ jobs:
           if [[ -z "$pr" ]]; then
             pr=$(gh pr create --base main --head "$branch" --title "$title" --body '')
           fi
-          gh pr merge "$pr" --squash --match-head-commit "$head" --subject "$title" --body ''
+
+          # GitHub can report a stale base just after the update branch is replaced.
+          for delay in 0 2 4 8 16; do
+            sleep "$delay"
+            base=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+            if [[ "$base" != "$GITHUB_SHA" ]]; then
+              echo "::notice::main changed during validation. Leaving the PR for the next refresh."
+              exit 0
+            fi
+            if result=$(gh pr merge "$pr" --squash --match-head-commit "$head" --subject "$title" --body '' 2>&1); then
+              exit 0
+            fi
+            echo "$result" >&2
+            [[ "$result" == *"Base branch was modified"* ]] || exit 1
+          done
+          exit 1
