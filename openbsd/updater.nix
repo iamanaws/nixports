@@ -11,7 +11,7 @@ let
   source = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
-      ./update-stable
+      ./update-stable.py
       ../flake.lock
       ./export-metadata.py
       ./metadata.json
@@ -27,5 +27,5 @@ writeShellScriptBin "update-openbsd" ''
       signify
     ]
   }:"$PATH"
-  exec ${lib.getExe python3} ${source}/openbsd/update-stable "$@"
+  exec ${lib.getExe python3} ${source}/openbsd/update-stable.py "$@"
 ''

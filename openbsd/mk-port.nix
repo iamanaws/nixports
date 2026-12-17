@@ -85,7 +85,7 @@ stdenv.mkDerivation (
       preCheck
       postInstall
       ;
-    version = (builtins.parseDrvName port.fullName).version;
+    inherit (builtins.parseDrvName port.fullName) version;
     buildInputs = buildInputs ++ runtimeInputs;
     strictDeps = true;
     env = lib.optionalAttrs (buildInputs != [ ]) {

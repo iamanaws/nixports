@@ -135,7 +135,7 @@ let
   };
   inherit (gettext) subpackages;
   byOrigin = lib.genAttrs tested packageFor;
-  interpreters = byPortPath { bash = pkgs.bash; };
+  interpreters = byPortPath { inherit (pkgs) bash; };
   providers = byPortPath dependencyProviders;
   systemProviders = {
     "devel/gmake" = pkgs.buildPackages.gnumake;

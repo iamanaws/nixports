@@ -39,6 +39,19 @@
       ...
     }:
     let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      pythonTarget = "py${builtins.replaceStrings [ "." ] [ "" ] pkgs.python3.pythonVersion}";
+      formatter = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
+        system:
+        import ./tools/formatter.nix {
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit pythonTarget;
+        }
+      );
+      hostChecks = import ./tools/checks.nix {
+        inherit pkgs pythonTarget;
+        formatter = formatter.x86_64-linux;
+      };
       mkOpenBSDPorts =
         args:
         import ./openbsd (
@@ -55,16 +68,28 @@
     in
     {
       lib = { inherit mkOpenBSDPorts; };
-      inherit (nix-openbsd) formatter;
+      inherit formatter;
+      devShells.x86_64-linux.default = pkgs.mkShell {
+        inputsFrom = [
+          hostChecks.format
+          hostChecks.lint
+        ];
+        packages = with pkgs; [
+          nixfmt
+          shfmt
+        ];
+      };
       packages = builtins.mapAttrs (_: platform: platform.packages) platforms // {
         x86_64-linux = import ./openbsd/tools.nix {
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          inherit pkgs;
           ports = openbsd-ports;
           database = openbsd-sqlports;
           updates = openbsd-updates;
         };
       };
       legacyPackages = builtins.mapAttrs (_: platform: platform.byName) platforms;
-      checks = builtins.mapAttrs (_: platform: platform.checks) platforms;
+      checks = builtins.mapAttrs (_: platform: platform.checks) platforms // {
+        x86_64-linux = hostChecks;
+      };
     };
 }

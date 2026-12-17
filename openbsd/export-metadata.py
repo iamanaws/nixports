@@ -12,8 +12,9 @@ def add_build_fields(port, directory):
     distinfo = directory / "distinfo"
     if "archives" in port and distinfo.is_file():
         archive = Path(port.get("distSubdir", "")) / port["archives"][0]
-        digest = re.search(rb"^SHA256 \(" + re.escape(bytes(archive)) + rb"\) = (\S+)$",
-                           distinfo.read_bytes(), re.MULTILINE)
+        digest = re.search(
+            rb"^SHA256 \(" + re.escape(bytes(archive)) + rb"\) = (\S+)$", distinfo.read_bytes(), re.MULTILINE
+        )
         if digest:
             port["hash"] = "sha256-" + digest[1].decode("ascii")
     plist = directory / "pkg" / ("PLIST" + port.get("subpackage", ""))
@@ -31,8 +32,9 @@ def distfile_sources(files, directory, subdir):
     distinfo = directory / "distinfo"
     if not distinfo.is_file():
         return {}
-    hashes = dict(re.findall(r"^SHA256 \((.+)\) = (\S+)$",
-                             distinfo.read_text(encoding="ascii", errors="replace"), re.MULTILINE))
+    hashes = dict(
+        re.findall(r"^SHA256 \((.+)\) = (\S+)$", distinfo.read_text(encoding="ascii", errors="replace"), re.MULTILINE)
+    )
     sources = {}
     for spec, site in files:
         # OpenBSD writes renamed downloads as local{remote}suffix.
@@ -55,7 +57,9 @@ def export(database, ports_hash, database_hash, tree, output):
     archives = defaultdict(list)
     github = defaultdict(list)
     test_files = defaultdict(list)
-    test_sites = dict(db.execute("SELECT PathId, Value FROM Sites WHERE N = '.test' GROUP BY PathId HAVING COUNT(*) = 1"))
+    test_sites = dict(
+        db.execute("SELECT PathId, Value FROM Sites WHERE N = '.test' GROUP BY PathId HAVING COUNT(*) = 1")
+    )
     tuple_count = dict(db.execute("SELECT PathId, COUNT(*) FROM DistTuple GROUP BY PathId"))
     for row in db.execute("SELECT PathId, Value, SUFX FROM Distfiles WHERE Type = 0 ORDER BY Value"):
         # DISTFILES can spell a download as local{remote}suffix.
@@ -66,7 +70,7 @@ def export(database, ports_hash, database_hash, tree, output):
             test_files[row["PathId"]].append((row["Value"], test_sites[row["PathId"]]))
     debug = {row[0] for row in db.execute("SELECT DISTINCT PathId FROM DebugPackages")}
 
-    print('{\n  "databaseHash": ' + json.dumps(database_hash) + ',', file=output)
+    print('{\n  "databaseHash": ' + json.dumps(database_hash) + ",", file=output)
     print('  "portsHash": ' + json.dumps(ports_hash) + ',\n  "ports": {', file=output)
     separator = ""
     # print-ports-index selects the canonical entry for each package.
@@ -110,10 +114,17 @@ def export(database, ports_hash, database_hash, tree, output):
                 sources = distfile_sources(groups, directory, row["DIST_SUBDIR"])
                 if sources:
                     port["distfiles"] = sources
-            elif (test_files[row["PathId"]] and len(test_files[row["PathId"]]) + 1 == len(files)
-                  and primary in files and row["ROACH_SITES"]):
-                sources = distfile_sources([(primary, row["ROACH_SITES"].split()[0]), *test_files[row["PathId"]]],
-                                           directory, row["DIST_SUBDIR"])
+            elif (
+                test_files[row["PathId"]]
+                and len(test_files[row["PathId"]]) + 1 == len(files)
+                and primary in files
+                and row["ROACH_SITES"]
+            ):
+                sources = distfile_sources(
+                    [(primary, row["ROACH_SITES"].split()[0]), *test_files[row["PathId"]]],
+                    directory,
+                    row["DIST_SUBDIR"],
+                )
                 if set(sources) == set(files):
                     port["distfiles"] = sources
                     port["extract"] = primary
@@ -125,4 +136,5 @@ def export(database, ports_hash, database_hash, tree, output):
 
 
 if __name__ == "__main__":
-    export(*sys.argv[1:], sys.stdout)
+    database, ports_hash, database_hash, tree = sys.argv[1:]
+    export(database, ports_hash, database_hash, tree, sys.stdout)

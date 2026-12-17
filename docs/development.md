@@ -1,5 +1,9 @@
 # Development
 
+On x86_64 Linux, run `nix fmt` to format Nix, Python and Bash. Run
+`nix flake check` to check formatting, lint, Python types and GitHub Actions
+workflows. The tools are available in `nix develop`.
+
 ## Using ports
 
 Add a port to an OpenBSD host:

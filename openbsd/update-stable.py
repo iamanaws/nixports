@@ -4,12 +4,12 @@
 import argparse
 import datetime
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
 import urllib.request
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
@@ -18,22 +18,31 @@ DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 def revision_date(tree):
     # CVS preserves file revision times even when the mirror is behind.
     latest = max((root / name).stat().st_mtime for root, _, files in tree.walk() for name in files)
-    return datetime.datetime.fromtimestamp(latest, datetime.timezone.utc).strftime(DATE_FORMAT)
+    return datetime.datetime.fromtimestamp(latest, datetime.UTC).strftime(DATE_FORMAT)
 
 
 def catalog(database, ports_hash, tree):
-    output = subprocess.check_output([
-        sys.executable, ROOT / "export-metadata.py",
-        Path(database["storePath"]) / "share/sqlports", ports_hash, database["hash"], tree,
-    ])
+    output = subprocess.check_output(
+        [
+            sys.executable,
+            ROOT / "export-metadata.py",
+            Path(database["storePath"]) / "share/sqlports",
+            ports_hash,
+            database["hash"],
+            tree,
+        ]
+    )
     return json.loads(output)["ports"]
 
 
 def save(tree, saved, database, url, branch, date, output):
     updated = catalog(database, saved["portsHash"], tree)
     manifest = {
-        "branch": branch, "date": date, "baseHash": saved["portsHash"],
-        "databaseUrl": url, "databaseHash": database["hash"],
+        "branch": branch,
+        "date": date,
+        "baseHash": saved["portsHash"],
+        "databaseUrl": url,
+        "databaseHash": database["hash"],
         "treeHash": subprocess.check_output(["nix", "hash", "path", tree], text=True).strip(),
         "removedPorts": sorted(saved["ports"].keys() - updated.keys()),
         "ports": {k: v for k, v in updated.items() if v != saved["ports"].get(k)},
@@ -64,7 +73,7 @@ def main():
     parser.add_argument("--database", help="URL of a matching amd64 sqlports package")
     parser.add_argument("--database-hash", help="expected unpacked sqlports hash")
     args = parser.parse_args()
-    date = args.date or datetime.datetime.now(datetime.timezone.utc).strftime(DATE_FORMAT)
+    date = args.date or datetime.datetime.now(datetime.UTC).strftime(DATE_FORMAT)
     datetime.datetime.strptime(date, DATE_FORMAT)
     saved = json.loads((ROOT / "metadata.json").read_text())
     pins = json.loads((ROOT.parent / "flake.lock").read_text())["nodes"]
@@ -88,8 +97,7 @@ def main():
             with urllib.request.urlopen(directory + "/SHA256.sig", timeout=60) as response:
                 signed.write_bytes(response.read())
             subprocess.run(["signify", "-Ve", "-p", key, "-x", signed, "-m", sums], check=True)
-            matches = re.findall(r"^SHA256 \((sqlports-[0-9][^/()]+\.tgz)\) = (\S+)$",
-                                 sums.read_text(), re.MULTILINE)
+            matches = re.findall(r"^SHA256 \((sqlports-[0-9][^/()]+\.tgz)\) = (\S+)$", sums.read_text(), re.MULTILINE)
         if len(matches) != 1:
             parser.error("could not identify the stable sqlports package; provide --database")
         name, checksum = matches[0]
