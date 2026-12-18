@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-17T07:21:51Z",
+  "date": "2026-12-18T07:37:42Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-AXzTMfDqE2BUDfcmIdn5ei6Px22w6MTeN9g9wmFZbC0=",
-  "treeHash": "sha256-FNXlhNxQ/msY+aSuB+x8UqHRWLOoCWSeosJYL7zH/EY=",
+  "databaseHash": "sha256-q76J9pIJhGujQK9PqmjGZwtF9oZbAca1FULnlVrmIU4=",
+  "treeHash": "sha256-/25pWhgWzgIGWoVSovIv9t2Tv74+6AeUYp7OOC89gfQ=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -1522,6 +1522,54 @@
         "gsf-vba-dump"
       ]
     },
+    "devel/libtalloc": {
+      "fullName": "libtalloc-2.6.0",
+      "subpackage": "-main",
+      "archives": [
+        "talloc-2.6.0.tar.gz"
+      ],
+      "remoteFile": "talloc-2.6.0.tar.gz",
+      "sites": [
+        "https://download.samba.org/pub/talloc/"
+      ],
+      "build": [
+        "textproc/docbook-xsl",
+        "textproc/libxslt",
+        "lang/python/3"
+      ],
+      "test": [
+        "lang/python/3"
+      ],
+      "hash": "sha256-JuTPqvN++SS0UwefzAjvXethLK9lebEf4p6+3W9g2T0=",
+      "patches": [
+        "patch-Makefile",
+        "patch-buildtools_wafsamba_samba_install_py",
+        "patch-buildtools_wafsamba_wafsamba_py"
+      ]
+    },
+    "devel/libtalloc,-python": {
+      "fullName": "py3-talloc-2.6.0",
+      "subpackage": "-main",
+      "archives": [
+        "talloc-2.6.0.tar.gz"
+      ],
+      "remoteFile": "talloc-2.6.0.tar.gz",
+      "sites": [
+        "https://download.samba.org/pub/talloc/"
+      ],
+      "libraries": [
+        "STEM-=2.6.0:devel/libtalloc,,-main",
+        "lang/python/3"
+      ],
+      "build": [
+        "textproc/docbook-xsl",
+        "textproc/libxslt",
+        "lang/python/3"
+      ],
+      "test": [
+        "lang/python/3"
+      ]
+    },
     "devel/mercurial": {
       "fullName": "mercurial-7.2.6",
       "subpackage": "-main",
@@ -1774,7 +1822,7 @@
       ]
     },
     "devel/rebar3,erlang27": {
-      "fullName": "erl27-rebar3-3.28.1",
+      "fullName": "erl27-rebar3-3.28.1p1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/27",
@@ -1785,7 +1833,7 @@
       ]
     },
     "devel/rebar3,erlang28": {
-      "fullName": "erl28-rebar3-3.28.1",
+      "fullName": "erl28-rebar3-3.28.1p1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/28",
@@ -1796,7 +1844,7 @@
       ]
     },
     "devel/rebar3,erlang29": {
-      "fullName": "erl29-rebar3-3.28.1",
+      "fullName": "erl29-rebar3-3.28.1p1",
       "distfileCount": 2,
       "build": [
         "lang/erlang/29",
@@ -3175,12 +3223,12 @@
       ]
     },
     "lang/php/8.3": {
-      "fullName": "php-8.3.37",
+      "fullName": "php-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3206,7 +3254,7 @@
       "run": [
         "mail/femail,-chroot"
       ],
-      "hash": "sha256-AjevhEeLenZJ05ZBU/G4ZT1iJVC4RvVtYwYt5oP7hrs=",
+      "hash": "sha256-xmrkpgRinESvmnAqYJYQU8vJicOxeWxdj1JaWo8OpBU=",
       "programs": [
         "phar",
         "php",
@@ -3238,12 +3286,12 @@
       ]
     },
     "lang/php/8.3,-apache": {
-      "fullName": "php-apache-8.3.37",
+      "fullName": "php-apache-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3267,16 +3315,16 @@
       ],
       "run": [
         "www/apache-httpd",
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-bz2": {
-      "fullName": "php-bz2-8.3.37",
+      "fullName": "php-bz2-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3294,16 +3342,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-cgi": {
-      "fullName": "php-cgi-8.3.37",
+      "fullName": "php-cgi-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3326,16 +3374,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-curl": {
-      "fullName": "php-curl-8.3.37",
+      "fullName": "php-curl-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3353,16 +3401,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-dba": {
-      "fullName": "php-dba-8.3.37",
+      "fullName": "php-dba-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3380,16 +3428,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-dbg": {
-      "fullName": "php-dbg-8.3.37",
+      "fullName": "php-dbg-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3412,16 +3460,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-enchant": {
-      "fullName": "php-enchant-8.3.37",
+      "fullName": "php-enchant-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3439,16 +3487,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-gd": {
-      "fullName": "php-gd-8.3.37",
+      "fullName": "php-gd-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3466,16 +3514,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-gmp": {
-      "fullName": "php-gmp-8.3.37",
+      "fullName": "php-gmp-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3493,16 +3541,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-imap": {
-      "fullName": "php-imap-8.3.37",
+      "fullName": "php-imap-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3520,16 +3568,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-intl": {
-      "fullName": "php-intl-8.3.37",
+      "fullName": "php-intl-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3548,16 +3596,16 @@
       ],
       "run": [
         "textproc/icu4c,-wwwdata",
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-ldap": {
-      "fullName": "php-ldap-8.3.37",
+      "fullName": "php-ldap-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3575,16 +3623,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-mysqli": {
-      "fullName": "php-mysqli-8.3.37",
+      "fullName": "php-mysqli-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3599,16 +3647,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-odbc": {
-      "fullName": "php-odbc-8.3.37",
+      "fullName": "php-odbc-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3626,16 +3674,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pcntl": {
-      "fullName": "php-pcntl-8.3.37",
+      "fullName": "php-pcntl-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3650,16 +3698,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pdo_dblib": {
-      "fullName": "php-pdo_dblib-8.3.37",
+      "fullName": "php-pdo_dblib-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3677,16 +3725,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pdo_mysql": {
-      "fullName": "php-pdo_mysql-8.3.37",
+      "fullName": "php-pdo_mysql-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3701,16 +3749,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pdo_odbc": {
-      "fullName": "php-pdo_odbc-8.3.37",
+      "fullName": "php-pdo_odbc-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3728,16 +3776,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pdo_pgsql": {
-      "fullName": "php-pdo_pgsql-8.3.37",
+      "fullName": "php-pdo_pgsql-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3755,16 +3803,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pdo_sqlite": {
-      "fullName": "php-pdo_sqlite-8.3.37",
+      "fullName": "php-pdo_sqlite-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3782,16 +3830,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pgsql": {
-      "fullName": "php-pgsql-8.3.37",
+      "fullName": "php-pgsql-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3809,16 +3857,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-pspell": {
-      "fullName": "php-pspell-8.3.37",
+      "fullName": "php-pspell-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3836,16 +3884,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-shmop": {
-      "fullName": "php-shmop-8.3.37",
+      "fullName": "php-shmop-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3860,16 +3908,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-snmp": {
-      "fullName": "php-snmp-8.3.37",
+      "fullName": "php-snmp-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3887,16 +3935,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-soap": {
-      "fullName": "php-soap-8.3.37",
+      "fullName": "php-soap-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3914,16 +3962,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-sqlite3": {
-      "fullName": "php-sqlite3-8.3.37",
+      "fullName": "php-sqlite3-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3941,16 +3989,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-tidy": {
-      "fullName": "php-tidy-8.3.37",
+      "fullName": "php-tidy-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3968,16 +4016,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-xsl": {
-      "fullName": "php-xsl-8.3.37",
+      "fullName": "php-xsl-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -3995,16 +4043,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.3,-zip": {
-      "fullName": "php-zip-8.3.37",
+      "fullName": "php-zip-8.3.38",
       "subpackage": "-main",
       "archives": [
-        "php-8.3.37.tar.xz"
+        "php-8.3.38.tar.xz"
       ],
-      "remoteFile": "php-8.3.37.tar.xz",
+      "remoteFile": "php-8.3.38.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4023,16 +4071,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.3.37:lang/php/8.3"
+        "php-8.3.38:lang/php/8.3"
       ]
     },
     "lang/php/8.4": {
-      "fullName": "php-8.4.28",
+      "fullName": "php-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4058,7 +4106,7 @@
       "run": [
         "mail/femail,-chroot"
       ],
-      "hash": "sha256-DI7DYOXdgVTycLL9UM1E7Mgk5u45yF+RExK4DU2uzXI=",
+      "hash": "sha256-+bVhqZkK/69I0L7Ddqa4wVwzJNsOrBeLKpCjG9KF20c=",
       "patches": [
         "patch-Zend_asm_make_mips64_n64_elf_gas_S",
         "patch-build_php_m4",
@@ -4081,12 +4129,12 @@
       ]
     },
     "lang/php/8.4,-apache": {
-      "fullName": "php-apache-8.4.28",
+      "fullName": "php-apache-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4110,16 +4158,16 @@
       ],
       "run": [
         "www/apache-httpd",
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-bz2": {
-      "fullName": "php-bz2-8.4.28",
+      "fullName": "php-bz2-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4137,16 +4185,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-cgi": {
-      "fullName": "php-cgi-8.4.28",
+      "fullName": "php-cgi-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4169,16 +4217,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-curl": {
-      "fullName": "php-curl-8.4.28",
+      "fullName": "php-curl-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4196,16 +4244,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-dba": {
-      "fullName": "php-dba-8.4.28",
+      "fullName": "php-dba-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4223,16 +4271,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-dbg": {
-      "fullName": "php-dbg-8.4.28",
+      "fullName": "php-dbg-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4255,16 +4303,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-enchant": {
-      "fullName": "php-enchant-8.4.28",
+      "fullName": "php-enchant-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4282,16 +4330,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-gd": {
-      "fullName": "php-gd-8.4.28",
+      "fullName": "php-gd-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4309,16 +4357,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-gmp": {
-      "fullName": "php-gmp-8.4.28",
+      "fullName": "php-gmp-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4336,16 +4384,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-intl": {
-      "fullName": "php-intl-8.4.28",
+      "fullName": "php-intl-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4364,16 +4412,16 @@
       ],
       "run": [
         "textproc/icu4c,-wwwdata",
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-ldap": {
-      "fullName": "php-ldap-8.4.28",
+      "fullName": "php-ldap-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4391,16 +4439,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-mysqli": {
-      "fullName": "php-mysqli-8.4.28",
+      "fullName": "php-mysqli-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4415,16 +4463,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-odbc": {
-      "fullName": "php-odbc-8.4.28",
+      "fullName": "php-odbc-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4442,16 +4490,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pcntl": {
-      "fullName": "php-pcntl-8.4.28",
+      "fullName": "php-pcntl-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4466,16 +4514,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pdo_dblib": {
-      "fullName": "php-pdo_dblib-8.4.28",
+      "fullName": "php-pdo_dblib-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4493,16 +4541,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pdo_mysql": {
-      "fullName": "php-pdo_mysql-8.4.28",
+      "fullName": "php-pdo_mysql-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4517,16 +4565,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pdo_odbc": {
-      "fullName": "php-pdo_odbc-8.4.28",
+      "fullName": "php-pdo_odbc-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4544,16 +4592,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pdo_pgsql": {
-      "fullName": "php-pdo_pgsql-8.4.28",
+      "fullName": "php-pdo_pgsql-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4571,16 +4619,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pdo_sqlite": {
-      "fullName": "php-pdo_sqlite-8.4.28",
+      "fullName": "php-pdo_sqlite-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4598,16 +4646,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-pgsql": {
-      "fullName": "php-pgsql-8.4.28",
+      "fullName": "php-pgsql-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4625,16 +4673,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-shmop": {
-      "fullName": "php-shmop-8.4.28",
+      "fullName": "php-shmop-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4649,16 +4697,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-snmp": {
-      "fullName": "php-snmp-8.4.28",
+      "fullName": "php-snmp-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4676,16 +4724,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-soap": {
-      "fullName": "php-soap-8.4.28",
+      "fullName": "php-soap-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4703,16 +4751,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-sqlite3": {
-      "fullName": "php-sqlite3-8.4.28",
+      "fullName": "php-sqlite3-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4730,16 +4778,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-tidy": {
-      "fullName": "php-tidy-8.4.28",
+      "fullName": "php-tidy-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4757,16 +4805,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-xsl": {
-      "fullName": "php-xsl-8.4.28",
+      "fullName": "php-xsl-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4784,16 +4832,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.4,-zip": {
-      "fullName": "php-zip-8.4.28",
+      "fullName": "php-zip-8.4.29",
       "subpackage": "-main",
       "archives": [
-        "php-8.4.28.tar.xz"
+        "php-8.4.29.tar.xz"
       ],
-      "remoteFile": "php-8.4.28.tar.xz",
+      "remoteFile": "php-8.4.29.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4812,16 +4860,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.4.28:lang/php/8.4"
+        "php-8.4.29:lang/php/8.4"
       ]
     },
     "lang/php/8.5": {
-      "fullName": "php-8.5.13",
+      "fullName": "php-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4849,7 +4897,7 @@
       "run": [
         "mail/femail,-chroot"
       ],
-      "hash": "sha256-YHYCrK8MMGGBjpkW7ESgWOiz1DlZqDhiuc0+x79beF8=",
+      "hash": "sha256-GqK1fLZXRzd8t2xUwheAtvtbGQavQx+OKBLlqzQ14X4=",
       "patches": [
         "patch-Zend_asm_make_mips64_n64_elf_gas_S",
         "patch-build_php_m4",
@@ -4857,7 +4905,6 @@
         "patch-ext_hash_hash_xxhash_c",
         "patch-ext_hash_php_hash_xxhash_h",
         "patch-ext_mysqlnd_config9_m4",
-        "patch-ext_openssl_openssl_backend_common_c",
         "patch-ext_openssl_xp_ssl_c",
         "patch-main_php_h",
         "patch-main_php_ini_c",
@@ -4872,12 +4919,12 @@
       ]
     },
     "lang/php/8.5,-apache": {
-      "fullName": "php-apache-8.5.13",
+      "fullName": "php-apache-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4903,16 +4950,16 @@
       ],
       "run": [
         "www/apache-httpd",
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-bz2": {
-      "fullName": "php-bz2-8.5.13",
+      "fullName": "php-bz2-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4930,16 +4977,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-cgi": {
-      "fullName": "php-cgi-8.5.13",
+      "fullName": "php-cgi-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4964,16 +5011,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-curl": {
-      "fullName": "php-curl-8.5.13",
+      "fullName": "php-curl-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -4991,16 +5038,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-dba": {
-      "fullName": "php-dba-8.5.13",
+      "fullName": "php-dba-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5018,16 +5065,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-dbg": {
-      "fullName": "php-dbg-8.5.13",
+      "fullName": "php-dbg-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5052,16 +5099,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-enchant": {
-      "fullName": "php-enchant-8.5.13",
+      "fullName": "php-enchant-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5079,16 +5126,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-gd": {
-      "fullName": "php-gd-8.5.13",
+      "fullName": "php-gd-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5106,16 +5153,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-gmp": {
-      "fullName": "php-gmp-8.5.13",
+      "fullName": "php-gmp-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5133,16 +5180,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-intl": {
-      "fullName": "php-intl-8.5.13",
+      "fullName": "php-intl-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5161,16 +5208,16 @@
       ],
       "run": [
         "textproc/icu4c,-wwwdata",
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-ldap": {
-      "fullName": "php-ldap-8.5.13",
+      "fullName": "php-ldap-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5188,16 +5235,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-mysqli": {
-      "fullName": "php-mysqli-8.5.13",
+      "fullName": "php-mysqli-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5212,16 +5259,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-odbc": {
-      "fullName": "php-odbc-8.5.13",
+      "fullName": "php-odbc-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5239,16 +5286,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pcntl": {
-      "fullName": "php-pcntl-8.5.13",
+      "fullName": "php-pcntl-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5263,16 +5310,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pdo_dblib": {
-      "fullName": "php-pdo_dblib-8.5.13",
+      "fullName": "php-pdo_dblib-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5290,16 +5337,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pdo_mysql": {
-      "fullName": "php-pdo_mysql-8.5.13",
+      "fullName": "php-pdo_mysql-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5314,16 +5361,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pdo_odbc": {
-      "fullName": "php-pdo_odbc-8.5.13",
+      "fullName": "php-pdo_odbc-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5341,16 +5388,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pdo_pgsql": {
-      "fullName": "php-pdo_pgsql-8.5.13",
+      "fullName": "php-pdo_pgsql-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5368,16 +5415,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pdo_sqlite": {
-      "fullName": "php-pdo_sqlite-8.5.13",
+      "fullName": "php-pdo_sqlite-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5395,16 +5442,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-pgsql": {
-      "fullName": "php-pgsql-8.5.13",
+      "fullName": "php-pgsql-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5422,16 +5469,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-shmop": {
-      "fullName": "php-shmop-8.5.13",
+      "fullName": "php-shmop-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5446,16 +5493,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-snmp": {
-      "fullName": "php-snmp-8.5.13",
+      "fullName": "php-snmp-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5473,16 +5520,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-soap": {
-      "fullName": "php-soap-8.5.13",
+      "fullName": "php-soap-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5500,16 +5547,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-sqlite3": {
-      "fullName": "php-sqlite3-8.5.13",
+      "fullName": "php-sqlite3-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5527,16 +5574,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-tidy": {
-      "fullName": "php-tidy-8.5.13",
+      "fullName": "php-tidy-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5554,16 +5601,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-xsl": {
-      "fullName": "php-xsl-8.5.13",
+      "fullName": "php-xsl-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5581,16 +5628,16 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/php/8.5,-zip": {
-      "fullName": "php-zip-8.5.13",
+      "fullName": "php-zip-8.5.14",
       "subpackage": "-main",
       "archives": [
-        "php-8.5.13.tar.xz"
+        "php-8.5.14.tar.xz"
       ],
-      "remoteFile": "php-8.5.13.tar.xz",
+      "remoteFile": "php-8.5.14.tar.xz",
       "sites": [
         "https://www.php.net/distributions/"
       ],
@@ -5609,7 +5656,7 @@
         "STEM->=5.4.0:archivers/xz"
       ],
       "run": [
-        "php-8.5.13:lang/php/8.5"
+        "php-8.5.14:lang/php/8.5"
       ]
     },
     "lang/python/3": {
@@ -9081,12 +9128,12 @@
       ]
     },
     "net/samba": {
-      "fullName": "samba-4.25.3v0",
+      "fullName": "samba-4.25.4v0",
       "subpackage": "-main",
       "archives": [
-        "samba-4.25.3.tar.gz"
+        "samba-4.25.4.tar.gz"
       ],
-      "remoteFile": "samba-4.25.3.tar.gz",
+      "remoteFile": "samba-4.25.4.tar.gz",
       "sites": [
         "https://download.samba.org/pub/samba/stable/",
         "https://download.samba.org/pub/samba/old-versions/"
@@ -9098,7 +9145,7 @@
         "STEM->=1.4.15:databases/tdb",
         "devel/jansson",
         "devel/libinotify",
-        "STEM->=2.5.0:devel/libtalloc",
+        "STEM->=2.6.0:devel/libtalloc",
         "devel/libtalloc,-python",
         "devel/popt",
         "net/avahi,-libs",
@@ -9119,7 +9166,7 @@
         "databases/tdb,-python",
         "net/py-dnspython"
       ],
-      "hash": "sha256-wWCT8Bm4LDaxjiYddxnmzLOpy+TIbaPJTyR092KfDzQ=",
+      "hash": "sha256-Gp5FRRAOQS5UBIeWieB76Nne0rlnV0WYTb4RXsPmE1U=",
       "programs": [
         "cifsdd",
         "dbwrap_tool",
@@ -9192,12 +9239,12 @@
       ]
     },
     "net/samba,-docs": {
-      "fullName": "samba-docs-4.25.3v0",
+      "fullName": "samba-docs-4.25.4v0",
       "subpackage": "-main",
       "archives": [
-        "samba-4.25.3.tar.gz"
+        "samba-4.25.4.tar.gz"
       ],
-      "remoteFile": "samba-4.25.3.tar.gz",
+      "remoteFile": "samba-4.25.4.tar.gz",
       "sites": [
         "https://download.samba.org/pub/samba/stable/",
         "https://download.samba.org/pub/samba/old-versions/"
@@ -9324,18 +9371,18 @@
       ]
     },
     "net/wireshark": {
-      "fullName": "wireshark-4.6.10",
+      "fullName": "wireshark-4.6.11",
       "subpackage": "-main",
       "archives": [
-        "wireshark-4.6.10.tar.xz"
+        "wireshark-4.6.11.tar.xz"
       ],
-      "remoteFile": "wireshark-4.6.10.tar.xz",
+      "remoteFile": "wireshark-4.6.11.tar.xz",
       "sites": [
         "https://www.wireshark.org/download/src/all-versions/"
       ],
       "libraries": [
         "x11/qt6/qtbase",
-        "tshark-4.6.10:net/wireshark,-text",
+        "tshark-4.6.11:net/wireshark,-text",
         "archivers/minizip",
         "x11/qt6/qt5compat",
         "x11/qt6/qtmultimedia"
@@ -9360,26 +9407,31 @@
         "lang/python/3"
       ],
       "run": [
+        "devel/desktop-file-utils",
+        "devel/xdg-utils",
+        "misc/shared-mime-info",
+        "x11/gtk+4,-guic",
         "x11/qt6/qtsvg"
       ],
-      "hash": "sha256-Jo9Bvfis7lYbZwIXz26nTPnneUd1Q+WfkvHNAClKA90=",
+      "hash": "sha256-5qC8YN6lTElFSyueujCYQQ9aNohWYKk6buy8kpYiPMo=",
       "programs": [
         "wireshark"
       ],
       "patches": [
         "patch-capture_capture-pcap-util_c",
         "patch-cmake_modules_FindPCAP_cmake",
+        "patch-dumpcap_c",
         "patch-tools_radiotap-gen_CMakeLists_txt",
         "patch-ui_qt_utils_qt_ui_utils_cpp"
       ]
     },
     "net/wireshark,-text": {
-      "fullName": "tshark-4.6.10",
+      "fullName": "tshark-4.6.11",
       "subpackage": "-main",
       "archives": [
-        "wireshark-4.6.10.tar.xz"
+        "wireshark-4.6.11.tar.xz"
       ],
-      "remoteFile": "wireshark-4.6.10.tar.xz",
+      "remoteFile": "wireshark-4.6.11.tar.xz",
       "sites": [
         "https://www.wireshark.org/download/src/all-versions/"
       ],
@@ -9811,11 +9863,11 @@
       "hash": "sha256-+ojKetrbLs0MhyYNvcFzimjoFBiv0pH2ELDSUE/ASsQ="
     },
     "security/letsencrypt/client": {
-      "fullName": "certbot-5.11.0",
+      "fullName": "certbot-5.12.0",
       "archives": [
-        "certbot-5.11.0.tar.gz"
+        "certbot-5.12.0.tar.gz"
       ],
-      "remoteFile": "certbot-5.11.0.tar.gz",
+      "remoteFile": "certbot-5.12.0.tar.gz",
       "sites": [
         "https://files.pythonhosted.org/packages/source/c/certbot/"
       ],
@@ -9827,7 +9879,7 @@
         "devel/py-wheel"
       ],
       "test": [
-        "STEM-=5.11.0:security/letsencrypt/py-acme",
+        "STEM-=5.12.0:security/letsencrypt/py-acme",
         "devel/py-configargparse",
         "devel/py-configobj",
         "security/py-cryptography",
@@ -9841,7 +9893,7 @@
         "devel/py-test"
       ],
       "run": [
-        "STEM-=5.11.0:security/letsencrypt/py-acme",
+        "STEM-=5.12.0:security/letsencrypt/py-acme",
         "devel/py-configargparse",
         "devel/py-configobj",
         "security/py-cryptography",
@@ -9853,6 +9905,7 @@
         "devel/py-zopeinterface",
         "lang/python/3"
       ],
+      "hash": "sha256-6XQZQQ7xJQkYgvvYsUIp06dDxWNySjVNaCrWOaRf7pY=",
       "programs": [
         "certbot",
         "letsencrypt"
@@ -9863,11 +9916,11 @@
       ]
     },
     "security/letsencrypt/py-acme": {
-      "fullName": "py3-acme-5.11.0",
+      "fullName": "py3-acme-5.12.0",
       "archives": [
-        "acme-5.11.0.tar.gz"
+        "acme-5.12.0.tar.gz"
       ],
-      "remoteFile": "acme-5.11.0.tar.gz",
+      "remoteFile": "acme-5.12.0.tar.gz",
       "sites": [
         "https://files.pythonhosted.org/packages/source/a/acme/"
       ],
@@ -9908,7 +9961,8 @@
         "www/py-requests",
         "www/py-requests-toolbelt",
         "lang/python/3"
-      ]
+      ],
+      "hash": "sha256-5CcPXAudGZnMrJ6o7aWxg80prJgy2q8+3zd2UYdkS1A="
     },
     "security/mbedtls": {
       "fullName": "mbedtls-3.6.8",
@@ -10049,11 +10103,11 @@
       ]
     },
     "security/py-josepy": {
-      "fullName": "py3-josepy-2.2.0p0",
+      "fullName": "py3-josepy-2.4.0",
       "archives": [
-        "josepy-2.2.0.tar.gz"
+        "josepy-2.4.0.tar.gz"
       ],
-      "remoteFile": "josepy-2.2.0.tar.gz",
+      "remoteFile": "josepy-2.4.0.tar.gz",
       "sites": [
         "https://files.pythonhosted.org/packages/source/j/josepy/"
       ],
@@ -10064,7 +10118,6 @@
         "py3-poetry-core->=2.2.0:devel/py-poetry-core"
       ],
       "test": [
-        "devel/py-test-flake8",
         "security/py-cryptography",
         "lang/python/3",
         "devel/py-test"
@@ -10073,6 +10126,7 @@
         "security/py-cryptography",
         "lang/python/3"
       ],
+      "hash": "sha256-j92bkwMQKt/fCDNfLvDquDDeatqjqajvLgZGG/Vq6Ts=",
       "programs": [
         "jws"
       ]
@@ -10903,7 +10957,7 @@
       "hash": "sha256-ul0TubUI7Gk2E7O2FRgWOs7Tj46IX34o3ARzSKTmE2U="
     },
     "www/librewolf": {
-      "fullName": "librewolf-162.0pl1",
+      "fullName": "librewolf-162.0.1pl1",
       "distSubdir": "mozilla",
       "distfileCount": 2,
       "libraries": [
@@ -11038,11 +11092,11 @@
       "hash": "sha256-8zHBBB0CfmWIUm0qAM5CvHCpYi6rWHHAvpF3JSz3dCM="
     },
     "www/nextcloud/34": {
-      "fullName": "nextcloud-34.0.6p0",
+      "fullName": "nextcloud-34.0.7p0",
       "archives": [
-        "nextcloud-34.0.6.tar.bz2"
+        "nextcloud-34.0.7.tar.bz2"
       ],
-      "remoteFile": "nextcloud-34.0.6.tar.bz2",
+      "remoteFile": "nextcloud-34.0.7.tar.bz2",
       "sites": [
         "https://download.nextcloud.com/server/releases/"
       ],
@@ -11059,14 +11113,15 @@
         "databases/pecl-redis,php83",
         "graphics/pecl-imagick,php83",
         "php->=8.3,<8.4:lang/php/8.3"
-      ]
+      ],
+      "hash": "sha256-d3Y2VR3TMYwL5bMGNXcKpMrJLRIrc+z78LcDz37GbC8="
     },
     "www/nextcloud/35": {
-      "fullName": "nextcloud-35.0.3p0",
+      "fullName": "nextcloud-35.0.4p0",
       "archives": [
-        "nextcloud-35.0.3.tar.bz2"
+        "nextcloud-35.0.4.tar.bz2"
       ],
-      "remoteFile": "nextcloud-35.0.3.tar.bz2",
+      "remoteFile": "nextcloud-35.0.4.tar.bz2",
       "sites": [
         "https://download.nextcloud.com/server/releases/"
       ],
@@ -11083,7 +11138,8 @@
         "databases/pecl-redis,php83",
         "graphics/pecl-imagick,php83",
         "php->=8.3,<8.4:lang/php/8.3"
-      ]
+      ],
+      "hash": "sha256-USumGliqAz1Cwf5nJjfCbDgmt4aE4YJg8UR6VdPR1ew="
     },
     "www/nginx": {
       "fullName": "nginx-1.30.9",
@@ -11359,11 +11415,11 @@
       "hash": "sha256-QgJIJzPYXO3QTln8svifTkx8OFp408PCPDBEaEOjdFI="
     },
     "www/py-multipart": {
-      "fullName": "py3-multipart-2.0.0",
+      "fullName": "py3-multipart-2.0.2",
       "archives": [
-        "multipart-2.0.0.tar.gz"
+        "multipart-2.0.2.tar.gz"
       ],
-      "remoteFile": "multipart-2.0.0.tar.gz",
+      "remoteFile": "multipart-2.0.2.tar.gz",
       "sites": [
         "https://files.pythonhosted.org/packages/source/m/multipart/"
       ],
@@ -11379,7 +11435,8 @@
       ],
       "run": [
         "lang/python/3"
-      ]
+      ],
+      "hash": "sha256-S/SJQ5tbl9fhtGlKDXsTF5ZXwjxIF4vmxeTNPF0SvU4="
     },
     "www/py-yt-dlp-ejs": {
       "fullName": "py3-yt_dlp_ejs-0.9.0",
@@ -11405,6 +11462,33 @@
         "lang/python/3"
       ],
       "hash": "sha256-JmRePG74z5/h7Nmfu8VsTiVx7gDQ5AW/BCuM7u1VZZs="
+    },
+    "www/racktables": {
+      "fullName": "racktables-0.22.0p1",
+      "archives": [
+        "RackTables-0.22.0.tar.gz"
+      ],
+      "remoteFile": "RackTables-0.22.0.tar.gz",
+      "sites": [
+        "https://downloads.sourceforge.net/sourceforge/racktables/"
+      ],
+      "build": [
+        "devel/gmake"
+      ],
+      "run": [
+        "lang/php/8.3,-gd",
+        "lang/php/8.3,-pdo_mysql",
+        "lang/php/8.3,-snmp",
+        "net/p5-Net-Telnet",
+        "php->=8.3,<8.4:lang/php/8.3"
+      ],
+      "patches": [
+        "patch-wwwroot_inc_caching_php",
+        "patch-wwwroot_inc_functions_php",
+        "patch-wwwroot_inc_interface-lib_php",
+        "patch-wwwroot_inc_popup_php",
+        "patch-wwwroot_inc_solutions_php"
+      ]
     },
     "www/sogo": {
       "fullName": "sogo-5.12.14",
