@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-18T07:37:42Z",
+  "date": "2026-12-18T15:01:09Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
   "databaseHash": "sha256-q76J9pIJhGujQK9PqmjGZwtF9oZbAca1FULnlVrmIU4=",
-  "treeHash": "sha256-/25pWhgWzgIGWoVSovIv9t2Tv74+6AeUYp7OOC89gfQ=",
+  "treeHash": "sha256-ks3qQ0pM85TUszVVFaU+eHnXrYMUgfo2eFTeTVUvn5Q=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -2671,7 +2671,6 @@
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
       ],
-      "hash": "sha256-wnrXKmjaFRF3kpqpaa53Oi2lrCr5zpRgeTFP2sjOzn8=",
       "programs": [
         "cjpeg",
         "djpeg",
