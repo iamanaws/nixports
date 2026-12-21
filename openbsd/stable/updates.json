@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-18T15:01:09Z",
+  "date": "2026-12-19T21:11:57Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-q76J9pIJhGujQK9PqmjGZwtF9oZbAca1FULnlVrmIU4=",
-  "treeHash": "sha256-ks3qQ0pM85TUszVVFaU+eHnXrYMUgfo2eFTeTVUvn5Q=",
+  "databaseHash": "sha256-QV5CuxOz4LS0btbAXAmKUeFabQ+QU9BaSTGxdh6oOzw=",
+  "treeHash": "sha256-evOe/mSAS61MsItDgxKYaDoWyDIwrGhtaVOsro3ynVc=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -1872,13 +1872,13 @@
       ]
     },
     "editors/vim": {
-      "fullName": "vim-9.2.1439",
+      "fullName": "vim-9.2.1559",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1890,7 +1890,7 @@
         "devel/gettext,-tools",
         "devel/gmake"
       ],
-      "hash": "sha256-FHDUknUcgMXuMSE1YCQQtZ79oy/aPMwyrNNfb7xTg7M=",
+      "hash": "sha256-S1brdzAC6xwLgFBf7PIeFQWIDc6wOBdXLwsztXiiBAM=",
       "programs": [
         "ex",
         "rview",
@@ -1910,13 +1910,13 @@
       ]
     },
     "editors/vim,gtk3": {
-      "fullName": "vim-9.2.1439-gtk3",
+      "fullName": "vim-9.2.1559-gtk3",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1935,13 +1935,13 @@
       ]
     },
     "editors/vim,gtk3,lua": {
-      "fullName": "vim-9.2.1439-gtk3-lua",
+      "fullName": "vim-9.2.1559-gtk3-lua",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1961,13 +1961,13 @@
       ]
     },
     "editors/vim,gtk3,perl,python3,ruby": {
-      "fullName": "vim-9.2.1439-gtk3-perl-python3-ruby",
+      "fullName": "vim-9.2.1559-gtk3-perl-python3-ruby",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1995,13 +1995,13 @@
       ]
     },
     "editors/vim,gtk3,python3": {
-      "fullName": "vim-9.2.1439-gtk3-python3",
+      "fullName": "vim-9.2.1559-gtk3-python3",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2026,13 +2026,13 @@
       ]
     },
     "editors/vim,lua": {
-      "fullName": "vim-9.2.1439-lua",
+      "fullName": "vim-9.2.1559-lua",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2047,13 +2047,13 @@
       ]
     },
     "editors/vim,perl,python3,ruby": {
-      "fullName": "vim-9.2.1439-perl-python3-ruby",
+      "fullName": "vim-9.2.1559-perl-python3-ruby",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2078,13 +2078,13 @@
       ]
     },
     "editors/vim,python3": {
-      "fullName": "vim-9.2.1439-python3",
+      "fullName": "vim-9.2.1559-python3",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2106,13 +2106,13 @@
       ]
     },
     "editors/vim,ruby": {
-      "fullName": "vim-9.2.1439-ruby",
+      "fullName": "vim-9.2.1559-ruby",
       "archives": [
-        "vim-9.2.1439.tar.gz"
+        "vim-9.2.1559.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1439.tar.gz",
+      "remoteFile": "vim-9.2.1559.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1439/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2658,19 +2658,20 @@
       ]
     },
     "graphics/jpeg": {
-      "fullName": "jpeg-3.2.1p0v0",
+      "fullName": "jpeg-3.2.2v0",
       "archives": [
-        "libjpeg-turbo-3.2.1.tar.gz"
+        "libjpeg-turbo-3.2.2.tar.gz"
       ],
-      "remoteFile": "libjpeg-turbo-3.2.1.tar.gz",
+      "remoteFile": "libjpeg-turbo-3.2.2.tar.gz",
       "sites": [
-        "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/"
+        "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/"
       ],
       "build": [
         "devel/nasm",
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
       ],
+      "hash": "sha256-bUfCtWeQRRwRinpdapBceg8MpRunrer1Mh9XbZXtOFo=",
       "programs": [
         "cjpeg",
         "djpeg",
@@ -6805,6 +6806,66 @@
         "patch-filter-spamassassin_go"
       ]
     },
+    "mail/p5-Mail-SpamAssassin": {
+      "fullName": "p5-Mail-SpamAssassin-4.0.3",
+      "distfileCount": 2,
+      "build": [
+        "STEM->=3.31:www/p5-HTML-Parser",
+        "STEM->=0.31:mail/p5-Mail-DKIM",
+        "mail/p5-Email-Address-XS",
+        "mail/p5-Mail-DMARC",
+        "STEM->=0.34:net/p5-Net-DNS",
+        "net/p5-NetAddr-IP",
+        "security/p5-IO-Socket-SSL",
+        "archivers/bzip2"
+      ],
+      "test": [
+        "STEM->=3.31:www/p5-HTML-Parser",
+        "STEM->=0.31:mail/p5-Mail-DKIM",
+        "mail/p5-Email-Address-XS",
+        "mail/p5-Mail-DMARC",
+        "STEM->=0.34:net/p5-Net-DNS",
+        "net/p5-NetAddr-IP",
+        "security/p5-IO-Socket-SSL",
+        "archivers/p5-Archive-Zip",
+        "devel/re2c",
+        "devel/p5-BSD-Resource",
+        "devel/p5-IO-String",
+        "p5-Mail-SPF-*|p5-Mail-SPF-Query-*:mail/p5-Mail-SPF",
+        "p5-GeoIP2-*|p5-IP-Country-DB_File-*|p5-IP-Country-*:net/p5-GeoIP2",
+        "net/p5-Net-LibIDN2",
+        "net/p5-Net-Patricia",
+        "security/gnupg",
+        "textproc/p5-Encode-Detect",
+        "curl-*|p5-libwww-*:net/curl",
+        "www/p5-HTTP-Date",
+        "databases/p5-BerkeleyDB",
+        "devel/p5-Devel-Cycle",
+        "mail/razor-agents",
+        "net/p5-Sys-Hostname-Long"
+      ],
+      "run": [
+        "STEM->=3.31:www/p5-HTML-Parser",
+        "STEM->=0.31:mail/p5-Mail-DKIM",
+        "mail/p5-Email-Address-XS",
+        "mail/p5-Mail-DMARC",
+        "STEM->=0.34:net/p5-Net-DNS",
+        "net/p5-NetAddr-IP",
+        "security/p5-IO-Socket-SSL",
+        "archivers/p5-Archive-Zip",
+        "devel/re2c",
+        "devel/p5-BSD-Resource",
+        "devel/p5-IO-String",
+        "p5-Mail-SPF-*|p5-Mail-SPF-Query-*:mail/p5-Mail-SPF",
+        "p5-GeoIP2-*|p5-IP-Country-DB_File-*|p5-IP-Country-*:net/p5-GeoIP2",
+        "net/p5-Net-LibIDN2",
+        "net/p5-Net-Patricia",
+        "security/gnupg",
+        "textproc/p5-Encode-Detect",
+        "curl-*|p5-libwww-*:net/curl",
+        "www/p5-HTTP-Date"
+      ]
+    },
     "mail/postfix/stable": {
       "fullName": "postfix-3.11.8v0",
       "distSubdir": "postfix",
@@ -10214,6 +10275,31 @@
         "www/vaultwarden-web"
       ]
     },
+    "shells/zsh": {
+      "fullName": "zsh-5.9.3",
+      "archives": [
+        "zsh-5.9.3.tar.xz"
+      ],
+      "remoteFile": "zsh-5.9.3.tar.xz",
+      "sites": [
+        "https://downloads.sourceforge.net/sourceforge/zsh/",
+        "https://www.zsh.org/pub/"
+      ],
+      "libraries": [
+        "converters/libiconv",
+        "devel/pcre2"
+      ],
+      "build": [
+        "devel/metaauto",
+        "devel/autoconf/2.71",
+        "STEM->=5.4.0:archivers/xz"
+      ],
+      "hash": "sha256-RgoHWRCXqrGW2ovvrWlB6Ulb2EEtFHDi/D+sa3TUDCY=",
+      "patches": [
+        "patch-Src_Modules_zpty_c",
+        "patch-configure_ac"
+      ]
+    },
     "sysutils/blackbox_exporter": {
       "fullName": "blackbox_exporter-0.30.0",
       "distfileCount": 230,
@@ -11463,11 +11549,11 @@
       "hash": "sha256-JmRePG74z5/h7Nmfu8VsTiVx7gDQ5AW/BCuM7u1VZZs="
     },
     "www/racktables": {
-      "fullName": "racktables-0.22.0p1",
+      "fullName": "racktables-0.22.1",
       "archives": [
-        "RackTables-0.22.0.tar.gz"
+        "RackTables-0.22.1.tar.gz"
       ],
-      "remoteFile": "RackTables-0.22.0.tar.gz",
+      "remoteFile": "RackTables-0.22.1.tar.gz",
       "sites": [
         "https://downloads.sourceforge.net/sourceforge/racktables/"
       ],
@@ -11481,6 +11567,7 @@
         "net/p5-Net-Telnet",
         "php->=8.3,<8.4:lang/php/8.3"
       ],
+      "hash": "sha256-Nx8I636mSfT4kydN16MQgYGsgGGzcrK2kyk7m+DV+Tk=",
       "patches": [
         "patch-wwwroot_inc_caching_php",
         "patch-wwwroot_inc_functions_php",
