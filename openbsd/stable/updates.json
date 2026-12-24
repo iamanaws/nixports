@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-22T12:41:09Z",
+  "date": "2026-12-24T10:02:08Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-QV5CuxOz4LS0btbAXAmKUeFabQ+QU9BaSTGxdh6oOzw=",
-  "treeHash": "sha256-yyuyXidbIeJL7dyspCuZsuF63nRMAfO9ZZyhDvIKWUM=",
+  "databaseHash": "sha256-4KJypHIPE+VSE3FX6D82gUDOM7IEXRPL0cf2a/pTVys=",
+  "treeHash": "sha256-8d1jTUFtxAw8VaaXOePNsI3kkXOEikpuL+MgG43Wj8s=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -7337,7 +7337,7 @@
       ]
     },
     "mail/sendmail": {
-      "fullName": "sendmail-8.19.0.2p1",
+      "fullName": "sendmail-8.19.0.2p2",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7359,7 +7359,7 @@
       ]
     },
     "mail/sendmail,-libmilter": {
-      "fullName": "libmilter-8.19.0.2p1",
+      "fullName": "libmilter-8.19.0.2p2",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7374,7 +7374,7 @@
       ]
     },
     "mail/sendmail,ldap": {
-      "fullName": "sendmail-8.19.0.2p1-ldap",
+      "fullName": "sendmail-8.19.0.2p2-ldap",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7392,7 +7392,7 @@
       ]
     },
     "mail/sendmail,ldap,-libmilter": {
-      "fullName": "libmilter-8.19.0.2p1",
+      "fullName": "libmilter-8.19.0.2p2",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7407,7 +7407,7 @@
       ]
     },
     "mail/sendmail,ldap,sasl": {
-      "fullName": "sendmail-8.19.0.2p1-ldap-sasl",
+      "fullName": "sendmail-8.19.0.2p2-ldap-sasl",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7426,7 +7426,7 @@
       ]
     },
     "mail/sendmail,ldap,sasl,-libmilter": {
-      "fullName": "libmilter-8.19.0.2p1",
+      "fullName": "libmilter-8.19.0.2p2",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7441,7 +7441,7 @@
       ]
     },
     "mail/sendmail,sasl": {
-      "fullName": "sendmail-8.19.0.2p1-sasl",
+      "fullName": "sendmail-8.19.0.2p2-sasl",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -7459,7 +7459,7 @@
       ]
     },
     "mail/sendmail,sasl,-libmilter": {
-      "fullName": "libmilter-8.19.0.2p1",
+      "fullName": "libmilter-8.19.0.2p2",
       "subpackage": "-main",
       "archives": [
         "sendmail.8.19.0.2.tar.gz"
@@ -11084,7 +11084,7 @@
       ]
     },
     "www/mozilla-firefox": {
-      "fullName": "firefox-162.0.1",
+      "fullName": "firefox-162.0.2",
       "distSubdir": "mozilla",
       "distfileCount": 2,
       "libraries": [
@@ -12028,7 +12028,6 @@
         "geo/geoclue2",
         "multimedia/gstreamer1/plugins-good"
       ],
-      "hash": "sha256-AGqEySxxp/Fo1Nzn24s8vnvZL+bLXIdWXNv9Vq7b17E=",
       "patches": [
         "patch-Source_JavaScriptCore_API_glib_JSCOptions_cpp",
         "patch-Source_JavaScriptCore_assembler_ARM64Assembler_h",
