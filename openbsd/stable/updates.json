@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-24T10:02:08Z",
+  "date": "2026-12-24T14:14:48Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-4KJypHIPE+VSE3FX6D82gUDOM7IEXRPL0cf2a/pTVys=",
-  "treeHash": "sha256-8d1jTUFtxAw8VaaXOePNsI3kkXOEikpuL+MgG43Wj8s=",
+  "databaseHash": "sha256-krXFehYr/CZymgT64EFnRfEJc++tGtFMdbJv5QafLMI=",
+  "treeHash": "sha256-ZB4TlCc93brlklGprT/Lico3lb+6LUMgyX7OQEbHSSE=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -7247,13 +7247,13 @@
       ]
     },
     "mail/rspamd": {
-      "fullName": "rspamd-4.3.3v0",
+      "fullName": "rspamd-4.3.4v0",
       "archives": [
-        "rspamd-4.3.3.tar.gz"
+        "rspamd-4.3.4.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.3.tar.gz",
+      "remoteFile": "rspamd-4.3.4.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.3/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.4/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -7273,7 +7273,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.3v0:mail/rspamd",
+        "rspamd-4.3.4v0:mail/rspamd",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -7281,7 +7281,7 @@
       "run": [
         "databases/redis/bsd"
       ],
-      "hash": "sha256-WaXifeJ10WWgSCfekw9ekcmifl3iR57pNjNT9aPqVB0=",
+      "hash": "sha256-514m1uNFcn3L2DdR5+q0FjdLu+nLy8rtYjo0+76kD5A=",
       "programs": [
         "mapstats",
         "rspamadm",
@@ -7300,13 +7300,13 @@
       ]
     },
     "mail/rspamd,hyperscan": {
-      "fullName": "rspamd-4.3.3v0-hyperscan",
+      "fullName": "rspamd-4.3.4v0-hyperscan",
       "archives": [
-        "rspamd-4.3.3.tar.gz"
+        "rspamd-4.3.4.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.3.tar.gz",
+      "remoteFile": "rspamd-4.3.4.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.3/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.4/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -7327,7 +7327,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.3v0-hyperscan:mail/rspamd,hyperscan",
+        "rspamd-4.3.4v0-hyperscan:mail/rspamd,hyperscan",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -11986,11 +11986,11 @@
       "hash": "sha256-NU3pBWyHHkjbhJdZhefVfBEaxlN71ORyBIgBnoY4Bg8="
     },
     "www/webkitgtk4": {
-      "fullName": "webkitgtk41-2.54.5",
+      "fullName": "webkitgtk41-2.54.6",
       "archives": [
-        "webkitgtk-2.54.5.tar.xz"
+        "webkitgtk-2.54.6.tar.xz"
       ],
-      "remoteFile": "webkitgtk-2.54.5.tar.xz",
+      "remoteFile": "webkitgtk-2.54.6.tar.xz",
       "sites": [
         "https://webkitgtk.org/releases/"
       ],
@@ -12028,6 +12028,7 @@
         "geo/geoclue2",
         "multimedia/gstreamer1/plugins-good"
       ],
+      "hash": "sha256-gFqpCHCpTCKDLPJjCsuSrz6e9/yJkrxwE0xENIPRyhs=",
       "patches": [
         "patch-Source_JavaScriptCore_API_glib_JSCOptions_cpp",
         "patch-Source_JavaScriptCore_assembler_ARM64Assembler_h",
@@ -12093,11 +12094,11 @@
       ]
     },
     "www/webkitgtk4,webkitgtk60": {
-      "fullName": "webkitgtk60-2.54.5",
+      "fullName": "webkitgtk60-2.54.6",
       "archives": [
-        "webkitgtk-2.54.5.tar.xz"
+        "webkitgtk-2.54.6.tar.xz"
       ],
-      "remoteFile": "webkitgtk-2.54.5.tar.xz",
+      "remoteFile": "webkitgtk-2.54.6.tar.xz",
       "sites": [
         "https://webkitgtk.org/releases/"
       ],
