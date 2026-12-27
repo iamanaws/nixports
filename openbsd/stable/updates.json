@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-24T14:14:48Z",
+  "date": "2026-12-26T12:02:24Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-krXFehYr/CZymgT64EFnRfEJc++tGtFMdbJv5QafLMI=",
-  "treeHash": "sha256-ZB4TlCc93brlklGprT/Lico3lb+6LUMgyX7OQEbHSSE=",
+  "databaseHash": "sha256-9TCKlspLcBnqIQMYq5GFT1n6i4k4Rqf1oJ7EpzSrDec=",
+  "treeHash": "sha256-p0wK4HMf0pnKp4dGtllsGHYjGA0ko7hMH3PUkxhpgDA=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -6806,6 +6806,38 @@
         "patch-filter-spamassassin_go"
       ]
     },
+    "mail/p5-MIME-Lite": {
+      "fullName": "p5-MIME-Lite-3.039",
+      "archives": [
+        "MIME-Lite-3.039.tar.gz"
+      ],
+      "remoteFile": "MIME-Lite-3.039.tar.gz",
+      "sites": [
+        "https://www.cpan.org/modules/by-authors/id/R/RJ/RJBS/",
+        "https://backpan.perl.org/modules/by-authors/id/R/RJ/RJBS/"
+      ],
+      "build": [
+        "mail/p5-Email-Date-Format",
+        "mail/p5-MIME-Types",
+        "mail/p5-Mail-Tools",
+        "security/p5-Crypt-SysRandom"
+      ],
+      "test": [
+        "mail/p5-Email-Date-Format",
+        "mail/p5-MIME-Types",
+        "mail/p5-Mail-Tools",
+        "security/p5-Crypt-SysRandom",
+        "devel/p5-Test-Pod",
+        "devel/p5-Test-Pod-Coverage"
+      ],
+      "run": [
+        "mail/p5-Email-Date-Format",
+        "mail/p5-MIME-Types",
+        "mail/p5-Mail-Tools",
+        "security/p5-Crypt-SysRandom"
+      ],
+      "hash": "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0="
+    },
     "mail/p5-Mail-SpamAssassin": {
       "fullName": "p5-Mail-SpamAssassin-4.0.3",
       "distfileCount": 2,
@@ -8295,6 +8327,26 @@
       "patches": [
         "patch-configure",
         "patch-etc_gnugk_ini"
+      ]
+    },
+    "net/haproxy": {
+      "fullName": "haproxy-3.2.31",
+      "archives": [
+        "haproxy-3.2.31.tar.gz"
+      ],
+      "remoteFile": "haproxy-3.2.31.tar.gz",
+      "sites": [
+        "https://www.haproxy.org//download/3.2/src/"
+      ],
+      "libraries": [
+        "devel/pcre2"
+      ],
+      "build": [
+        "devel/gmake"
+      ],
+      "hash": "sha256-dHefGDgrcQl7QiNCzfM2v/wxowaok0BJcGukCQoX+D0=",
+      "patches": [
+        "patch-doc_haproxy_1"
       ]
     },
     "net/iamb": {
