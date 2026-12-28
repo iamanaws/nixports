@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-26T12:02:24Z",
+  "date": "2026-12-28T12:42:42Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
   "databaseHash": "sha256-9TCKlspLcBnqIQMYq5GFT1n6i4k4Rqf1oJ7EpzSrDec=",
-  "treeHash": "sha256-p0wK4HMf0pnKp4dGtllsGHYjGA0ko7hMH3PUkxhpgDA=",
+  "treeHash": "sha256-rRy5P0wu9j3fd5wamzPwuQVbb8q2k/VjSsTC/UwkAIE=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -7313,7 +7313,6 @@
       "run": [
         "databases/redis/bsd"
       ],
-      "hash": "sha256-514m1uNFcn3L2DdR5+q0FjdLu+nLy8rtYjo0+76kD5A=",
       "programs": [
         "mapstats",
         "rspamadm",
@@ -12034,8 +12033,7 @@
       "remoteFile": "bw_web_v2026.10.1.tar.gz",
       "sites": [
         "https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/"
-      ],
-      "hash": "sha256-NU3pBWyHHkjbhJdZhefVfBEaxlN71ORyBIgBnoY4Bg8="
+      ]
     },
     "www/webkitgtk4": {
       "fullName": "webkitgtk41-2.54.6",
