@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-28T12:42:42Z",
+  "date": "2026-12-29T19:06:41Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-9TCKlspLcBnqIQMYq5GFT1n6i4k4Rqf1oJ7EpzSrDec=",
-  "treeHash": "sha256-rRy5P0wu9j3fd5wamzPwuQVbb8q2k/VjSsTC/UwkAIE=",
+  "databaseHash": "sha256-ndLCjXAikJEsPfpYnthdws1lqW4tE2hxFcPNLE2X2GU=",
+  "treeHash": "sha256-mygMJETHlrN6yYrOWaVfzCeh50Qq6lxnr6Tgbm2M8MY=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -1872,13 +1872,13 @@
       ]
     },
     "editors/vim": {
-      "fullName": "vim-9.2.1559",
+      "fullName": "vim-9.2.1622",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1890,7 +1890,7 @@
         "devel/gettext,-tools",
         "devel/gmake"
       ],
-      "hash": "sha256-S1brdzAC6xwLgFBf7PIeFQWIDc6wOBdXLwsztXiiBAM=",
+      "hash": "sha256-D0yHZlaF6YZluFJxW+UaMc2+EONx+OZ6spdFKXzMChA=",
       "programs": [
         "ex",
         "rview",
@@ -1910,13 +1910,13 @@
       ]
     },
     "editors/vim,gtk3": {
-      "fullName": "vim-9.2.1559-gtk3",
+      "fullName": "vim-9.2.1622-gtk3",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1935,13 +1935,13 @@
       ]
     },
     "editors/vim,gtk3,lua": {
-      "fullName": "vim-9.2.1559-gtk3-lua",
+      "fullName": "vim-9.2.1622-gtk3-lua",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1961,13 +1961,13 @@
       ]
     },
     "editors/vim,gtk3,perl,python3,ruby": {
-      "fullName": "vim-9.2.1559-gtk3-perl-python3-ruby",
+      "fullName": "vim-9.2.1622-gtk3-perl-python3-ruby",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -1995,13 +1995,13 @@
       ]
     },
     "editors/vim,gtk3,python3": {
-      "fullName": "vim-9.2.1559-gtk3-python3",
+      "fullName": "vim-9.2.1622-gtk3-python3",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2026,13 +2026,13 @@
       ]
     },
     "editors/vim,lua": {
-      "fullName": "vim-9.2.1559-lua",
+      "fullName": "vim-9.2.1622-lua",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2047,13 +2047,13 @@
       ]
     },
     "editors/vim,perl,python3,ruby": {
-      "fullName": "vim-9.2.1559-perl-python3-ruby",
+      "fullName": "vim-9.2.1622-perl-python3-ruby",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2078,13 +2078,13 @@
       ]
     },
     "editors/vim,python3": {
-      "fullName": "vim-9.2.1559-python3",
+      "fullName": "vim-9.2.1622-python3",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -2106,13 +2106,13 @@
       ]
     },
     "editors/vim,ruby": {
-      "fullName": "vim-9.2.1559-ruby",
+      "fullName": "vim-9.2.1622-ruby",
       "archives": [
-        "vim-9.2.1559.tar.gz"
+        "vim-9.2.1622.tar.gz"
       ],
-      "remoteFile": "vim-9.2.1559.tar.gz",
+      "remoteFile": "vim-9.2.1622.tar.gz",
       "sites": [
-        "https://github.com/vim/vim/archive/refs/tags/v9.2.1559/"
+        "https://github.com/vim/vim/archive/refs/tags/v9.2.1622/"
       ],
       "libraries": [
         "devel/gettext,-runtime",
@@ -6835,8 +6835,7 @@
         "mail/p5-MIME-Types",
         "mail/p5-Mail-Tools",
         "security/p5-Crypt-SysRandom"
-      ],
-      "hash": "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0="
+      ]
     },
     "mail/p5-Mail-SpamAssassin": {
       "fullName": "p5-Mail-SpamAssassin-4.0.3",
@@ -6899,7 +6898,7 @@
       ]
     },
     "mail/postfix/stable": {
-      "fullName": "postfix-3.11.8v0",
+      "fullName": "postfix-3.11.8p0v0",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -6930,7 +6929,7 @@
       ]
     },
     "mail/postfix/stable,ldap": {
-      "fullName": "postfix-3.11.8v0-ldap",
+      "fullName": "postfix-3.11.8p0v0-ldap",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -6952,7 +6951,7 @@
       ]
     },
     "mail/postfix/stable,ldap,sasl2": {
-      "fullName": "postfix-3.11.8v0-sasl2-ldap",
+      "fullName": "postfix-3.11.8p0v0-sasl2-ldap",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -6975,7 +6974,7 @@
       ]
     },
     "mail/postfix/stable,mysql": {
-      "fullName": "postfix-3.11.8v0-mysql",
+      "fullName": "postfix-3.11.8p0v0-mysql",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -6997,7 +6996,7 @@
       ]
     },
     "mail/postfix/stable,mysql,sasl2": {
-      "fullName": "postfix-3.11.8v0-sasl2-mysql",
+      "fullName": "postfix-3.11.8p0v0-sasl2-mysql",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -7020,7 +7019,7 @@
       ]
     },
     "mail/postfix/stable,pgsql": {
-      "fullName": "postfix-3.11.8v0-pgsql",
+      "fullName": "postfix-3.11.8p0v0-pgsql",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -7042,7 +7041,7 @@
       ]
     },
     "mail/postfix/stable,pgsql,sasl2": {
-      "fullName": "postfix-3.11.8v0-sasl2-pgsql",
+      "fullName": "postfix-3.11.8p0v0-sasl2-pgsql",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -7065,7 +7064,7 @@
       ]
     },
     "mail/postfix/stable,sasl2": {
-      "fullName": "postfix-3.11.8v0-sasl2",
+      "fullName": "postfix-3.11.8p0v0-sasl2",
       "distSubdir": "postfix",
       "archives": [
         "postfix-3.11.8.tar.gz"
@@ -7279,13 +7278,13 @@
       ]
     },
     "mail/rspamd": {
-      "fullName": "rspamd-4.3.4v0",
+      "fullName": "rspamd-4.3.5v0",
       "archives": [
-        "rspamd-4.3.4.tar.gz"
+        "rspamd-4.3.5.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.4.tar.gz",
+      "remoteFile": "rspamd-4.3.5.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.4/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.5/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -7305,7 +7304,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.4v0:mail/rspamd",
+        "rspamd-4.3.5v0:mail/rspamd",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -7313,6 +7312,7 @@
       "run": [
         "databases/redis/bsd"
       ],
+      "hash": "sha256-UX8rU5Z5oBbaw7gLUF8XDu+ENvb79H7X6Qxv50CV9mg=",
       "programs": [
         "mapstats",
         "rspamadm",
@@ -7331,13 +7331,13 @@
       ]
     },
     "mail/rspamd,hyperscan": {
-      "fullName": "rspamd-4.3.4v0-hyperscan",
+      "fullName": "rspamd-4.3.5v0-hyperscan",
       "archives": [
-        "rspamd-4.3.4.tar.gz"
+        "rspamd-4.3.5.tar.gz"
       ],
-      "remoteFile": "rspamd-4.3.4.tar.gz",
+      "remoteFile": "rspamd-4.3.5.tar.gz",
       "sites": [
-        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.4/"
+        "https://github.com/vstakhov/rspamd/archive/refs/tags/4.3.5/"
       ],
       "libraries": [
         "archivers/libarchive",
@@ -7358,7 +7358,7 @@
         "devel/ninja"
       ],
       "test": [
-        "rspamd-4.3.4v0-hyperscan:mail/rspamd,hyperscan",
+        "rspamd-4.3.5v0-hyperscan:mail/rspamd,hyperscan",
         "databases/redis/bsd",
         "devel/py-robotframework",
         "sysutils/py-psutil"
@@ -9185,11 +9185,11 @@
       ]
     },
     "net/rsync": {
-      "fullName": "rsync-3.5.2p0",
+      "fullName": "rsync-3.5.3",
       "archives": [
-        "rsync-3.5.2.tar.gz"
+        "rsync-3.5.3.tar.gz"
       ],
-      "remoteFile": "rsync-3.5.2.tar.gz",
+      "remoteFile": "rsync-3.5.3.tar.gz",
       "sites": [
         "https://rsync.samba.org/ftp/rsync/src/",
         "https://ftp.funet.fi/pub/mirrors/samba.org/pub/rsync/src/"
@@ -9206,7 +9206,7 @@
         "lang/python/3",
         "shells/bash"
       ],
-      "hash": "sha256-oQ1ZGCUlHgcPdMmN89qtGV3vTtgbSi3hYWkCauoz9sg=",
+      "hash": "sha256-Xnv1gXRuibzrjwfuBzfo5QfOhQKpOTVKJNoUEcTchEY=",
       "programs": [
         "rrsync",
         "rsync",
@@ -9216,16 +9216,15 @@
         "patch-authenticate_c",
         "patch-rsync_1",
         "patch-rsyncd_conf_5",
-        "patch-support_rrsync",
-        "patch-syscall_c"
+        "patch-support_rrsync"
       ]
     },
     "net/rsync,minimal": {
-      "fullName": "rsync-3.5.2p0-minimal",
+      "fullName": "rsync-3.5.3-minimal",
       "archives": [
-        "rsync-3.5.2.tar.gz"
+        "rsync-3.5.3.tar.gz"
       ],
-      "remoteFile": "rsync-3.5.2.tar.gz",
+      "remoteFile": "rsync-3.5.3.tar.gz",
       "sites": [
         "https://rsync.samba.org/ftp/rsync/src/",
         "https://ftp.funet.fi/pub/mirrors/samba.org/pub/rsync/src/"
@@ -10280,8 +10279,8 @@
       ]
     },
     "security/vaultwarden": {
-      "fullName": "vaultwarden-1.37.5",
-      "distfileCount": 655,
+      "fullName": "vaultwarden-1.38.0",
+      "distfileCount": 639,
       "libraries": [
         "archivers/zstd",
         "databases/sqlite3"
@@ -10295,8 +10294,8 @@
       ]
     },
     "security/vaultwarden,mysql": {
-      "fullName": "vaultwarden-1.37.5-mysql",
-      "distfileCount": 655,
+      "fullName": "vaultwarden-1.38.0-mysql",
+      "distfileCount": 639,
       "libraries": [
         "archivers/zstd",
         "databases/sqlite3",
@@ -10311,8 +10310,8 @@
       ]
     },
     "security/vaultwarden,postgresql": {
-      "fullName": "vaultwarden-1.37.5-postgresql",
-      "distfileCount": 655,
+      "fullName": "vaultwarden-1.38.0-postgresql",
+      "distfileCount": 639,
       "libraries": [
         "archivers/zstd",
         "databases/sqlite3",
@@ -10795,6 +10794,33 @@
       ],
       "hash": "sha256-aI8+fCSpfK1C651KfI8LWDAZHwKNLpTKLbxRYQcKHN8="
     },
+    "textproc/p5-Template": {
+      "fullName": "p5-Template-3.102",
+      "archives": [
+        "Template-Toolkit-3.102.tar.gz"
+      ],
+      "remoteFile": "Template-Toolkit-3.102.tar.gz",
+      "sites": [
+        "https://www.cpan.org/modules/by-module/Template/"
+      ],
+      "build": [
+        "STEM->=1.56:devel/p5-AppConfig"
+      ],
+      "test": [
+        "graphics/p5-Image-Info",
+        "graphics/p5-Image-Size",
+        "STEM->=1.56:devel/p5-AppConfig",
+        "textproc/p5-Pod-POM"
+      ],
+      "run": [
+        "STEM->=1.56:devel/p5-AppConfig",
+        "textproc/p5-Pod-POM"
+      ],
+      "programs": [
+        "tpage",
+        "ttree"
+      ]
+    },
     "textproc/p5-Text-CSV_XS": {
       "fullName": "p5-Text-CSV_XS-1.65",
       "archives": [
@@ -10861,11 +10887,11 @@
       ]
     },
     "www/ap2-mod_perl": {
-      "fullName": "ap2-mod_perl-2.0.14",
+      "fullName": "ap2-mod_perl-2.0.15",
       "archives": [
-        "mod_perl-2.0.14.tar.gz"
+        "mod_perl-2.0.15.tar.gz"
       ],
-      "remoteFile": "mod_perl-2.0.14.tar.gz",
+      "remoteFile": "mod_perl-2.0.15.tar.gz",
       "sites": [
         "https://dlcdn.apache.org/perl/",
         "https://archive.apache.org/dist/perl/"
@@ -10885,7 +10911,7 @@
       "run": [
         "www/apache-httpd"
       ],
-      "hash": "sha256-x+SYHAfxyVKLmT90h0e1jJYNURY9cL3slLJhnZEJ4TY=",
+      "hash": "sha256-AvnTf29RjLs5QewS6JR4aBaXB/Z+6aWnlpDkTDqGxrE=",
       "programs": [
         "mp2bug"
       ],
@@ -12026,14 +12052,15 @@
       "hash": "sha256-mLSI8RnOp59HOsRja+mQDzHtIh5XhUlNQY6huM+PQTY="
     },
     "www/vaultwarden-web": {
-      "fullName": "vaultwarden-web-2026.10.1",
+      "fullName": "vaultwarden-web-2026.11.5",
       "archives": [
-        "bw_web_v2026.10.1.tar.gz"
+        "bw_web_v2026.11.5.tar.gz"
       ],
-      "remoteFile": "bw_web_v2026.10.1.tar.gz",
+      "remoteFile": "bw_web_v2026.11.5.tar.gz",
       "sites": [
-        "https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.10.1/"
-      ]
+        "https://github.com/dani-garcia/bw_web_builds/releases/download/v2026.11.5/"
+      ],
+      "hash": "sha256-/gLokBXMl2MtsG+feFwYncQh8CH0y/yXSe8BYspSyZ0="
     },
     "www/webkitgtk4": {
       "fullName": "webkitgtk41-2.54.6",
@@ -12233,11 +12260,11 @@
       ]
     },
     "x11/freerdp": {
-      "fullName": "freerdp-3.34.2",
+      "fullName": "freerdp-3.35.1",
       "archives": [
-        "freerdp-3.34.2.tar.gz"
+        "freerdp-3.35.1.tar.gz"
       ],
-      "remoteFile": "freerdp-3.34.2.tar.gz",
+      "remoteFile": "freerdp-3.35.1.tar.gz",
       "sites": [
         "https://pub.freerdp.com/releases/"
       ],
@@ -12256,7 +12283,7 @@
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
       ],
-      "hash": "sha256-GQAHtFoIzMyaRs0feS5+Z2gKLFRTmKOpo+mbFC5kupQ=",
+      "hash": "sha256-ydI3kY9t2wgjcQ7Lnh5P86TM9tASWkRNv02sfw8g+9s=",
       "programs": [
         "sfreerdp",
         "winpr-hash",
