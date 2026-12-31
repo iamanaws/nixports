@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-29T19:06:41Z",
+  "date": "2026-12-31T10:25:04Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
   "databaseHash": "sha256-ndLCjXAikJEsPfpYnthdws1lqW4tE2hxFcPNLE2X2GU=",
-  "treeHash": "sha256-mygMJETHlrN6yYrOWaVfzCeh50Qq6lxnr6Tgbm2M8MY=",
+  "treeHash": "sha256-a5SN5Ilr4tqamnBVm1Bs1jOXf+0O8xCztIqjuIx8pnE=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -11160,6 +11160,23 @@
         "x11/gtk+4,-guic"
       ]
     },
+    "www/libwebsockets": {
+      "fullName": "libwebsockets-4.3.2p0",
+      "archives": [
+        "libwebsockets-4.3.2.tar.gz"
+      ],
+      "remoteFile": "libwebsockets-4.3.2.tar.gz",
+      "sites": [
+        "https://github.com/warmcat/libwebsockets/archive/refs/tags/v4.3.2/"
+      ],
+      "libraries": [
+        "devel/libuv"
+      ],
+      "build": [
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja"
+      ]
+    },
     "www/mozilla-firefox": {
       "fullName": "firefox-162.0.2",
       "distSubdir": "mozilla",
@@ -11682,7 +11699,6 @@
         "shells/bash",
         "x11/gnustep/make"
       ],
-      "hash": "sha256-HfKlJAERqyMGU1e5TAd/IJiAR5a46VLpMxrx6iIbI7Q=",
       "patches": [
         "patch-API_SOGoAPIDispatcher_m",
         "patch-SOPE_GDLContentStore_GCSFolderManager_m",
@@ -11751,7 +11767,6 @@
       "run": [
         "x11/gnustep/make"
       ],
-      "hash": "sha256-uyCrpIpp9FZXK4OdopFdsSKiaTV0dmB61okZFtWPPQI=",
       "programs": [
         "connect-EOAdaptor",
         "load-EOAdaptor",
@@ -12050,6 +12065,32 @@
         "www/tor-browser/browser"
       ],
       "hash": "sha256-mLSI8RnOp59HOsRja+mQDzHtIh5XhUlNQY6huM+PQTY="
+    },
+    "www/ttyd": {
+      "fullName": "ttyd-1.7.7",
+      "archives": [
+        "ttyd-1.7.7.tar.gz"
+      ],
+      "remoteFile": "ttyd-1.7.7.tar.gz",
+      "sites": [
+        "https://github.com/tsl0922/ttyd/archive/refs/tags/1.7.7/"
+      ],
+      "libraries": [
+        "www/libwebsockets",
+        "devel/json-c"
+      ],
+      "build": [
+        "vim-*|vim-classic-*:editors/vim",
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja"
+      ],
+      "hash": "sha256-A53ZlSKTd8rukZiYt71USErM7Du6ScEY4tXNbsUeNlA=",
+      "programs": [
+        "ttyd"
+      ],
+      "patches": [
+        "patch-src_protocol_c"
+      ]
     },
     "www/vaultwarden-web": {
       "fullName": "vaultwarden-web-2026.11.5",
