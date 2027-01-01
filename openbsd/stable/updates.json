@@ -1,10 +1,10 @@
 {
   "branch": "OPENBSD_8_0",
-  "date": "2026-12-31T10:25:04Z",
+  "date": "2027-01-01T13:06:06Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-ndLCjXAikJEsPfpYnthdws1lqW4tE2hxFcPNLE2X2GU=",
-  "treeHash": "sha256-a5SN5Ilr4tqamnBVm1Bs1jOXf+0O8xCztIqjuIx8pnE=",
+  "databaseHash": "sha256-5K3gX/354CV3lV+XtxrZndE6zn8q7WOz5MVPISh5p/Q=",
+  "treeHash": "sha256-cWC8kiSww/VKVRtK75PLmlsTdISZ9jU/HHotZ7pAGrY=",
   "removedPorts": [
     "devel/rebar3"
   ],
@@ -214,6 +214,33 @@
         "patch-lib_decompress_zstd_decompress_block_c",
         "patch-lib_libzstd_mk",
         "patch-programs_zstdless"
+      ]
+    },
+    "audio/umurmur": {
+      "fullName": "umurmur-0.5.1",
+      "archives": [
+        "umurmur-0.5.1.tar.gz"
+      ],
+      "remoteFile": "umurmur-0.5.1.tar.gz",
+      "sites": [
+        "https://github.com/umurmur/umurmur/archive/refs/tags/v0.5.1/"
+      ],
+      "libraries": [
+        "devel/libconfig",
+        "STEM->=1.0.1:devel/protobuf-c"
+      ],
+      "build": [
+        "STEM->=4:devel/cmake/core",
+        "devel/ninja"
+      ],
+      "programs": [
+        "umurmurd"
+      ],
+      "patches": [
+        "patch-CMakeLists_txt",
+        "patch-src_conf_c",
+        "patch-src_config_h_in",
+        "patch-umurmur_conf_example"
       ]
     },
     "cad/freecad": {
@@ -6669,7 +6696,6 @@
       "test": [
         "lang/python/3"
       ],
-      "hash": "sha256-zpFU46/t5iLZi5CiLIfQbzIFHJMKmvsrfvQWVsTbyUg=",
       "programs": [
         "flea",
         "mutt",
@@ -6807,11 +6833,11 @@
       ]
     },
     "mail/p5-MIME-Lite": {
-      "fullName": "p5-MIME-Lite-3.039",
+      "fullName": "p5-MIME-Lite-3.040",
       "archives": [
-        "MIME-Lite-3.039.tar.gz"
+        "MIME-Lite-3.040.tar.gz"
       ],
-      "remoteFile": "MIME-Lite-3.039.tar.gz",
+      "remoteFile": "MIME-Lite-3.040.tar.gz",
       "sites": [
         "https://www.cpan.org/modules/by-authors/id/R/RJ/RJBS/",
         "https://backpan.perl.org/modules/by-authors/id/R/RJ/RJBS/"
@@ -6835,7 +6861,8 @@
         "mail/p5-MIME-Types",
         "mail/p5-Mail-Tools",
         "security/p5-Crypt-SysRandom"
-      ]
+      ],
+      "hash": "sha256-hsrBFOHaNyoz7mtHw6t8FNsKeM0NSvLI2G/yw5tPxdE="
     },
     "mail/p5-Mail-SpamAssassin": {
       "fullName": "p5-Mail-SpamAssassin-4.0.3",
@@ -8960,6 +8987,82 @@
         "devel/cmocka"
       ]
     },
+    "net/pidgin,-libpurple": {
+      "fullName": "libpurple-2.14.14p2",
+      "subpackage": "-main",
+      "archives": [
+        "pidgin-2.14.14.tar.bz2"
+      ],
+      "remoteFile": "pidgin-2.14.14.tar.bz2",
+      "sites": [
+        "https://downloads.sourceforge.net/sourceforge/pidgin/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "textproc/libxml",
+        "devel/libidn",
+        "devel/silc-toolkit",
+        "net/meanwhile",
+        "net/libgadu"
+      ],
+      "build": [
+        "x11/dbus-python",
+        "STEM->=0.41.1p0:textproc/intltool",
+        "lang/python/3",
+        "devel/gconf2",
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/metaauto",
+        "devel/automake/1.16",
+        "devel/libtool",
+        "devel/gmake",
+        "archivers/bzip2"
+      ],
+      "test": [
+        "lang/python/3"
+      ],
+      "run": [
+        "devel/gconf2"
+      ]
+    },
+    "net/pidgin,gtkspell,-libpurple": {
+      "fullName": "libpurple-2.14.14p2",
+      "subpackage": "-main",
+      "archives": [
+        "pidgin-2.14.14.tar.bz2"
+      ],
+      "remoteFile": "pidgin-2.14.14.tar.bz2",
+      "sites": [
+        "https://downloads.sourceforge.net/sourceforge/pidgin/"
+      ],
+      "libraries": [
+        "devel/glib2",
+        "textproc/libxml",
+        "devel/libidn",
+        "devel/silc-toolkit",
+        "net/meanwhile",
+        "net/libgadu"
+      ],
+      "build": [
+        "x11/dbus-python",
+        "STEM->=0.41.1p0:textproc/intltool",
+        "lang/python/3",
+        "devel/gconf2",
+        "devel/metaauto",
+        "devel/autoconf/2.72",
+        "devel/metaauto",
+        "devel/automake/1.16",
+        "devel/libtool",
+        "devel/gmake",
+        "archivers/bzip2"
+      ],
+      "test": [
+        "lang/python/3"
+      ],
+      "run": [
+        "devel/gconf2"
+      ]
+    },
     "net/powerdns": {
       "fullName": "powerdns-5.1.7",
       "subpackage": "-main",
@@ -10595,6 +10698,39 @@
         "patch-src_polkitbackend_polkitbackendsessionmonitor_c"
       ]
     },
+    "sysutils/py-dotenv": {
+      "fullName": "py3-dotenv-1.2.5",
+      "archives": [
+        "python_dotenv-1.2.5.tar.gz"
+      ],
+      "remoteFile": "python_dotenv-1.2.5.tar.gz",
+      "sites": [
+        "https://files.pythonhosted.org/packages/source/p/python_dotenv/"
+      ],
+      "build": [
+        "lang/python/3",
+        "devel/py-build",
+        "devel/py-installer",
+        "py3-setuptools->=79v0:devel/py-setuptools",
+        "devel/py-wheel"
+      ],
+      "test": [
+        "py3-dotenv-1.2.5:sysutils/py-dotenv,",
+        "devel/py-click",
+        "devel/py-mock",
+        "devel/py-sh",
+        "devel/ipython",
+        "lang/python/3",
+        "devel/py-test"
+      ],
+      "run": [
+        "lang/python/3"
+      ],
+      "hash": "sha256-EWepGB6smaruMzsjFF7yycT2FrsHlziqf0zNK7yqwkU=",
+      "programs": [
+        "dotenv"
+      ]
+    },
     "sysutils/rclone": {
       "fullName": "rclone-1.76.1",
       "distfileCount": 2,
@@ -10795,13 +10931,14 @@
       "hash": "sha256-aI8+fCSpfK1C651KfI8LWDAZHwKNLpTKLbxRYQcKHN8="
     },
     "textproc/p5-Template": {
-      "fullName": "p5-Template-3.102",
+      "fullName": "p5-Template-3.107",
       "archives": [
-        "Template-Toolkit-3.102.tar.gz"
+        "Template-Toolkit-3.107.tar.gz"
       ],
-      "remoteFile": "Template-Toolkit-3.102.tar.gz",
+      "remoteFile": "Template-Toolkit-3.107.tar.gz",
       "sites": [
-        "https://www.cpan.org/modules/by-module/Template/"
+        "https://www.cpan.org/modules/by-authors/id/A/AT/ATOOMIC/",
+        "https://backpan.perl.org/modules/by-authors/id/A/AT/ATOOMIC/"
       ],
       "build": [
         "STEM->=1.56:devel/p5-AppConfig"
@@ -10816,6 +10953,7 @@
         "STEM->=1.56:devel/p5-AppConfig",
         "textproc/p5-Pod-POM"
       ],
+      "hash": "sha256-v2/SHAE5Zfy9hV3+slNLB063XkTguxoX//ecezgndfA=",
       "programs": [
         "tpage",
         "ttree"
@@ -11161,13 +11299,13 @@
       ]
     },
     "www/libwebsockets": {
-      "fullName": "libwebsockets-4.3.2p0",
+      "fullName": "libwebsockets-4.3.9",
       "archives": [
-        "libwebsockets-4.3.2.tar.gz"
+        "libwebsockets-4.3.9.tar.gz"
       ],
-      "remoteFile": "libwebsockets-4.3.2.tar.gz",
+      "remoteFile": "libwebsockets-4.3.9.tar.gz",
       "sites": [
-        "https://github.com/warmcat/libwebsockets/archive/refs/tags/v4.3.2/"
+        "https://github.com/warmcat/libwebsockets/archive/refs/tags/v4.3.9/"
       ],
       "libraries": [
         "devel/libuv"
@@ -11175,7 +11313,8 @@
       "build": [
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
-      ]
+      ],
+      "hash": "sha256-LHkCDNsFOwcOpT41BYHYemtjD2rM2fueN5glnDBoyvE="
     },
     "www/mozilla-firefox": {
       "fullName": "firefox-162.0.2",
@@ -11523,6 +11662,36 @@
         "STEM-=1.30.9:www/nginx,-main"
       ]
     },
+    "www/p5-Mojo": {
+      "fullName": "p5-Mojolicious-9.48",
+      "archives": [
+        "Mojolicious-9.48.tar.gz"
+      ],
+      "remoteFile": "Mojolicious-9.48.tar.gz",
+      "sites": [
+        "https://www.cpan.org/modules/by-authors/id/S/SR/SRI/",
+        "https://backpan.perl.org/modules/by-authors/id/S/SR/SRI/"
+      ],
+      "test": [
+        "net/p5-IO-Socket-Socks",
+        "STEM->=2.000001:devel/p5-Role-Tiny",
+        "STEM->=4.09:converters/p5-Cpanel-JSON-XS",
+        "STEM->=4.32:devel/p5-EV",
+        "STEM->=2.009:security/p5-IO-Socket-SSL",
+        "devel/p5-Test-Pod",
+        "devel/p5-Test-Pod-Coverage"
+      ],
+      "run": [
+        "STEM->=4.09:converters/p5-Cpanel-JSON-XS",
+        "STEM->=4.32:devel/p5-EV",
+        "STEM->=2.009:security/p5-IO-Socket-SSL"
+      ],
+      "programs": [
+        "hypnotoad",
+        "mojo",
+        "morbo"
+      ]
+    },
     "www/py-aioquic": {
       "fullName": "py3-aioquic-1.3.0p0",
       "archives": [
@@ -11671,11 +11840,11 @@
       ]
     },
     "www/sogo": {
-      "fullName": "sogo-5.12.14",
+      "fullName": "sogo-5.12.15",
       "archives": [
-        "SOGo-5.12.14.tar.gz"
+        "SOGo-5.12.15.tar.gz"
       ],
-      "remoteFile": "SOGo-5.12.14.tar.gz",
+      "remoteFile": "SOGo-5.12.15.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
@@ -11686,7 +11855,7 @@
         "net/curl",
         "security/libsodium",
         "security/oath-toolkit",
-        "STEM->=5.12.14:www/sope",
+        "STEM->=5.12.15:www/sope",
         "x11/gnustep/base"
       ],
       "build": [
@@ -11699,6 +11868,7 @@
         "shells/bash",
         "x11/gnustep/make"
       ],
+      "hash": "sha256-d9108cba4503c44e296170c647bce5909b98158831b40b6f8dc6c2d00927aa22",
       "patches": [
         "patch-API_SOGoAPIDispatcher_m",
         "patch-SOPE_GDLContentStore_GCSFolderManager_m",
@@ -11744,12 +11914,12 @@
       ]
     },
     "www/sope": {
-      "fullName": "sope-5.12.14",
+      "fullName": "sope-5.12.15",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.14.tar.gz"
+        "SOPE-5.12.15.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.14.tar.gz",
+      "remoteFile": "SOPE-5.12.15.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
@@ -11767,6 +11937,7 @@
       "run": [
         "x11/gnustep/make"
       ],
+      "hash": "sha256-e650536b4cf725a09d01e9c739b34a5f433107977d67bbe101c58a241365ffbb",
       "programs": [
         "connect-EOAdaptor",
         "load-EOAdaptor",
@@ -11789,17 +11960,17 @@
       ]
     },
     "www/sope,-mysql": {
-      "fullName": "sope-mysql-5.12.14",
+      "fullName": "sope-mysql-5.12.15",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.14.tar.gz"
+        "SOPE-5.12.15.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.14.tar.gz",
+      "remoteFile": "SOPE-5.12.15.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
       "libraries": [
-        "STEM-=5.12.14:www/sope",
+        "STEM-=5.12.15:www/sope",
         "databases/mariadb,-main"
       ],
       "build": [
@@ -11812,17 +11983,17 @@
       ]
     },
     "www/sope,-postgres": {
-      "fullName": "sope-postgres-5.12.14",
+      "fullName": "sope-postgres-5.12.15",
       "subpackage": "-main",
       "archives": [
-        "SOPE-5.12.14.tar.gz"
+        "SOPE-5.12.15.tar.gz"
       ],
-      "remoteFile": "SOPE-5.12.14.tar.gz",
+      "remoteFile": "SOPE-5.12.15.tar.gz",
       "sites": [
         "https://packages.sogo.nu/sources/"
       ],
       "libraries": [
-        "STEM-=5.12.14:www/sope",
+        "STEM-=5.12.15:www/sope",
         "databases/postgresql,-main"
       ],
       "build": [
@@ -12067,7 +12238,7 @@
       "hash": "sha256-mLSI8RnOp59HOsRja+mQDzHtIh5XhUlNQY6huM+PQTY="
     },
     "www/ttyd": {
-      "fullName": "ttyd-1.7.7",
+      "fullName": "ttyd-1.7.7p0",
       "archives": [
         "ttyd-1.7.7.tar.gz"
       ],
