@@ -3,7 +3,7 @@
   "date": "2027-01-01T13:06:06Z",
   "baseHash": "sha256-1D17CEg5o+cBXv7VBGO0OCXngYm+T9ubPM+2CRg99cw=",
   "databaseUrl": "https://cdn.openbsd.org/pub/OpenBSD/8.0/packages-stable/amd64/sqlports-7.55.tgz",
-  "databaseHash": "sha256-5K3gX/354CV3lV+XtxrZndE6zn8q7WOz5MVPISh5p/Q=",
+  "databaseHash": "sha256-K1xWTjtlyL9y3vZrKpUN0xYSOVGZ8y9xx/Opagw6Ldg=",
   "treeHash": "sha256-cWC8kiSww/VKVRtK75PLmlsTdISZ9jU/HHotZ7pAGrY=",
   "removedPorts": [
     "devel/rebar3"
@@ -217,22 +217,23 @@
       ]
     },
     "audio/umurmur": {
-      "fullName": "umurmur-0.5.1",
+      "fullName": "umurmur-0.6.0",
       "archives": [
-        "umurmur-0.5.1.tar.gz"
+        "umurmur-0.6.0.tar.gz"
       ],
-      "remoteFile": "umurmur-0.5.1.tar.gz",
+      "remoteFile": "umurmur-0.6.0.tar.gz",
       "sites": [
-        "https://github.com/umurmur/umurmur/archive/refs/tags/v0.5.1/"
+        "https://github.com/umurmur/umurmur/archive/refs/tags/v0.6.0/"
       ],
       "libraries": [
         "devel/libconfig",
-        "STEM->=1.0.1:devel/protobuf-c"
+        "devel/protobuf-c"
       ],
       "build": [
         "STEM->=4:devel/cmake/core",
         "devel/ninja"
       ],
+      "hash": "sha256-R/B3rNw1OsvmsCbCYk1RmWt6H0gFcGwp1ARy+fUF4SQ=",
       "programs": [
         "umurmurd"
       ],
@@ -6674,11 +6675,11 @@
       ]
     },
     "mail/mutt": {
-      "fullName": "mutt-2.4.3v3",
+      "fullName": "mutt-2.5.1v3",
       "archives": [
-        "mutt-2.4.3.tar.gz"
+        "mutt-2.5.1.tar.gz"
       ],
-      "remoteFile": "mutt-2.4.3.tar.gz",
+      "remoteFile": "mutt-2.5.1.tar.gz",
       "sites": [
         "https://ftp.osuosl.org/pub/mutt/",
         "http://ftp.mutt.org/pub/mutt/",
@@ -6696,6 +6697,7 @@
       "test": [
         "lang/python/3"
       ],
+      "hash": "sha256-ffYUrm0lBT2GSEDWLqz8LDurZFXEAvfDGoRTRDp2oDQ=",
       "programs": [
         "flea",
         "mutt",
@@ -6712,11 +6714,11 @@
       ]
     },
     "mail/mutt,gpgme": {
-      "fullName": "mutt-2.4.3v3-gpgme",
+      "fullName": "mutt-2.5.1v3-gpgme",
       "archives": [
-        "mutt-2.4.3.tar.gz"
+        "mutt-2.5.1.tar.gz"
       ],
-      "remoteFile": "mutt-2.4.3.tar.gz",
+      "remoteFile": "mutt-2.5.1.tar.gz",
       "sites": [
         "https://ftp.osuosl.org/pub/mutt/",
         "http://ftp.mutt.org/pub/mutt/",
@@ -6738,11 +6740,11 @@
       ]
     },
     "mail/mutt,gpgme,sasl": {
-      "fullName": "mutt-2.4.3v3-gpgme-sasl",
+      "fullName": "mutt-2.5.1v3-gpgme-sasl",
       "archives": [
-        "mutt-2.4.3.tar.gz"
+        "mutt-2.5.1.tar.gz"
       ],
-      "remoteFile": "mutt-2.4.3.tar.gz",
+      "remoteFile": "mutt-2.5.1.tar.gz",
       "sites": [
         "https://ftp.osuosl.org/pub/mutt/",
         "http://ftp.mutt.org/pub/mutt/",
@@ -6765,11 +6767,11 @@
       ]
     },
     "mail/mutt,sasl": {
-      "fullName": "mutt-2.4.3v3-sasl",
+      "fullName": "mutt-2.5.1v3-sasl",
       "archives": [
-        "mutt-2.4.3.tar.gz"
+        "mutt-2.5.1.tar.gz"
       ],
-      "remoteFile": "mutt-2.4.3.tar.gz",
+      "remoteFile": "mutt-2.5.1.tar.gz",
       "sites": [
         "https://ftp.osuosl.org/pub/mutt/",
         "http://ftp.mutt.org/pub/mutt/",
@@ -6790,11 +6792,11 @@
       ]
     },
     "mail/mutt,sasl,slang": {
-      "fullName": "mutt-2.4.3v3-sasl-slang",
+      "fullName": "mutt-2.5.1v3-sasl-slang",
       "archives": [
-        "mutt-2.4.3.tar.gz"
+        "mutt-2.5.1.tar.gz"
       ],
-      "remoteFile": "mutt-2.4.3.tar.gz",
+      "remoteFile": "mutt-2.5.1.tar.gz",
       "sites": [
         "https://ftp.osuosl.org/pub/mutt/",
         "http://ftp.mutt.org/pub/mutt/",
@@ -11663,11 +11665,11 @@
       ]
     },
     "www/p5-Mojo": {
-      "fullName": "p5-Mojolicious-9.48",
+      "fullName": "p5-Mojolicious-9.57",
       "archives": [
-        "Mojolicious-9.48.tar.gz"
+        "Mojolicious-9.57.tar.gz"
       ],
-      "remoteFile": "Mojolicious-9.48.tar.gz",
+      "remoteFile": "Mojolicious-9.57.tar.gz",
       "sites": [
         "https://www.cpan.org/modules/by-authors/id/S/SR/SRI/",
         "https://backpan.perl.org/modules/by-authors/id/S/SR/SRI/"
@@ -11686,6 +11688,7 @@
         "STEM->=4.32:devel/p5-EV",
         "STEM->=2.009:security/p5-IO-Socket-SSL"
       ],
+      "hash": "sha256-9LOxwMCDzBGqNuQDDGeFi0yulb/3YEXY9NfFID7yJkI=",
       "programs": [
         "hypnotoad",
         "mojo",
